@@ -144,7 +144,8 @@ second flag warning and preservation of the first component and user edit.
 The generated `build` script runs once per component-create cycle and already includes SDK tests
 and packaging. Create/install has a 12-minute process limit, composite build ten minutes, a single
 scenario 25 minutes, composition 50 minutes, and each hosted worker 75 minutes. Process-tree
-cancellation targets only the owned subprocess group on POSIX. Windows uses a PowerShell/.NET job
+cancellation targets only the owned subprocess group on POSIX; command completion also terminates
+remaining group members even when their stdio is redirected. Windows uses a PowerShell/.NET job
 owner: the bootstrap is created suspended, assigned to a non-breakaway, kill-on-close Job Object,
 then resumed. The owner waits for all descendants, not just the immediate parent; killing the owner
 closes the job and terminates descendants even if their parent has already exited. A separate

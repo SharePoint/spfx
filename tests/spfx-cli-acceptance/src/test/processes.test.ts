@@ -9,12 +9,15 @@ import { windowsJobInvocation } from '../windowsJob';
 
 describe('Owned process completion', () => {
   const root: string = `${__dirname}/../../temp/owned-process-${randomUUID()}`;
-  const script: string = `const {spawn} = require('node:child_process');
+  function orphanScript(stdio: 'inherit' | 'ignore' = 'inherit', exitCode: number = 0): string {
+    return `const {spawn} = require('node:child_process');
 const fs = require('node:fs');
-const child = spawn(process.execPath, ['-e', "const fs=require('node:fs'); fs.appendFileSync('heartbeat','x'); setInterval(()=>fs.appendFileSync('heartbeat','x'),30)"], {stdio:'inherit'});
+// Windows detachment bypasses Node's child cleanup without leaving the native Job Object.
+const child = spawn(process.execPath, ['-e', "const fs=require('node:fs'); fs.appendFileSync('heartbeat','x'); setInterval(()=>fs.appendFileSync('heartbeat','x'),30)"], {stdio:'${stdio}',detached:process.platform==='win32'});
 fs.writeFileSync('grandchild.pid', String(child.pid));
 child.unref();
-process.exit(0);`;
+setInterval(() => { if (fs.existsSync('heartbeat')) process.exit(${exitCode}); }, 10);`;
+  }
   beforeAll(async () => {
     await FileSystem.ensureFolderAsync(root);
   });
@@ -25,7 +28,7 @@ process.exit(0);`;
     const cwd: string = `${root}/orphan`;
     await FileSystem.ensureFolderAsync(cwd);
     await expect(
-      runProcessAsync(process.execPath, ['-e', script], {
+      runProcessAsync(process.execPath, ['-e', orphanScript()], {
         cwd,
         environment: process.env,
         timeoutMs: process.platform === 'win32' ? 15000 : 4000
@@ -35,6 +38,58 @@ process.exit(0);`;
     await new Promise((resolve) => setTimeout(resolve, 200));
     expect(await FileSystem.readFileAsync(`${cwd}/heartbeat`)).toBe(before);
   }, 30000);
+  (process.platform === 'win32' ? it.skip : it).each([0, 7])(
+    'terminates ignored-stdio descendants when the immediate parent exits with code %i',
+    async (exitCode) => {
+      const cwd: string = `${root}/ignored-${exitCode}`;
+      await FileSystem.ensureFolderAsync(cwd);
+      try {
+        const run = runProcessAsync(process.execPath, ['-e', orphanScript('ignore', exitCode)], {
+          cwd,
+          environment: process.env,
+          timeoutMs: 4000
+        });
+        if (exitCode === 0) await expect(run).resolves.toMatchObject({ exitCode });
+        else await expect(run).rejects.toMatchObject({ result: { exitCode } });
+        const before: string = await FileSystem.readFileAsync(`${cwd}/heartbeat`);
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        expect(await FileSystem.readFileAsync(`${cwd}/heartbeat`)).toBe(before);
+      } finally {
+        const pid: number = Number(await FileSystem.readFileAsync(`${cwd}/grandchild.pid`));
+        try {
+          process.kill(pid, 'SIGKILL');
+        } catch (error) {
+          expect(error).toMatchObject({ code: 'ESRCH' });
+        }
+      }
+    },
+    10000
+  );
+  (process.platform === 'win32' ? it.skip : it)(
+    'preserves command and process-group cleanup failures',
+    async () => {
+      const cleanupError: Error = new Error('injected process-group cleanup failure');
+      const kill = jest.spyOn(process, 'kill').mockImplementationOnce(() => {
+        throw cleanupError;
+      });
+      try {
+        await expect(
+          runProcessAsync(process.execPath, ['-e', 'process.exit(7)'], {
+            cwd: root,
+            environment: process.env,
+            timeoutMs: 4000
+          })
+        ).rejects.toMatchObject({
+          errors: [
+            expect.objectContaining({ result: expect.objectContaining({ exitCode: 7 }) }),
+            cleanupError
+          ]
+        });
+      } finally {
+        kill.mockRestore();
+      }
+    }
+  );
   it('does not silently accept a failed Windows owner termination', async () => {
     const child = { pid: 12345, kill: jest.fn(() => false) } as unknown as ChildProcess;
     await expect(terminateTreeAsync(child, 'win32')).rejects.toThrow('Failed to terminate Windows job owner');
@@ -86,7 +141,7 @@ process.exit(0);`;
     async (mode) => {
       const cwd: string = `${root}/${mode}`;
       await FileSystem.ensureFolderAsync(cwd);
-      const child: ChildProcess = spawn(process.execPath, ['-e', script], {
+      const child: ChildProcess = spawn(process.execPath, ['-e', orphanScript()], {
         cwd,
         env: process.env,
         detached: true,

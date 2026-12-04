@@ -8,8 +8,17 @@ import { FileSystem, PosixModeBits, JsonFile } from '@rushstack/node-core-librar
 import { isolatedEnvironment, allocateIsolationAsync, assertNeutralRootAsync } from '../isolation';
 import { runProcessAsync } from '../processes';
 import { junit, redact } from '../reporting';
-import { parseOptions, matrix } from '../cli';
-import { campaignScenarios } from '@microsoft/spfx-test-contracts';
+import { parseOptions, matrix, mainAsync } from '../cli';
+import {
+  campaignScenarios,
+  MANAGER_VERSIONS,
+  POLICY_DIGEST,
+  REGISTRY,
+  SCHEMA_VERSION,
+  SDK_VERSION,
+  type IScenarioReport,
+  type ISuite
+} from '@microsoft/spfx-test-contracts';
 
 // Account for cold PowerShell/Add-Type startup around multiple bounded commands.
 if (process.platform === 'win32') jest.setTimeout(90000);
@@ -191,4 +200,58 @@ setInterval(() => {}, 1000);
     expect((await JsonFile.loadAsync(`${output}/summary.json`)).error).toContain('Malformed scenario report');
     expect(await FileSystem.readFileAsync(`${output}/junit.xml`)).toContain('Malformed scenario report');
   });
+  it.each<{ reportsSuite: ISuite; options: string[] }>([
+    { reportsSuite: 'smoke', options: [] },
+    { reportsSuite: 'smoke', options: ['--suite', 'smoke'] },
+    { reportsSuite: 'full', options: [] }
+  ])(
+    'requires the full source campaign when aggregating $reportsSuite reports with $options',
+    async ({ reportsSuite, options }) => {
+      const folder: string = `${root}/aggregate-${randomUUID()}`;
+      const output: string = `${folder}/output`;
+      const sourceSha: string = 'a'.repeat(40);
+      const reports: IScenarioReport[] = campaignScenarios('source', reportsSuite).map((scenario) => ({
+        schema: SCHEMA_VERSION,
+        policyDigest: POLICY_DIGEST,
+        registry: REGISTRY,
+        scenario,
+        sourceSha,
+        sourceDirty: false,
+        dryRun: false,
+        archives: [],
+        nodeVersion: `v${scenario.node}.14.0`,
+        managerVersion: scenario.manager === 'npm' ? '10.15.1' : MANAGER_VERSIONS[scenario.manager],
+        npmVersion: '10.15.1',
+        packageVersions: { cli: '0.1.0', api: '0.1.0' },
+        templateVersions: Object.fromEntries(scenario.templates.map((name) => [name, SDK_VERSION])),
+        stages: scenario.stages.map((name) => ({ name, status: 'pass', durationMs: 1 }))
+      }));
+      for (const report of reports)
+        await JsonFile.saveAsync(report, `${folder}/input/${report.scenario.id}/report.json`, {
+          ensureFolderExists: true
+        });
+      const result: Promise<void> = mainAsync([
+        'aggregate',
+        '--mode',
+        'source',
+        '--reports-path',
+        `${folder}/input`,
+        '--source-sha',
+        sourceSha,
+        '--output-folder',
+        output,
+        ...options
+      ]);
+      if (reportsSuite === 'full') {
+        await expect(result).resolves.toBeUndefined();
+        expect((await JsonFile.loadAsync(`${output}/campaign.json`)).reports).toEqual(
+          expect.arrayContaining(reports)
+        );
+      } else {
+        await expect(result).rejects.toThrow('Incomplete campaign');
+        expect(await FileSystem.existsAsync(`${output}/campaign.json`)).toBe(false);
+        expect((await JsonFile.loadAsync(`${output}/summary.json`)).error).toContain('Incomplete campaign');
+      }
+    }
+  );
 });

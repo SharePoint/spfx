@@ -177,7 +177,7 @@ export async function mainAsync(args: string[]): Promise<void> {
         policyDigest: POLICY_DIGEST,
         registry: REGISTRY,
         sourceSha,
-        bundleDigest,
+        ...(bundleDigest !== undefined ? { bundleDigest } : {}),
         dryRun: values['dry-run'] === true,
         archives:
           mode === 'distribution' ? await inspectPackagesAsync(path.resolve(REPO, packagesPath!)) : [],
@@ -190,7 +190,7 @@ export async function mainAsync(args: string[]): Promise<void> {
           ensureFolderExists: true
         });
       } else {
-        const expected: IScenario[] = campaignScenarios(mode, suite);
+        const expected: IScenario[] = campaignScenarios(mode, 'full');
         requireContract(evidence.reports.length === expected.length, 'Incomplete campaign');
         for (const scenario of expected) {
           const matches: IScenarioReport[] = evidence.reports.filter(

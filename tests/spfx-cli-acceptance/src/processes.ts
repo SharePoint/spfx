@@ -68,6 +68,13 @@ export async function runProcessAsync(
   let failure: unknown;
   let failed: boolean = false;
   let result: IProcessResult | undefined;
+  let terminateAsync: (() => Promise<void>) | undefined;
+  function recordCleanupFailure(error: unknown, context: string): void {
+    failure = failed
+      ? new AggregateError([failure, error], `${String(failure)}; ${context}: ${String(error)}`)
+      : error;
+    failed = true;
+  }
   try {
     const owned: ReturnType<typeof windowsJobInvocation> | undefined =
       process.platform === 'win32'
@@ -87,22 +94,25 @@ export async function runProcessAsync(
           [...args],
           { cwd: options.cwd, env: options.environment, stdio: ['ignore', 'pipe', 'pipe'], detached: true }
         );
-    result = await waitForOwnedProcessAsync(command, child, options, async () => terminateTreeAsync(child));
+    let termination: Promise<void> | undefined;
+    terminateAsync = () => (termination ??= terminateTreeAsync(child));
+    result = await waitForOwnedProcessAsync(command, child, options, terminateAsync);
   } catch (error) {
     failed = true;
     failure = error;
   } finally {
+    // Closed pipes do not imply that redirected descendants have exited.
+    if (process.platform !== 'win32' && terminateAsync)
+      try {
+        await terminateAsync();
+      } catch (error) {
+        recordCleanupFailure(error, 'owned process-group cleanup failed');
+      }
     if (scratch)
       try {
         await FileSystem.deleteFolderAsync(scratch);
       } catch (error) {
-        if (failed)
-          failure = new AggregateError(
-            [failure, error],
-            `${String(failure)}; owned compiler scratch cleanup failed: ${String(error)}`
-          );
-        else failure = error;
-        failed = true;
+        recordCleanupFailure(error, 'owned compiler scratch cleanup failed');
       }
   }
   if (failed) throw failure;
