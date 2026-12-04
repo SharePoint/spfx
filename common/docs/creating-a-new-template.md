@@ -50,10 +50,12 @@ This keeps templates as the source of truth and prevents drift.
 
 If you're adding a brand-new template (not editing an existing one):
 
-1. Add the example project to `rush.json` in the `projects` array. Examples follow the naming convention `examples-<template-name>`.
-2. Add a test entry in `tests/spfx-template-test/src/tests/templates.test.ts` with the template name, component name, and other scaffolding parameters.
+1. Add the example project to `rush.json` in the `projects` array, using its actual `@spfx-template/<template-name>` package name.
+2. Add a canonical entry and independently expected component category/subtype in `tools/spfx-test-contracts/src/templateCases.ts`. Keep the synthetic `test` fixture out of the real inventory. Add the example as a workspace dev dependency of `@microsoft/spfx-template-test` so Rush tracks its comparison inputs. Inventory tests reject missing or stale cases.
 3. Ensure the example `package.json` scripts include explicit phased entries: `_phase:build`, `_phase:test`, and `_phase:package-solution`. Note that these will be stripped out when the template is scaffolded outside of this repo.
 4. Run `rush update` to pick up the new project.
+5. Add any new category-specific manifest/configuration/package contract in the contracts package and acceptance artifact assertions. Do not infer the expected category from generated output. The shared `scenarioPolicy.ts` enumerates every canonical template automatically; author explicit supplemental workflows only for distinct behavior, not a Cartesian product. Adding a category or changing requirements updates the policy digest and requires fresh release evidence.
+6. Run normal-mode contracts, preserved CI-mode parity, a single standalone source scenario, and an exact packed distribution scenario as documented in [Building and testing](building-and-testing.md). Public SDK/manager installation failures are blockers, not skips.
 
 ## Common Template Variables
 

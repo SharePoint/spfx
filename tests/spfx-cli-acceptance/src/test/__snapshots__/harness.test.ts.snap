@@ -1,0 +1,26 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Harness boundaries rejects unknown flags and empty matrix and writes escaped, redacted failure reporting 1`] = `
+Object {
+  "include": Array [
+    Object {
+      "node": "24.14.x",
+      "os": "ubuntu-latest",
+      "platform": "linux",
+      "scenario": "source__webpart-minimal__npm__linux__node24",
+    },
+    Object {
+      "node": "24.14.x",
+      "os": "ubuntu-latest",
+      "platform": "linux",
+      "scenario": "source__webpart-react__npm__linux__node24",
+    },
+    Object {
+      "node": "24.14.x",
+      "os": "ubuntu-latest",
+      "platform": "linux",
+      "scenario": "source__minimal-then-app-customizer__npm__linux__node24",
+    },
+  ],
+}
+`;

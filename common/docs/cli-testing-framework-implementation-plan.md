@@ -2,7 +2,7 @@
 
 ## Status and baseline
 
-- Planning only; no framework code is implemented by this document.
+- Implementation is prepared as dependent local layers: the focused rendering fix, core framework/GitHub tests, then separate Azure release enforcement. The original planning branch remains unchanged. This reviewed specification includes the upper Azure layer's requirements; core alone does not enable them. Local validation and outstanding rollout prerequisites are documented in [Building and testing](building-and-testing.md), not claimed as hosted execution evidence.
 - Baseline: freshly fetched `origin/main`, commit `d36795657f289235bff03548e6d6634a2064d784`, inspected December 2, 2026.
 - Planning branch: `ctanlimco/cli-testing-framework-plan`.
 - The separate SPA work is not a dependency, fixture, or implementation reference. This baseline has 20 templates: three web parts, eight extensions, five ACEs, three Copilot components, and one library, targeting SPFx 1.24.1.
@@ -272,4 +272,4 @@ Completed December 2, 2026 against the pinned main worktree. Separate adversaria
 
 Final architecture disposition: **no actionable findings**. Final CI/release disposition, including the last version-consistency clarification: **no remaining actionable findings, blocking or otherwise**. This records the reviewers' conclusions, not a guarantee of zero undiscovered defects. Environment/service feasibility checks remain explicit implementation gates, not claimed executed results.
 
-Plan-only verification: existing Prettier formatting, Markdown structure/reference checks, baseline template count and absence of SPA additions, whitespace checks, and a plan-only Git diff. Framework tests and pipeline dry runs were not executed because this branch implements only the plan.
+Historical plan-only verification: existing Prettier formatting, Markdown structure/reference checks, baseline template count and absence of SPA additions, whitespace checks, and a plan-only Git diff. Framework tests and pipeline dry runs were not executed during that planning review; this record is not an implementation review or hosted execution claim.

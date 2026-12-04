@@ -1,0 +1,163 @@
+name: Scaffold acceptance
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [source, distribution]
+        default: distribution
+      scenario:
+        description: 'Optional exact full-suite scenario ID'
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.14.x
+      - run: node common/scripts/install-run-rush.js install --to @microsoft/spfx-cli-acceptance
+      - run: node common/scripts/install-run-rush.js build --to @microsoft/spfx-cli-acceptance
+      - id: plan
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode || 'distribution' }}
+          SCENARIO: ${{ inputs.scenario }}
+        run: |
+          set -euo pipefail
+          args=(list-scenarios --mode "$MODE" --suite full --format github --output-folder common/temp/campaign)
+          if [ -n "$SCENARIO" ]; then args+=(--scenario "$SCENARIO"); fi
+          node tests/spfx-cli-acceptance/lib/start.js "${args[@]}"
+          echo "matrix=$(node -p 'JSON.stringify(require("./common/temp/campaign/matrix.json"))')" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+      - if: steps.plan.outputs.mode == 'distribution'
+        run: node common/scripts/install-run-rush.js publish --publish --pack --include-all --release-folder common/temp/campaign/packages
+      - if: steps.plan.outputs.mode == 'distribution'
+        run: node tests/spfx-cli-acceptance/lib/start.js inspect-packages --packages-path common/temp/campaign/packages --output-folder common/temp/campaign/digests
+      - if: steps.plan.outputs.mode == 'distribution'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: exact-packages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: common/temp/campaign/packages/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+      - if: steps.plan.outputs.mode == 'distribution'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: package-digests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: common/temp/campaign/digests/archives.json
+          if-no-files-found: error
+          retention-days: 7
+  scenario:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Initialize bootstrap diagnostics
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force common/temp/campaign/results | Out-Null
+          @{ scope = 'setup'; error = 'Worker bootstrap did not complete; inspect workflow setup logs.' } | ConvertTo-Json | Set-Content common/temp/campaign/results/summary.json
+          '<testsuites><testsuite name="setup" tests="1" failures="1"><testcase name="bootstrap"><failure>Worker bootstrap did not complete.</failure></testcase></testsuite></testsuites>' | Set-Content common/temp/campaign/results/junit.xml
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node common/scripts/install-run-rush.js install --to @microsoft/spfx-cli-acceptance
+      - run: node common/scripts/install-run-rush.js build --to @microsoft/spfx-cli-acceptance
+      - if: needs.prepare.outputs.mode == 'distribution'
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: exact-packages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: common/temp/campaign/packages
+      - if: needs.prepare.outputs.mode == 'distribution'
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: package-digests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: common/temp/campaign/digests
+      - shell: pwsh
+        env:
+          MODE: ${{ needs.prepare.outputs.mode }}
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          $action = if ($env:MODE -eq 'source') { 'scaffolds' } else { 'distribution' }
+          $extra = if ($env:MODE -eq 'distribution') { @('--archive-manifest', 'common/temp/campaign/digests/archives.json') } else { @() }
+          node tests/spfx-cli-acceptance/lib/start.js $action --suite full --scenario "$env:SCENARIO" --source-sha "$env:GITHUB_SHA" --packages-path common/temp/campaign/packages --output-folder common/temp/campaign/results @extra
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: acceptance-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.scenario }}
+          path: common/temp/campaign/results
+          if-no-files-found: error
+          retention-days: 7
+  fan-in:
+    needs: [prepare, scenario]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Initialize fan-in diagnostics
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force common/temp/campaign/evidence | Out-Null
+          @{ scope = 'full-campaign'; error = 'Campaign fan-in did not complete; inspect setup and worker status.' } | ConvertTo-Json | Set-Content common/temp/campaign/evidence/summary.json
+          '<testsuites><testsuite name="campaign" tests="1" failures="1"><testcase name="fan-in"><failure>Campaign fan-in did not complete.</failure></testcase></testsuite></testsuites>' | Set-Content common/temp/campaign/evidence/junit.xml
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.14.x
+      - run: node common/scripts/install-run-rush.js install --to @microsoft/spfx-cli-acceptance
+      - run: node common/scripts/install-run-rush.js build --to @microsoft/spfx-cli-acceptance
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: acceptance-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: common/temp/campaign/reports
+      - if: needs.prepare.outputs.mode == 'distribution'
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: exact-packages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: common/temp/campaign/packages
+      - name: Require worker success and exact campaign evidence
+        env:
+          WORKERS: ${{ needs.scenario.result }}
+          SELECTOR: ${{ inputs.scenario }}
+          MODE: ${{ needs.prepare.outputs.mode }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$WORKERS" = success
+          # A manually selected row is useful reproduction, not a full campaign attestation.
+          if [ -n "$SELECTOR" ]; then
+            echo "Single-row reproduction only; no full attestation"
+            printf '%s\n' '{"scope":"single-row-reproduction","fullCampaign":false}' > common/temp/campaign/evidence/summary.json
+            printf '%s\n' '<testsuites><testsuite name="campaign" tests="1" failures="0" skipped="1"><testcase name="full-campaign"><skipped message="Single-row reproduction only; no full attestation"/></testcase></testsuite></testsuites>' > common/temp/campaign/evidence/junit.xml
+            exit 0
+          fi
+          node tests/spfx-cli-acceptance/lib/start.js aggregate --mode "$MODE" --suite full --packages-path common/temp/campaign/packages --reports-path common/temp/campaign/reports --source-sha "$GITHUB_SHA" --output-folder common/temp/campaign/evidence
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: campaign-${{ github.run_id }}-${{ github.run_attempt }}
+          path: common/temp/campaign/evidence
+          retention-days: 7
