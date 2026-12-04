@@ -8,7 +8,7 @@ import { FileSystem, PosixModeBits, JsonFile } from '@rushstack/node-core-librar
 import { isolatedEnvironment, allocateIsolationAsync, assertNeutralRootAsync } from '../isolation';
 import { runProcessAsync } from '../processes';
 import { junit, redact } from '../reporting';
-import { parseOptions, matrix, mainAsync } from '../cli';
+import { parseOptions, matrix } from '../cli';
 import {
   campaignScenarios,
   MANAGER_VERSIONS,
@@ -230,20 +230,25 @@ setInterval(() => {}, 1000);
         await JsonFile.saveAsync(report, `${folder}/input/${report.scenario.id}/report.json`, {
           ensureFolderExists: true
         });
-      const result: Promise<void> = mainAsync([
-        'aggregate',
-        '--mode',
-        'source',
-        '--reports-path',
-        `${folder}/input`,
-        '--source-sha',
-        sourceSha,
-        '--output-folder',
-        output,
-        ...options
-      ]);
+      const result = runProcessAsync(
+        process.execPath,
+        [
+          `${__dirname}/../start.js`,
+          'aggregate',
+          '--mode',
+          'source',
+          '--reports-path',
+          `${folder}/input`,
+          '--source-sha',
+          sourceSha,
+          '--output-folder',
+          output,
+          ...options
+        ],
+        { cwd: root, environment: process.env, timeoutMs: 30000 }
+      );
       if (reportsSuite === 'full') {
-        await expect(result).resolves.toBeUndefined();
+        await expect(result).resolves.toMatchObject({ exitCode: 0 });
         expect((await JsonFile.loadAsync(`${output}/campaign.json`)).reports).toEqual(
           expect.arrayContaining(reports)
         );
