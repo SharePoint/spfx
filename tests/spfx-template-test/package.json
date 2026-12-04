@@ -14,6 +14,7 @@
     "_phase:test": "heft run --only test -- --clean"
   },
   "dependencies": {
+    "@microsoft/spfx-test-contracts": "workspace:*",
     "@microsoft/spfx-cli": "workspace:*",
     "@microsoft/spfx-template-api": "workspace:*",
     "@rushstack/node-core-library": "~5.25.0",
@@ -24,6 +25,26 @@
   "devDependencies": {
     "@microsoft/spfx-cli-build-rig": "workspace:*",
     "@rushstack/heft": "^1.3.2",
+    "@spfx-template/ace-data-visualization": "workspace:*",
+    "@spfx-template/ace-generic-card": "workspace:*",
+    "@spfx-template/ace-generic-image-card": "workspace:*",
+    "@spfx-template/ace-generic-primarytext-card": "workspace:*",
+    "@spfx-template/ace-search-card": "workspace:*",
+    "@spfx-template/copilot-component-minimal": "workspace:*",
+    "@spfx-template/copilot-component-noframework": "workspace:*",
+    "@spfx-template/copilot-component-react": "workspace:*",
+    "@spfx-template/extension-application-customizer": "workspace:*",
+    "@spfx-template/extension-fieldcustomizer-minimal": "workspace:*",
+    "@spfx-template/extension-fieldcustomizer-noframework": "workspace:*",
+    "@spfx-template/extension-fieldcustomizer-react": "workspace:*",
+    "@spfx-template/extension-formcustomizer-noframework": "workspace:*",
+    "@spfx-template/extension-formcustomizer-react": "workspace:*",
+    "@spfx-template/extension-listviewcommandset": "workspace:*",
+    "@spfx-template/extension-search-query-modifier": "workspace:*",
+    "@spfx-template/library": "workspace:*",
+    "@spfx-template/webpart-minimal": "workspace:*",
+    "@spfx-template/webpart-noframework": "workspace:*",
+    "@spfx-template/webpart-react": "workspace:*",
     "eslint": "9.37.0"
   }
 }

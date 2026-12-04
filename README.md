@@ -125,6 +125,7 @@ All templates target **SPFx 1.24.1**. Use `--spfx-version` to target a different
 | [CLI README](apps/spfx-cli/README.md) | Full command reference, flags, and examples |
 | [Template API README](api/spfx-template-api/README.md) | Programmatic API for custom tooling |
 | [Architecture](common/docs/spfx-cli-architecture.md) | Design decisions and system architecture |
+| [Building and testing](common/docs/building-and-testing.md) | Unit/contracts, standalone consumers, exact package validation and release rollout |
 | [Creating a new template](common/docs/creating-a-new-template.md) | Guide for template authors |
 | [Template style guide](common/docs/template-style-guide.md) | Conventions for template code |
 

@@ -4,6 +4,8 @@
 
 Programmatic API for loading, rendering, and writing [SharePoint Framework (SPFx)](https://aka.ms/spfx) project templates. This is the engine that powers [`@microsoft/spfx-cli`](https://www.npmjs.com/package/@microsoft/spfx-cli). Use it directly when you need to integrate SPFx scaffolding into your own tooling.
 
+Escaped EJS substitutions in JSON and localization JavaScript preserve string data (including quotes and line breaks) rather than HTML-encoding it. Use substitutions inside string literals; raw EJS (`<%- ... %>`) remains explicitly unescaped.
+
 ```bash
 npm install @microsoft/spfx-template-api
 ```
