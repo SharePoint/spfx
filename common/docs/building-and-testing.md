@@ -217,9 +217,8 @@ plans the authored union, caps workers at six, packs a distribution once, and fa
 A manual single-row reproduction does not emit a full-campaign attestation. Artifacts retain for
 seven days. Branch-protection requirements must be configured by maintainers after successful rollout.
 
-This core framework does not change existing Azure pipelines or repo-toolbox publication behavior.
-Azure candidate transport and release enforcement belong to a separate dependent layer. The reviewed
-plan retains that future layer's requirements; it does not claim they are enabled by this core.
+These acceptance tests do not enforce Azure publication gates or change existing Azure pipelines
+or repo-toolbox publication behavior.
 
 **Rollout prerequisites not proven locally:** fork reports, all official Linux/Windows/Node/manager
 rows, native Windows ownership and public SDK egress. Maintainers must validate these before enabling
