@@ -577,14 +577,14 @@
       "tags": []
     },
     {
-      "packageName": "@spfx-template/spa-generic-noframework",
-      "projectFolder": "examples/spa-generic-noframework",
+      "packageName": "@spfx-template/single-page-application-generic-noframework",
+      "projectFolder": "examples/single-page-application-generic-noframework",
       "reviewCategory": "templates",
       "tags": []
     },
     {
-      "packageName": "@spfx-template/spa-generic-react",
-      "projectFolder": "examples/spa-generic-react",
+      "packageName": "@spfx-template/single-page-application-generic-react",
+      "projectFolder": "examples/single-page-application-generic-react",
       "reviewCategory": "templates",
       "tags": []
     },

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "<%= componentName.hyphen %>-single-page-application": {
+      "components": [
+        {
+          "entrypoint": "./lib/<%= componentName.pascal %>SinglePageApplication.js",
+          "manifest": "./src/<%= componentName.hyphen %>-single-page-application.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "<%= componentName.pascal %>SinglePageApplicationStrings": "lib/loc/{locale}.js"
+  }
+}

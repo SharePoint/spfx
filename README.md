@@ -75,13 +75,13 @@ The CLI defaults to the stable catalog (`version/latest`); use `--spfx-version n
 
 | Template | Description |
 |----------|-------------|
-| [`spa-generic-react`](templates/spa-generic-react) | Generic React SPFx SinglePageApplication |
-| [`spa-generic-noframework`](templates/spa-generic-noframework) | Generic HTML/CSS SPFx SinglePageApplication |
+| [`single-page-application-generic-react`](templates/single-page-application-generic-react) | Generic React SPFx SinglePageApplication |
+| [`single-page-application-generic-noframework`](templates/single-page-application-generic-noframework) | Generic HTML/CSS SPFx SinglePageApplication |
 
 Create a standalone SharePoint application using React 18 or plain HTML/CSS:
 
 ```bash
-spfx create --template spa-generic-react --spfx-version next --library-name my-spa --component-name "My Application"
+spfx create --template single-page-application-generic-react --spfx-version next --library-name my-application --component-name "My Application"
 ```
 
 ### Extensions

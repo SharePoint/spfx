@@ -123,14 +123,14 @@ Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/S
 
 | Name | Description |
 |------|-------------|
-| `spa-generic-react` | Generic React SPFx SinglePageApplication |
-| `spa-generic-noframework` | Generic HTML/CSS SPFx SinglePageApplication |
+| `single-page-application-generic-react` | Generic React SPFx SinglePageApplication |
+| `single-page-application-generic-noframework` | Generic HTML/CSS SPFx SinglePageApplication |
 
 Create a standalone SharePoint application using React 18 or plain HTML/CSS.
 
 ```bash
-spfx create --template spa-generic-react --spfx-version next --library-name my-spa --component-name "My Application"
-spfx create --template spa-generic-noframework --spfx-version next --library-name my-spa --component-name "My Application"
+spfx create --template single-page-application-generic-react --spfx-version next --library-name my-application --component-name "My Application"
+spfx create --template single-page-application-generic-noframework --spfx-version next --library-name my-application --component-name "My Application"
 ```
 
 ### Extensions
