@@ -68,7 +68,7 @@
    * This design avoids unnecessary churn in this file.
    */
   "allowedAlternativeVersions": {
-    // The React SPA uses React 18; existing React templates retain React 17.
+    // The React single-page application uses React 18; existing React templates retain React 17.
     "@types/react": ["18.3.1"],
     "@types/react-dom": ["18.3.0"],
     "react": ["18.3.1"],
