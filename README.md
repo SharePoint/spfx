@@ -60,8 +60,8 @@ See the [CLI README](apps/spfx-cli/README.md) for the full command reference.
 
 ## Templates
 
-All templates target **SPFx 1.25.0-beta.0** by default.
-Use `--spfx-version` to target a different release branch.
+Templates in this branch target **SPFx 1.25.0-beta.0**.
+The CLI defaults to the stable catalog (`version/latest`); use `--spfx-version next` to select the prerelease catalog.
 
 ### Web Parts
 
@@ -81,7 +81,7 @@ Use `--spfx-version` to target a different release branch.
 Create a standalone SharePoint application using React 18 or plain HTML/CSS:
 
 ```bash
-spfx create --template spa-generic-react --library-name my-spa --component-name "My Application"
+spfx create --template spa-generic-react --spfx-version next --library-name my-spa --component-name "My Application"
 ```
 
 ### Extensions
