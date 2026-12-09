@@ -17,7 +17,7 @@ npm run build
 
 The build runs tests and packages the solution. Use `npm test` or `npm run package-solution` to run those steps separately.
 
-Set `tenantDomain` in `config/serve.json` for your SPA-enabled development tenant and run `npm start`. The launch URL selects your application by component ID:
+Replace `{tenantDomain}` in `config/serve.json` with your SPA-enabled development tenant's domain (for example, `contoso.sharepoint.com`), then run `npm start`. The launch URL selects your application by component ID:
 
 ```text
 https://{tenantDomain}/_layouts/15/PortableComponent.aspx?componentType=SinglePageApplication&componentId=60e27042-e962-5276-be9d-55ffb0bf132f
