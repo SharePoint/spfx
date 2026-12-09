@@ -19,8 +19,8 @@ importers:
   ../../api/spfx-template-api:
     dependencies:
       '@microsoft/spfx-heft-plugins':
-        specifier: 1.24.1
-        version: 1.24.1(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
       '@rushstack/node-core-library':
         specifier: ~5.25.0
         version: 5.25.0(@types/node@22.19.13)
@@ -105,30 +105,30 @@ importers:
   ../../examples/ace-data-visualization:
     dependencies:
       '@microsoft/sp-adaptive-card-extension-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-property-pane':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -157,30 +157,30 @@ importers:
   ../../examples/ace-generic-card:
     dependencies:
       '@microsoft/sp-adaptive-card-extension-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-property-pane':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -209,30 +209,30 @@ importers:
   ../../examples/ace-generic-image-card:
     dependencies:
       '@microsoft/sp-adaptive-card-extension-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-property-pane':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -261,30 +261,30 @@ importers:
   ../../examples/ace-generic-primarytext-card:
     dependencies:
       '@microsoft/sp-adaptive-card-extension-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-property-pane':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -313,30 +313,30 @@ importers:
   ../../examples/ace-search-card:
     dependencies:
       '@microsoft/sp-adaptive-card-extension-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-property-pane':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -365,8 +365,8 @@ importers:
   ../../examples/copilot-component-minimal:
     dependencies:
       '@microsoft/sp-copilot-component':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
@@ -375,17 +375,17 @@ importers:
         version: 4.4.3
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -411,11 +411,11 @@ importers:
   ../../examples/copilot-component-noframework:
     dependencies:
       '@microsoft/sp-copilot-component':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-lodash-subset':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       tslib:
         specifier: 2.3.1
         version: 2.3.1
@@ -424,17 +424,17 @@ importers:
         version: 4.4.3
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -466,11 +466,11 @@ importers:
         specifier: 2.0.314
         version: 2.0.314(react@17.0.1)
       '@microsoft/sp-copilot-component':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-http':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       react:
         specifier: 17.0.1
         version: 17.0.1
@@ -485,17 +485,17 @@ importers:
         version: 4.4.3
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -533,33 +533,33 @@ importers:
   ../../examples/extension-application-customizer:
     dependencies:
       '@microsoft/decorators':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-application-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-dialog':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -588,30 +588,30 @@ importers:
   ../../examples/extension-fieldcustomizer-minimal:
     dependencies:
       '@microsoft/decorators':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-listview-extensibility':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -640,30 +640,30 @@ importers:
   ../../examples/extension-fieldcustomizer-noframework:
     dependencies:
       '@microsoft/decorators':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-listview-extensibility':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -695,14 +695,14 @@ importers:
         specifier: ^8.106.4
         version: 8.125.5(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/decorators':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-listview-extensibility':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       react:
         specifier: 17.0.1
         version: 17.0.1
@@ -714,17 +714,17 @@ importers:
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -765,36 +765,36 @@ importers:
   ../../examples/extension-formcustomizer-noframework:
     dependencies:
       '@microsoft/decorators':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-listview-extensibility':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-lodash-subset':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-office-ui-fabric-core':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -826,20 +826,20 @@ importers:
         specifier: ^8.106.4
         version: 8.125.5(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/decorators':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-listview-extensibility':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-lodash-subset':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-office-ui-fabric-core':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       react:
         specifier: 17.0.1
         version: 17.0.1
@@ -851,17 +851,17 @@ importers:
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -902,33 +902,33 @@ importers:
   ../../examples/extension-listviewcommandset:
     dependencies:
       '@microsoft/decorators':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-dialog':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-listview-extensibility':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -957,30 +957,30 @@ importers:
   ../../examples/extension-search-query-modifier:
     dependencies:
       '@microsoft/decorators':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-search-extensibility':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -1013,17 +1013,17 @@ importers:
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -1162,39 +1162,39 @@ importers:
   ../../examples/webpart-minimal:
     dependencies:
       '@microsoft/sp-component-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-lodash-subset':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-office-ui-fabric-core':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-property-pane':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-webpart-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -1223,39 +1223,39 @@ importers:
   ../../examples/webpart-noframework:
     dependencies:
       '@microsoft/sp-component-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-lodash-subset':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-office-ui-fabric-core':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-property-pane':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-webpart-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       tslib:
         specifier: 2.3.1
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -1287,23 +1287,23 @@ importers:
         specifier: ^8.106.4
         version: 8.125.5(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-component-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-core-library':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-lodash-subset':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-office-ui-fabric-core':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0
       '@microsoft/sp-property-pane':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/sp-webpart-base':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       react:
         specifier: 17.0.1
         version: 17.0.1
@@ -1315,17 +1315,17 @@ importers:
         version: 2.3.1
     devDependencies:
       '@microsoft/eslint-config-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/eslint-plugin-spfx':
-        specifier: 1.24.1
-        version: 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@microsoft/sp-module-interfaces':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/spfx-web-build-rig':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
+        specifier: 1.25.0-beta.0
+        version: 1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)
       '@rushstack/eslint-config':
         specifier: 4.8.0
         version: 4.8.0(eslint@8.57.1)(typescript@5.8.3)
@@ -3417,24 +3417,13 @@ packages:
   '@microsoft/app-manifest@1.1.4-beta.2026101507.0':
     resolution: {integrity: sha512-oGrCbUmdeTO+zVaO9VjR+BhWreTXxD8vXd/YzFw0FUbUTa3o5vkOG9Egt4BTWgUKCM0630ebt3ImdV3GUflmgA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/app-manifest/-/app-manifest-1.1.4-beta.2026101507.0.tgz}
 
-  '@microsoft/decorators@1.24.1':
-    resolution: {integrity: sha512-YkwSAQCkrAtqjhrdYnlRlzeISkG2CnrErTDxbbwgKYdLe3/leHLegnu5CUHVDBagKsujbar/czZBCFVuWGN30w==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/decorators/-/decorators-1.24.1.tgz}
+  '@microsoft/decorators@1.25.0-beta.0':
+    resolution: {integrity: sha512-iZadZ4xanNifA9afHuULrsNZxykIQQKio2QhWXNbuwWUpTwJCQWFlRwdUM1RuDfuMIjUUTStvWrea8Qzt2FqQw==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
-  '@microsoft/eslint-config-spfx@1.24.1':
-    resolution: {integrity: sha512-HXurcmZj18r7hQ3of+XU+HAGsS5lk9gQKHi7kY/n19iS7vO21qDbkXrlM+WwpgGDvhMfVSqfap9miO3S/YfzcA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/eslint-config-spfx/-/eslint-config-spfx-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-    peerDependencies:
-      eslint: ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0
 
   '@microsoft/eslint-config-spfx@1.25.0-beta.0':
     resolution: {integrity: sha512-66PbNkHMLhEsZm9uhqqRFOngJdotbCOu2nMXlulQ8YuABhGjbhkyatHTQ1/arIjnsG8Hn/U9VDc/OMfNHCJFwA==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-    peerDependencies:
-      eslint: ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0
-
-  '@microsoft/eslint-plugin-spfx@1.24.1':
-    resolution: {integrity: sha512-xBU1gKAZFvx+/MtOrzvBuFvuDaIrW04riYHDYwn1SKnU2xzkp9stUdMO5o5UzPH1iT5qIoUK2ibXzOTmnPUy3g==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/eslint-plugin-spfx/-/eslint-plugin-spfx-1.24.1.tgz}
     peerDependencies:
       eslint: ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0
 
@@ -3470,16 +3459,12 @@ packages:
       stream-browserify:
         optional: true
 
-  '@microsoft/sp-adaptive-card-extension-base@1.24.1':
-    resolution: {integrity: sha512-ruUnsne7mP8/b2/J5GS+UcXl5HAOX7FnzsEc9FvQCQB+89/NtvZjT4E8zkaO9rgs7Y1CedzjA2+TleEKOXHyZw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-adaptive-card-extension-base/-/sp-adaptive-card-extension-base-1.24.1.tgz}
+  '@microsoft/sp-adaptive-card-extension-base@1.25.0-beta.0':
+    resolution: {integrity: sha512-f+nSoUYoI6Iiz/yJI29IKYQ6sMNx1WJDMUiluDsqjQo13g9VWu/jztQy7OScIQsQNZINBfDIPhbEu7B6HI6Ebg==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
-  '@microsoft/sp-application-base@1.24.1':
-    resolution: {integrity: sha512-yg1v9DmL8hXMp0y/cn1HPzA8VEAcPUnmHIzYbCFYuuMLRfQIFwzEsF93tNwas1hsjrch7rfnOq2d28oNnZcA3g==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-application-base/-/sp-application-base-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
-  '@microsoft/sp-component-base@1.24.1':
-    resolution: {integrity: sha512-cCygZ5rmbyL3DGTW9djtlj3CuoPEw3Yn3k2Lbbc1Qe6dPw5ioyKywwaT49LUlxFjzl2nYYicUdQz7QG0rdCR+Q==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-component-base/-/sp-component-base-1.24.1.tgz}
+  '@microsoft/sp-application-base@1.25.0-beta.0':
+    resolution: {integrity: sha512-H1qFXvSJj1XBH+H9laA4V5OezmMvxoDHCeCHhanHx2LuEULF2m2L/NZ75O5rZKSdvnAt8NpwAS34Nb2imZWNow==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
   '@microsoft/sp-component-base@1.25.0-beta.0':
@@ -3491,99 +3476,57 @@ packages:
       react: '>=17.0.1 <19.0.0'
       react-dom: '>=17.0.1 <19.0.0'
 
-  '@microsoft/sp-copilot-component@1.24.1':
-    resolution: {integrity: sha512-vDEPZm/FRo4WRJL6AcpJnMkUu+qXbw8iA3NMMPCpPtOfepMMbg36nrPQQNya5xkG9UZbBN93vE+iOC4EZEvsbQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-copilot-component/-/sp-copilot-component-1.24.1.tgz}
+  '@microsoft/sp-copilot-component@1.25.0-beta.0':
+    resolution: {integrity: sha512-pHRmNQtJc3MUnhUca5iyis6ROBdAvYF4QouGP77rQ/lmeKc6OCRsOI3fnSPZoKdjGTsk7+Xuc+SeLJePdgaB8A==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
-  '@microsoft/sp-core-library@1.24.1':
-    resolution: {integrity: sha512-IhZqDYyy9tvddetHXwLVX5cEF2Y4tdyoSlU1adV6/dlsDvzPN1CVzLOzX5kJ5vDmUsqM04hAZnQoO9iYbVgMxg==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-core-library/-/sp-core-library-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-    peerDependencies:
-      '@types/react': '>=17.0.45 <19.0.0'
-      '@types/react-dom': '>=17.0.17 <19.0.0'
-      react: '>=16.13.1 <19.0.0'
-      react-dom: '>=16.13.1 <19.0.0'
 
   '@microsoft/sp-core-library@1.25.0-beta.0':
     resolution: {integrity: sha512-nEkrhaE0LT4p62YLQeUwpxSo+NngJ+/myXlRrKj+R7hDYg0V1NEaIak9pmO8LSgvXsSZLXofjUE8uvhmXhiN8w==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
-  '@microsoft/sp-css-loader@1.24.1':
-    resolution: {integrity: sha512-z/4aMHTk/DlC9Mtjz9VMfGFDwAt5Gfb/hNbOm5riz6tFB3dDOXV4ouOgPi+vR4hyb5popXgJ+1LA9xuku+XH5g==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-css-loader/-/sp-css-loader-1.24.1.tgz}
-    peerDependencies:
-      webpack: ^5.88.1
 
   '@microsoft/sp-css-loader@1.25.0-beta.0':
     resolution: {integrity: sha512-Tnp+yjCc1wa1cACZNBRLehoLM8PSsgytIvvn3C7FPgxfyBD/DpWbZHNWoEo8jM4v/TG9u8iMzc1Dt1mZxQsGCA==}
     peerDependencies:
       webpack: ^5.88.1
 
-  '@microsoft/sp-diagnostics@1.24.1':
-    resolution: {integrity: sha512-Eqisb3g7YJTPtjjuRGJE5F7vssO6OUg32bqZrEJcTSl/k14MfQhncX6eUWpDPaFaHbmOQnh2L1w/3xUe9IAqHQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-diagnostics/-/sp-diagnostics-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
   '@microsoft/sp-diagnostics@1.25.0-beta.0':
     resolution: {integrity: sha512-iM1botBLAdMwoXYWF5PrvLMRzYvC18xaMKs/AzYDDEurs3Jz4bpA0r/zld3aDAJ+b7JSniZm9c9KHwzeABDKIA==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
-  '@microsoft/sp-dialog@1.24.1':
-    resolution: {integrity: sha512-GBEiuhWqpx8lzgI/kiChSwtwydjaGRfYXAtV7rsVCuKKtOxWTQPvuR/xabMVfU9OFljau5q9QJYm2ugcFyEn9Q==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-dialog/-/sp-dialog-1.24.1.tgz}
+  '@microsoft/sp-dialog@1.25.0-beta.0':
+    resolution: {integrity: sha512-kY1E3Ta1yggzChzikTxR20iIy4vy12cvtOFvOLx93mAoS8C5txeZsykFg14R+kjmYLZNGYY5OiTNY/D4ledyKw==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
     peerDependencies:
       '@types/react': '>=17.0.45 <19.0.0'
-      '@types/react-dom': '>=17.0.17 <19.0.0'
-
-  '@microsoft/sp-dynamic-data@1.24.1':
-    resolution: {integrity: sha512-hlzjVYy2e3e7w7l/Wl2iuBY9+U34GuUr1WCXi1Yp5qOmNFGB8VNLyAvRvJi6PPsLSGjTWb5w1X8CXGHGWPstVQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-dynamic-data/-/sp-dynamic-data-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
+      '@types/react-dom': '>=17.0.0 <19.0.0'
+      react: '>=17.0.1 <19.0.0'
+      react-dom: '>=17.0.1 <19.0.0'
 
   '@microsoft/sp-dynamic-data@1.25.0-beta.0':
     resolution: {integrity: sha512-LVa5x7EW4VuoQUhxxuwrW6uRNF7B9lpQTyQ6tlh5FYpUcK3xdj5m9L1R6dcTXcNeAXnrknJJ6488sQcEaKLE6A==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
-  '@microsoft/sp-extension-base@1.24.1':
-    resolution: {integrity: sha512-nTFQNonk7VKKdt9bOk3SSu8TId7rwl25g50H9onIBWDTLvljcDeQJZNec2XAJxrq2Y/NSTcucWdRrclJWrnYKw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-extension-base/-/sp-extension-base-1.24.1.tgz}
+  '@microsoft/sp-extension-base@1.25.0-beta.0':
+    resolution: {integrity: sha512-vcdVEwYG97Ao1g85lOHxMu7gpfjds3/reD5EWrfcxKtItOEtzhmVyBUY7Js8uVJILNNOvj+p9HQo8hff7iB9uA==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
-  '@microsoft/sp-http-base@1.24.1':
-    resolution: {integrity: sha512-wjhjoKo9COQ0PR/psQEcrOSUmWRlT0pXIJflowhME7Xy7uhCvdbuGgAjsOYF2/R3ycNQAIZvZbLilbtwzk7w5g==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-http-base/-/sp-http-base-1.24.1.tgz}
 
   '@microsoft/sp-http-base@1.25.0-beta.0':
     resolution: {integrity: sha512-8s1Sw9HJKrcTOFQONG0iKRsKxtwHAIIhox1uuliOX1y8rVIkAMtjIkRVt+VDxz5iOPaPw5F41aTw5RBQh4i+uw==}
 
-  '@microsoft/sp-http-msgraph@1.24.1':
-    resolution: {integrity: sha512-R5+SdztxKeIPtifds8ChE16+zzbo/nONdLcp/En3rWJ5lUa224MqABFmPhnu1soYERdRKk7myZWWXTFK5O6Xvg==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-http-msgraph/-/sp-http-msgraph-1.24.1.tgz}
-
   '@microsoft/sp-http-msgraph@1.25.0-beta.0':
     resolution: {integrity: sha512-3vJMWj7n09FLaBLJ+++VKvf9avTGfo08qjs8+XfxxCo6whTOhwj6adwDoCsD52SiJ9d+gGKizUqKx9GbyU4Qzw==}
-
-  '@microsoft/sp-http@1.24.1':
-    resolution: {integrity: sha512-LSfPPoY73FcVJDpDojjz7lx078v2zD4hHh74DsJ6lDnhyAh0CTGP0bKhQQ5kxSJniTA/UBwfgr+xuCRXGUaOpw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-http/-/sp-http-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
   '@microsoft/sp-http@1.25.0-beta.0':
     resolution: {integrity: sha512-tTfky/Ro2SvgEydxPPwhIqrZohtRwGsJOHmD5/HqRfFSJlLfSZ8tPtBdlvAJjuG/VZr4CnNZhEP2SvoohIe7ww==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
-  '@microsoft/sp-image-helper@1.24.1':
-    resolution: {integrity: sha512-1iDyPfQmlWZR/XnzgkGiadBxABhI4wm24cvXJOvJoNtzSStwzFOELF4HduZSjbN4+WFpugUOiOyPGe0TgpBqBw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-image-helper/-/sp-image-helper-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-    peerDependencies:
-      '@types/react': '>=17.0.45 <19.0.0'
-      '@types/react-dom': '>=17.0.17 <19.0.0'
-      react: '>=16.13.1 <18.0.0'
-      react-dom: '>=16.13.1 <18.0.0'
-
-  '@microsoft/sp-listview-extensibility@1.24.1':
-    resolution: {integrity: sha512-eus3XHsnAi+atVAMERc+xuhXNRsgY7gLe7pYhoxB97kqFaLBTAXMj5RV6DGsauRlMgJi/M2xVx6mibp/MvWreA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-listview-extensibility/-/sp-listview-extensibility-1.24.1.tgz}
+  '@microsoft/sp-image-helper@1.25.0-beta.0':
+    resolution: {integrity: sha512-tzxnnS8GMJ36v0WEHsWup0Yor8zTne4gcTs6rAYiGZClH8AGghdjMJ91sA1Ej4nI1+Xy9adZH5o7AkXYajes0Q==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
-  '@microsoft/sp-loader@1.24.1':
-    resolution: {integrity: sha512-vCEO+ai9DDgzOa0KOaeHQ49YFuplqdAguLSTRgPz5LAIkBazfoMs4U6iV7riI7q3eV+sy+l5/ehGYuGB6b8QKQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-loader/-/sp-loader-1.24.1.tgz}
+  '@microsoft/sp-listview-extensibility@1.25.0-beta.0':
+    resolution: {integrity: sha512-7IYX1v1kZBzLJ7WBHGA3HqMXtmKZqQoYd8Wey2fC+SbX6OGkWySCVtErG3qk0SfbittzZNqrJLTfC8KVoZmWRA==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-    peerDependencies:
-      '@types/react': '>=17.0.45 <19.0.0'
-      '@types/react-dom': '>=17.0.17 <19.0.0'
 
   '@microsoft/sp-loader@1.25.0-beta.0':
     resolution: {integrity: sha512-n1b7hh6wYxt1TyAdxycnQFmLVzjKl3ZYxeALaa+oCg7xnrwYRj5b/RUToW120O76GyH+Cz5WTmsu2sATETHrsQ==}
@@ -3594,78 +3537,58 @@ packages:
       react: '>=17.0.1 <19.0.0'
       react-dom: '>=17.0.1 <19.0.0'
 
-  '@microsoft/sp-lodash-subset@1.24.1':
-    resolution: {integrity: sha512-oouDHl/Hd1ldJ8ZtWKVT59EVbWVw/QDpoNYH4jYN8AgOHVC6Sv1ntKo3OU2FbiZ7gC4Z4dcDnOrAtgh9L/RxnA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-lodash-subset/-/sp-lodash-subset-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
   '@microsoft/sp-lodash-subset@1.25.0-beta.0':
     resolution: {integrity: sha512-rUOLqwzLwsgfpesONjiq9R//xAtvi5T/uKEytHYCMsz2BF+34YJjYqAbKHN8nBNKhP4+5BdzSoQJj1a5hbQAQA==}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
-  '@microsoft/sp-module-interfaces@1.24.1':
-    resolution: {integrity: sha512-+HoQTyU4WvzApqAnKSkFRdhoG9E85b+rSTUg2Ct3bxkJcRQto4wQvzjcOgVIyvGh+NRBPtRbJRKMHbg+EYGubQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-module-interfaces/-/sp-module-interfaces-1.24.1.tgz}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
   '@microsoft/sp-module-interfaces@1.25.0-beta.0':
     resolution: {integrity: sha512-/k6RtHDk2jwPQJ0UC74heWdzWFyVWpCpxoseABo1RrfHUxr8hGWpWWkj3i8iGGpfpi9maEij0JOtAXpZZQz9gA==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
-  '@microsoft/sp-odata-types@1.24.1':
-    resolution: {integrity: sha512-133tGAGYOzRHqokqmUzCHJDur8YSNlCJsuKeTNOMJZ01xASDSzwScwj/uqrcN0KJEsCj6FdKC5OHrcswfZXXfQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-odata-types/-/sp-odata-types-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
   '@microsoft/sp-odata-types@1.25.0-beta.0':
     resolution: {integrity: sha512-jvmO06lN2iPZpf2VC7VnU4xYdFtcbbt11WGzQn7lKnktKK1I5tImlxZOxhDjnr5+AXuexxyEAdYfRZdMKli6qg==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
-  '@microsoft/sp-office-ui-fabric-core@1.24.1':
-    resolution: {integrity: sha512-JRuzKKDGOgc+Hlvd0b5ZPfVKqpL+gXGFHHQ9+bHo6AGs2Wq0y4ZKPbrOr2TdLy7Gdh7IK+tlkSzjl5X6owqEuA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-office-ui-fabric-core/-/sp-office-ui-fabric-core-1.24.1.tgz}
-    engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
-
-  '@microsoft/sp-page-context@1.24.1':
-    resolution: {integrity: sha512-9AuFSUjLtnOt4v6psDu9tc1oaazTWe8ElJcaI1x6mmm96V+s/mmsCg+jNGQjpyStCDJyOOWFZQuQIz/VlzTU3g==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-page-context/-/sp-page-context-1.24.1.tgz}
+  '@microsoft/sp-office-ui-fabric-core@1.25.0-beta.0':
+    resolution: {integrity: sha512-wvZXkekiNJH9bqu/8M6TnLmgIGDMQ7D6KlXbJeql1/Ewn6l56RCIye6Wo3CzyWHVC+RpQTdhfPTEcN92zfd//Q==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
   '@microsoft/sp-page-context@1.25.0-beta.0':
     resolution: {integrity: sha512-F9kquYFogYuxFz3jWXsWptI1s957GCILYnc3ywc8+WRKo7j6B5iYXVfdaaDID4FPnD6KjjTTmeZdbzp+MRo/Sg==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
-  '@microsoft/sp-property-pane@1.24.1':
-    resolution: {integrity: sha512-wevLk8XXu/HBueQcKn3GG29rsCTdnIlyCbOXTjlj0VEUoAuo4oDY/wJx+rnFNa/H9gwgRNDfp/wbHHYXn/fUhg==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-property-pane/-/sp-property-pane-1.24.1.tgz}
+  '@microsoft/sp-property-pane@1.25.0-beta.0':
+    resolution: {integrity: sha512-A60DwTth64M1jG1sqqDRxBl5ypzv2/nACuPOJS32G7efuojqTn7y0koYHdfksU+whpdB9zBDFqBSHRS33yrTWQ==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
     peerDependencies:
       '@types/react': '>=17.0.45 <19.0.0'
-      '@types/react-dom': '>=17.0.17 <19.0.0'
+      '@types/react-dom': '>=17.0.0 <19.0.0'
+      react: '>=17.0.1 <19.0.0'
+      react-dom: '>=17.0.1 <19.0.0'
 
-  '@microsoft/sp-search-extensibility@1.24.1':
-    resolution: {integrity: sha512-bcgIPdbKDhmIrBF3zjA1KYlcr+5YxWyL0Izddxyhl05MAX5epysBUnY/Hu0qFPYbmhv5yGgss14KBDCXSjtpAg==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-search-extensibility/-/sp-search-extensibility-1.24.1.tgz}
+  '@microsoft/sp-search-extensibility@1.25.0-beta.0':
+    resolution: {integrity: sha512-l8JWLXSmiDKW3ZaFkGs6dMZ13fr9Z2SDEx1Q/rsHpEhbQlADCmEHd+9ImK0Q7Uj+C9OWwDcvpOsGPnO/Vn8upQ==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
 
   '@microsoft/sp-single-page-application-base@1.25.0-beta.0':
     resolution: {integrity: sha512-afcph43DKg5xKph8QCbqF0hFsxf9JxCw9FtuUNh1i1KwaRDCx3c9D/Vr3SUOV656NyhciPoedywUuQneQoJ07Q==}
 
-  '@microsoft/sp-top-actions@1.24.1':
-    resolution: {integrity: sha512-o+6jNHGGi3QWbLFXTh1JZkc0bGy9ty9AIDUNwKDuUBkXhiR2tDLOkj6f4xT6VTY35OzGT+Xb3EcoZgv2WsQfpA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-top-actions/-/sp-top-actions-1.24.1.tgz}
+  '@microsoft/sp-top-actions@1.25.0-beta.0':
+    resolution: {integrity: sha512-6yRl3iNqS51j6tOOnn9/XfwGLS+O+oABKBubvDvqRFnPnIS1fIBGWnU4upQm/N6bNJJUHT7ZwaHaay3b+OX5Iw==}
 
-  '@microsoft/sp-webpart-base@1.24.1':
-    resolution: {integrity: sha512-0Ot5/Gqwmy1YmsIzzwoOJ1i4jcNday/KDVVrPpho9DMMfNAcJULyXUFPf2Rp4A+aaaAON0yeWdZc+s93/t0j+w==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/sp-webpart-base/-/sp-webpart-base-1.24.1.tgz}
+  '@microsoft/sp-webpart-base@1.25.0-beta.0':
+    resolution: {integrity: sha512-4tbsDFQ9Ebw6TqdCa0VUlCmDPy1rMHCiuWV4YbM6lNH+pxY/q7EgRsN3bYjcoJP8mSU5oeLqeoJb7fPvxvxrHw==}
     engines: {node: '>=18.17.1 <19.0.0 || >=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0'}
     peerDependencies:
       '@types/react': '>=17.0.45 <19.0.0'
-      '@types/react-dom': '>=17.0.17 <19.0.0'
-
-  '@microsoft/spfx-heft-plugins@1.24.1':
-    resolution: {integrity: sha512-Qtk/Ra5GN7VOItvxV52mNXOkpBxQCG7Me92pTZRTqX5eppYaXJ+cfk5behKWFAtnxVjmpnDYiqGeTYms/9DYpw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/spfx-heft-plugins/-/spfx-heft-plugins-1.24.1.tgz}
-    peerDependencies:
-      '@rushstack/heft': ^1.1.5
+      '@types/react-dom': '>=17.0.0 <19.0.0'
+      react: '>=17.0.1 <19.0.0'
+      react-dom: '>=17.0.1 <19.0.0'
 
   '@microsoft/spfx-heft-plugins@1.25.0-beta.0':
     resolution: {integrity: sha512-VemjDKNnevD7+F6Aoy7yr9w5POsKnWln9VGk1XRtu1Ivgb26TIAsZndvg23TqAs/EQZ+hIShHQ8zkkcy60mYSQ==}
     peerDependencies:
       '@rushstack/heft': ^1.1.5
-
-  '@microsoft/spfx-web-build-rig@1.24.1':
-    resolution: {integrity: sha512-5zUxIiU3rQHyBK7N24280nKj7wPB5nxTzPUSibGDCbADtUk0ufF63raAIfy88kpp7tLYUC7hHDGmrcWNdWOcUw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@microsoft/spfx-web-build-rig/-/spfx-web-build-rig-1.24.1.tgz}
 
   '@microsoft/spfx-web-build-rig@1.25.0-beta.0':
     resolution: {integrity: sha512-wnAZpBTEDZAKD1SxPNjilqGaLmGDocH21XrA/GCZdmSn0VPLw8bvuvTigeX01d2mJdRB5ad94uDUZuYMiIrWfA==}
@@ -3851,14 +3774,8 @@ packages:
     engines: {node: '>=20.9.0'}
 
   '@rushstack/heft-config-file@0.20.17':
-    resolution: {integrity: sha512-zg2kIyWSZs3yauGi6f6auvkwJKO9+SMpG0T/siMiMLsEL1cvV6iRzzoQcyDGzx3vPwiDhwbMtWsNs3hs9vQWwg==}
+    resolution: {integrity: sha512-zg2kIyWSZs3yauGi6f6auvkwJKO9+SMpG0T/siMiMLsEL1cvV6iRzzoQcyDGzx3vPwiDhwbMtWsNs3hs9vQWwg==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/heft-config-file/-/heft-config-file-0.20.17.tgz}
     engines: {node: '>=20.9.0'}
-
-  '@rushstack/heft-dev-cert-plugin@1.1.30':
-    resolution: {integrity: sha512-kOgFRZCgb96nC1p8PpxHG1mDExXTAJ6ZwjMHlWAuotePCB2Gcq7vB6v8v9KmBgURkcRtjUjREkmIxRuJl2p/CQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/heft-dev-cert-plugin/-/heft-dev-cert-plugin-1.1.30.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@rushstack/heft': ^1.3.2
 
   '@rushstack/heft-dev-cert-plugin@1.1.31':
     resolution: {integrity: sha512-9Yxx/rbNGoR6dgrKVFEF1KkFlsOPU0V8d2szsYJBCCpP0eCXPtI1kcETuKcPTfOAvI4qg5FZJgbKmyC36NdbCA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/heft-dev-cert-plugin/-/heft-dev-cert-plugin-1.1.31.tgz}
@@ -3915,23 +3832,11 @@ packages:
     peerDependencies:
       '@rushstack/heft': ^1.3.2
 
-  '@rushstack/heft-sass-plugin@1.5.0':
-    resolution: {integrity: sha512-Qsbdqxx8d46L5x5nSdGb7fT2LOyDY6o6f9jZs4mXobArbCv87Gy7Fxt/2JOVc/eeAbEGh18wVBMg4mjEm5UFYA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/heft-sass-plugin/-/heft-sass-plugin-1.5.0.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@rushstack/heft': ^1.3.2
-
   '@rushstack/heft-sass-plugin@1.5.1':
     resolution: {integrity: sha512-/IVAEGAzq5A6f/3HckBawtZj5OkGIJ5pzEekgRkAxoso+9qV5G7nCihurzJykEABIIh/B4FPqxpi1f36pFyi3w==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/heft-sass-plugin/-/heft-sass-plugin-1.5.1.tgz}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       '@rushstack/heft': ^1.3.3
-
-  '@rushstack/heft-static-asset-typings-plugin@0.1.26':
-    resolution: {integrity: sha512-ZQ8GMp3uO6u2dlYYX7j7Y+V4J6ALMIao1EUw93oU2bs5z5MRNyG8PLgs+WDsZkosiiZRxw5K6fU48tEzh0VCbA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/heft-static-asset-typings-plugin/-/heft-static-asset-typings-plugin-0.1.26.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@rushstack/heft': ^1.3.2
 
   '@rushstack/heft-static-asset-typings-plugin@0.1.27':
     resolution: {integrity: sha512-Daf1iDjDxx1tDAUdyCfMsMnicixAf1Xk6LSym7SkoV12yRYqaU5E4UIaGXLkiAXa0XaRk0Jjm+goEE7TWo/8fA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/heft-static-asset-typings-plugin/-/heft-static-asset-typings-plugin-0.1.27.tgz}
@@ -3975,30 +3880,13 @@ packages:
     engines: {node: '>=20.9.0'}
     hasBin: true
 
-  '@rushstack/loader-raw-script@1.6.29':
-    resolution: {integrity: sha512-ENIKQgjngjkR3qBWamQV3Glu9pl8StUhLCaEicDA11VFYfVEZOzWWD5sA1vPs56zO/21Jp17bCdf9xWtxVHFiA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/loader-raw-script/-/loader-raw-script-1.6.29.tgz}
-    engines: {node: '>=20.9.0'}
-
   '@rushstack/loader-raw-script@1.6.30':
     resolution: {integrity: sha512-sC9SgM9zWKkfeCVRO/6J60ue6Bd5ZrrJRjDU0GLgESY0tJEE44QV9uW2AgjSHw2eklQjXysHvRXhGbGEIQnf1A==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/loader-raw-script/-/loader-raw-script-1.6.30.tgz}
-    engines: {node: '>=20.9.0'}
-
-  '@rushstack/localization-utilities@0.16.7':
-    resolution: {integrity: sha512-OowVM+BWAt4LB+u7+I5t9qYnaPunwBNM2j47sFNjQSyyoN6dEBi/xfd8t6iBje5tb6V3axkCMXfiHPcnmpiccw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/localization-utilities/-/localization-utilities-0.16.7.tgz}
     engines: {node: '>=20.9.0'}
 
   '@rushstack/localization-utilities@0.16.8':
     resolution: {integrity: sha512-q/69b782KKUx9xXhH7hHEFWPi6TpvYPt9fUUQD0MV6xq2P/WzXsPcqf9Idf3+RnWaSUWk/aDoc57b86i3t6n5g==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/localization-utilities/-/localization-utilities-0.16.8.tgz}
     engines: {node: '>=20.9.0'}
-
-  '@rushstack/module-minifier@0.9.31':
-    resolution: {integrity: sha512-jGk5Chsweo4cp2lD8PegcHqh37w3GynZ+lohAnZKggVgx2a+V2bDYRwglWSHnc13VWFqlxQ/Eyn6Y9xm1RgLhQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/module-minifier/-/module-minifier-0.9.31.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@types/node': '*'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
 
   '@rushstack/module-minifier@0.9.32':
     resolution: {integrity: sha512-hjKvVj6PiLbAg9+rVSbESll8C3y4XIK+VIFWOrfQbAohBYLEuLLwMvIh0LNTssdZ/RuIw4zmKQDwNOFHd/5xAg==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/module-minifier/-/module-minifier-0.9.32.tgz}
@@ -4019,7 +3907,7 @@ packages:
         optional: true
 
   '@rushstack/node-core-library@5.25.1':
-    resolution: {integrity: sha512-ozoRDwIx3jStOYpx86rFyXH4SaUR+DVT6HubQ59avLplJkWXSm5InztYH7RrOzzq9PJXTdq9/+lKX06SfkLVsA==}
+    resolution: {integrity: sha512-ozoRDwIx3jStOYpx86rFyXH4SaUR+DVT6HubQ59avLplJkWXSm5InztYH7RrOzzq9PJXTdq9/+lKX06SfkLVsA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/node-core-library/-/node-core-library-5.25.1.tgz}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       '@types/node': '*'
@@ -4057,18 +3945,8 @@ packages:
     resolution: {integrity: sha1-0opUQLHp9DBGcnunAJ0Y2ZMU8lE=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/rig-package/-/rig-package-0.7.3.tgz}
 
   '@rushstack/rig-package@0.7.4':
-    resolution: {integrity: sha512-SHZdzc9b2ptUb5uvRWALtAceD/QKZ4UAnZjcaKviTMPmHBnW14gs7XDocn6sDv2EqgnxxFPFkpV7/I3cUijCbw==}
+    resolution: {integrity: sha512-SHZdzc9b2ptUb5uvRWALtAceD/QKZ4UAnZjcaKviTMPmHBnW14gs7XDocn6sDv2EqgnxxFPFkpV7/I3cUijCbw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/rig-package/-/rig-package-0.7.4.tgz}
     engines: {node: '>=20.9.0'}
-
-  '@rushstack/set-webpack-public-path-plugin@5.3.31':
-    resolution: {integrity: sha512-mk6pZXD/Xuu/xahwtlHl3NxELT5WLLfd3v0Al8aEMUrYKBpwBIc4feCl36VPsn82xK7UUmAeKHrgtuLGyP/HYg==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/set-webpack-public-path-plugin/-/set-webpack-public-path-plugin-5.3.31.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@types/node': '*'
-      webpack: ^5.68.0
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
 
   '@rushstack/set-webpack-public-path-plugin@5.3.32':
     resolution: {integrity: sha512-zzfZQPyhFBhEuAL18V1hGtipffvRERE3Gt/kjF36uc8G8sUUxWb4+HaYtr1+0bZ6pmb5yUFbdunR7giQ/iI+rA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/set-webpack-public-path-plugin/-/set-webpack-public-path-plugin-5.3.32.tgz}
@@ -4090,7 +3968,7 @@ packages:
         optional: true
 
   '@rushstack/terminal@0.24.7':
-    resolution: {integrity: sha512-o8J9nHOIwfYb0s0eG2WYhx7ed3YIvBXQHVFxYdXCmVdBOkTkdArJcgVzRS8ewUepmlic4nGgJPjKIVaNKSqEnA==}
+    resolution: {integrity: sha512-o8J9nHOIwfYb0s0eG2WYhx7ed3YIvBXQHVFxYdXCmVdBOkTkdArJcgVzRS8ewUepmlic4nGgJPjKIVaNKSqEnA==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/terminal/-/terminal-0.24.7.tgz}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       '@types/node': '*'
@@ -4109,15 +3987,6 @@ packages:
     resolution: {integrity: sha512-pIwhWawZXAT0nTXwvcE/InQ7uaVAgSeIzILMb2mBrI01Hz1yEvxrhV2+DE2Fzux8aZY9OJTdLsI+sk9kZDuAJw==}
     engines: {node: '>=20.9.0'}
 
-  '@rushstack/typings-generator@0.17.7':
-    resolution: {integrity: sha512-ldOgCbDJe7GkgscnADb+wn14Kl51cBigplUMFJ2zNg3pt+QV+H6E+JDKwhEWg1iWIlzZ7K6gNbpOVudo/Kmm5w==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/typings-generator/-/typings-generator-0.17.7.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@types/node': '*'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
   '@rushstack/typings-generator@0.17.8':
     resolution: {integrity: sha512-YCN3Vb6r6JLHTG3aHlBjtV0sYCigomBcV+Nd+CXdLVrm9AzkDm35fWagHsHQzvARPX7QMbKaAuD6oMaHEwXcDg==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/typings-generator/-/typings-generator-0.17.8.tgz}
     engines: {node: '>=20.9.0'}
@@ -4125,18 +3994,6 @@ packages:
       '@types/node': '*'
     peerDependenciesMeta:
       '@types/node':
-        optional: true
-
-  '@rushstack/webpack-plugin-utilities@0.7.10':
-    resolution: {integrity: sha512-cXETvqn10MRIV7soortJeohPSb1/vSaDYlLIHtk6t1gVhxM/sc/z9f91eiO36Yl+BLN2XArUAA7/dnMaUCuTQQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/webpack-plugin-utilities/-/webpack-plugin-utilities-0.7.10.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@types/webpack': ^4.39.8
-      webpack: ^5.35.1 || ^4.31.0
-    peerDependenciesMeta:
-      '@types/webpack':
-        optional: true
-      webpack:
         optional: true
 
   '@rushstack/webpack-plugin-utilities@0.7.11':
@@ -4155,31 +4012,10 @@ packages:
     resolution: {integrity: sha512-qwOIPA8d8ge+xFbWm8rYEhBmC5GFEbePs42WaoNeIwnjCe2AHCPVYM8Fgg/XtXa1ZIxzoec6VNcCNghTb8Vf+w==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/webpack-preserve-dynamic-require-plugin/-/webpack-preserve-dynamic-require-plugin-0.12.30.tgz}
     engines: {node: '>=20.9.0'}
 
-  '@rushstack/webpack5-localization-plugin@0.16.30':
-    resolution: {integrity: sha512-Qvd+FrKTYd5u7hkWLAX/KgEuOw7+UOJ/ahrNT68MBchvLX3UvXfzXMw+RfxZRKpQLJhOj6r+m+MrOcx8WhFtYw==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/webpack5-localization-plugin/-/webpack5-localization-plugin-0.16.30.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@types/node': '*'
-      webpack: ^5.68.0
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
   '@rushstack/webpack5-localization-plugin@0.16.31':
     resolution: {integrity: sha512-idnq7gV9VlwnMDL38yYWyf+gjprGU99QfRB9W5fnCSZ0yXGBC+iOJDPWN5mvTAD2MKajxRVK0KcBtJn/ZfQmVQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/webpack5-localization-plugin/-/webpack5-localization-plugin-0.16.31.tgz}
     engines: {node: '>=20.9.0'}
     peerDependencies:
-      '@types/node': '*'
-      webpack: ^5.68.0
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@rushstack/webpack5-module-minifier-plugin@5.8.31':
-    resolution: {integrity: sha512-gXHPCc+H+9gitmKH2H/x3gSg8nr2ub9O0NkZe6PTy8nid7x7ISNmguLArUjnM+DOOEHrHeUGfmf8J1uC5X3LJQ==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/webpack5-module-minifier-plugin/-/webpack5-module-minifier-plugin-5.8.31.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@rushstack/module-minifier': '*'
       '@types/node': '*'
       webpack: ^5.68.0
     peerDependenciesMeta:
@@ -4193,15 +4029,6 @@ packages:
       '@rushstack/module-minifier': '*'
       '@types/node': '*'
       webpack: ^5.68.0
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@rushstack/worker-pool@0.7.29':
-    resolution: {integrity: sha512-7C6cyElUbbtrqiwYuWJIl20ivzmIwUoP4nKJvjKIWMyjB4BVrRdH7trK3AoKNB7UpQuj/clRe35uTbvyGHwa/g==, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@rushstack/worker-pool/-/worker-pool-0.7.29.tgz}
-    engines: {node: '>=20.9.0'}
-    peerDependencies:
-      '@types/node': '*'
     peerDependenciesMeta:
       '@types/node':
         optional: true
@@ -4703,7 +4530,7 @@ packages:
     engines: {node: '>=12.0'}
 
   agent-base@7.1.4:
-    resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
+    resolution: {integrity: sha1-48121MVI7oldPD/Y3B9sW5Ay56g=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/agent-base/-/agent-base-7.1.4.tgz}
     engines: {node: '>= 14'}
 
   ajv-draft-04@1.0.0:
@@ -5876,7 +5703,7 @@ packages:
     resolution: {integrity: sha512-Pysuw9XpUq5dVc/2SMHpuTY01RFl8fttgcyunjL7eEMhGM3cI4eOmiCycJDVCo/7O7ClfQD3SaI6ftDzqOXYMA==}
 
   http-proxy-agent@7.0.2:
-    resolution: {integrity: sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==}
+    resolution: {integrity: sha1-mosfJGhmwChQlIZYX2K48sGMJw4=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/http-proxy-agent/-/http-proxy-agent-7.0.2.tgz}
     engines: {node: '>= 14'}
 
   http-proxy-middleware@2.0.9:
@@ -5893,7 +5720,7 @@ packages:
     engines: {node: '>=8.0.0'}
 
   https-proxy-agent@7.0.6:
-    resolution: {integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==}
+    resolution: {integrity: sha1-2o3+rH2hMLBcK6S1nJts1mYRprk=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz}
     engines: {node: '>= 14'}
 
   human-signals@2.1.0:
@@ -5913,7 +5740,7 @@ packages:
     engines: {node: '>=0.10.0'}
 
   icss-utils@5.1.0:
-    resolution: {integrity: sha512-soFhflCVWLfRNOPU3iv5Z9VUdT44xFRbzjLsEzSr5AQmgqPMTHdU3PMT1Cf1ssx8fLNJDA1juftYl+PUcv3MqA==}
+    resolution: {integrity: sha1-xr5oWKvQE9do6YNmrkfiXViHsa4=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/icss-utils/-/icss-utils-5.1.0.tgz}
     engines: {node: ^10 || ^12 || >= 14}
     peerDependencies:
       postcss: ^8.1.0
@@ -6791,7 +6618,7 @@ packages:
     resolution: {integrity: sha512-HlsyYdMBnbPQ9Jr/VgJ1YF4scnldvJpJxCVx6KgqPL4dxppsWrJHCIIxQXMJrqGnsRkNPATbeMJ8Yxu7JMsYcA==}
 
   parse5@7.3.0:
-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
+    resolution: {integrity: sha1-1+Ik+nI5nHoXUJn0X8KtAksF7AU=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/parse5/-/parse5-7.3.0.tgz}
 
   parseurl@1.3.3:
     resolution: {integrity: sha1-naGee+6NEt/wUT7Vt2lXeTvC6NQ=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/parseurl/-/parseurl-1.3.3.tgz}
@@ -6923,25 +6750,25 @@ packages:
       postcss: ^8.2.15
 
   postcss-modules-extract-imports@3.1.0:
-    resolution: {integrity: sha512-k3kNe0aNFQDAZGbin48pL2VNidTF0w4/eASDsxlyspobzU3wZQLOGj7L9gfRe0Jo9/4uud09DsjFNH7winGv8Q==}
+    resolution: {integrity: sha1-tEl8uFqcDEtaq+t1m7JejYnxUAI=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/postcss-modules-extract-imports/-/postcss-modules-extract-imports-3.1.0.tgz}
     engines: {node: ^10 || ^12 || >= 14}
     peerDependencies:
       postcss: ^8.1.0
 
   postcss-modules-local-by-default@4.2.0:
-    resolution: {integrity: sha512-5kcJm/zk+GJDSfw+V/42fJ5fhjL5YbFDl8nVdXkJPLLW+Vf9mTD5Xe0wqIaDnLuL2U6cDNpTr+UQ+v2HWIBhzw==}
+    resolution: {integrity: sha1-0VD0ODeDHa4l5AhVluhPb11uw2g=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/postcss-modules-local-by-default/-/postcss-modules-local-by-default-4.2.0.tgz}
     engines: {node: ^10 || ^12 || >= 14}
     peerDependencies:
       postcss: ^8.1.0
 
   postcss-modules-scope@3.2.1:
-    resolution: {integrity: sha512-m9jZstCVaqGjTAuny8MdgE88scJnCiQSlSrOWcTQgM2t32UBe+MUmFSO5t7VMSfAf/FJKImAxBav8ooCHJXCJA==}
+    resolution: {integrity: sha1-G7zN3LOY8delEeCi0dBHcYr0B4w=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/postcss-modules-scope/-/postcss-modules-scope-3.2.1.tgz}
     engines: {node: ^10 || ^12 || >= 14}
     peerDependencies:
       postcss: ^8.1.0
 
   postcss-modules-values@4.0.0:
-    resolution: {integrity: sha512-RDxHkAiEGI78gS2ofyvCsu7iycRv7oqw5xMWn9iMoR0N/7mf9D50ecQqUo5BZ9Zh2vH4bCUR/ktCqbB9m8vJjQ==}
+    resolution: {integrity: sha1-18Xn5ow7s8myfL9Iyguz/7RgLJw=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/postcss-modules-values/-/postcss-modules-values-4.0.0.tgz}
     engines: {node: ^10 || ^12 || >= 14}
     peerDependencies:
       postcss: ^8.1.0
@@ -7492,7 +7319,7 @@ packages:
     resolution: {integrity: sha1-BP58f54e0tZiIzwoyys1ufY/bk8=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/source-map-support/-/source-map-support-0.5.21.tgz}
 
   source-map@0.6.1:
-    resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
+    resolution: {integrity: sha1-dHIq8y6WFOnCh6jQu95IteLxomM=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/source-map/-/source-map-0.6.1.tgz}
     engines: {node: '>=0.10.0'}
 
   source-map@0.7.6:
@@ -8069,7 +7896,7 @@ packages:
     engines: {node: '>=18'}
 
   xml@1.0.1:
-    resolution: {integrity: sha512-huCv9IH9Tcf95zuYCsQraZtWnJvBtLVE0QHMOs8bWyZAFZNDcYjsPq1nEx8jKA9y+Beo9v+7OBPRisQTjinQMw==}
+    resolution: {integrity: sha1-eLpyAgApxbyHuKgaPPzXS0ovweU=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/xml/-/xml-1.0.1.tgz}
 
   xmlchars@2.2.0:
     resolution: {integrity: sha1-Bg/hvLf5x2/ioX24apvDq4lCEMs=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/xmlchars/-/xmlchars-2.2.0.tgz}
@@ -11564,14 +11391,14 @@ snapshots:
       node-fetch: 3.3.2
       strip-bom: 5.0.0
 
-  '@microsoft/decorators@1.24.1':
+  '@microsoft/decorators@1.25.0-beta.0':
     dependencies:
       '@swc/helpers': 0.5.19
       tslib: 2.3.1
 
-  '@microsoft/eslint-config-spfx@1.24.1(eslint@8.57.1)(typescript@5.8.3)':
+  '@microsoft/eslint-config-spfx@1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)':
     dependencies:
-      '@microsoft/eslint-plugin-spfx': 1.24.1(eslint@8.57.1)(typescript@5.8.3)
+      '@microsoft/eslint-plugin-spfx': 1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)
       '@rushstack/eslint-config': 4.8.0(eslint@8.57.1)(typescript@5.8.3)
       '@rushstack/eslint-plugin': 0.23.5(eslint@8.57.1)(typescript@5.8.3)
       '@rushstack/eslint-plugin-security': 0.14.3(eslint@8.57.1)(typescript@5.8.3)
@@ -11601,7 +11428,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@microsoft/eslint-plugin-spfx@1.24.1(eslint@8.57.1)(typescript@5.8.3)':
+  '@microsoft/eslint-plugin-spfx@1.25.0-beta.0(eslint@8.57.1)(typescript@5.8.3)':
     dependencies:
       '@rushstack/eslint-plugin': 0.23.5(eslint@8.57.1)(typescript@5.8.3)
       '@typescript-eslint/utils': 8.56.1(eslint@8.57.1)(typescript@5.8.3)
@@ -11636,17 +11463,17 @@ snapshots:
       '@babel/runtime': 7.28.6
       tslib: 2.3.1
 
-  '@microsoft/sp-adaptive-card-extension-base@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)':
+  '@microsoft/sp-adaptive-card-extension-base@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
-      '@microsoft/sp-component-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-loader': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
-      '@microsoft/sp-property-pane': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
+      '@microsoft/sp-component-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-http': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-http-base': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-loader': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-lodash-subset': 1.25.0-beta.0
+      '@microsoft/sp-module-interfaces': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-property-pane': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@microsoft/teams-js-v2': '@microsoft/teams-js@2.53.0'
       '@swc/helpers': 0.5.19
       adaptivecards: 2.11.2(swiper@8.4.7)
@@ -11662,52 +11489,24 @@ snapshots:
       - encoding
       - react
       - react-dom
-      - scheduler
       - stream-browserify
       - supports-color
 
-  '@microsoft/sp-application-base@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
+  '@microsoft/sp-application-base@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
-      '@microsoft/sp-component-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-extension-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-loader': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
-      '@microsoft/sp-odata-types': 1.24.1
-      '@microsoft/sp-page-context': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-search-extensibility': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-component-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-extension-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-http': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-http-base': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-loader': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-lodash-subset': 1.25.0-beta.0
+      '@microsoft/sp-module-interfaces': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-odata-types': 1.25.0-beta.0
+      '@microsoft/sp-page-context': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-search-extensibility': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@swc/helpers': 0.5.19
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - '@types/node'
-      - '@types/react'
-      - '@types/react-dom'
-      - buffer
-      - encoding
-      - react
-      - react-dom
-      - stream-browserify
-      - supports-color
-
-  '@microsoft/sp-component-base@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
-    dependencies:
-      '@fluentui/react': 8.125.10(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@fluentui/react-components': 9.75.0(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-dynamic-data': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
-      '@microsoft/sp-page-context': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@swc/helpers': 0.5.19
-      scheduler: 0.20.2
       tslib: 2.3.1
     transitivePeerDependencies:
       - '@azure/identity'
@@ -11749,12 +11548,13 @@ snapshots:
       - stream-browserify
       - supports-color
 
-  '@microsoft/sp-copilot-component@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
+  '@microsoft/sp-copilot-component@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
-      '@microsoft/sp-component-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
+      '@microsoft/sp-component-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-lodash-subset': 1.25.0-beta.0
+      '@microsoft/sp-module-interfaces': 1.25.0-beta.0(@types/node@22.19.13)
       '@swc/helpers': 0.5.19
       tslib: 2.3.1
     transitivePeerDependencies:
@@ -11770,42 +11570,12 @@ snapshots:
       - stream-browserify
       - supports-color
 
-  '@microsoft/sp-core-library@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
-    dependencies:
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
-      '@swc/helpers': 0.5.19
-      '@types/react': 17.0.45
-      '@types/react-dom': 17.0.17
-      react: 17.0.1
-      react-dom: 17.0.1(react@17.0.1)
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@types/node'
-
   '@microsoft/sp-core-library@1.25.0-beta.0(@types/node@22.19.13)':
     dependencies:
       '@microsoft/sp-module-interfaces': 1.25.0-beta.0(@types/node@22.19.13)
       '@swc/helpers': 0.5.19
       tslib: 2.3.1
     transitivePeerDependencies:
-      - '@types/node'
-
-  '@microsoft/sp-css-loader@1.24.1(@types/node@22.19.13)(webpack@5.105.4)':
-    dependencies:
-      '@microsoft/load-themed-styles': 1.10.292
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      autoprefixer: 10.4.27(postcss@8.5.31)
-      css-loader: 7.1.4(webpack@5.105.4)
-      cssnano: 5.1.15(postcss@8.5.31)
-      loader-utils: 3.2.2
-      postcss: 8.5.31
-      postcss-modules-extract-imports: 3.1.0(postcss@8.5.31)
-      postcss-modules-local-by-default: 4.2.0(postcss@8.5.31)
-      postcss-modules-scope: 3.2.1(postcss@8.5.31)
-      postcss-modules-values: 4.0.0(postcss@8.5.31)
-      webpack: 5.105.4
-    transitivePeerDependencies:
-      - '@rspack/core'
       - '@types/node'
 
   '@microsoft/sp-css-loader@1.25.0-beta.0(@types/node@22.19.13)(webpack@5.105.4)':
@@ -11826,17 +11596,6 @@ snapshots:
       - '@rspack/core'
       - '@types/node'
 
-  '@microsoft/sp-diagnostics@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
-    dependencies:
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-lodash-subset': 1.24.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - '@types/react'
-      - '@types/react-dom'
-      - react
-      - react-dom
-
   '@microsoft/sp-diagnostics@1.25.0-beta.0(@types/node@22.19.13)':
     dependencies:
       '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
@@ -11844,19 +11603,20 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@microsoft/sp-dialog@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)':
+  '@microsoft/sp-dialog@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
       '@fluentui/react': 8.125.10(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@fluentui/react-components': 9.75.0(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
       '@fluentui/react-migration-v8-v9': 9.10.23(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
-      '@microsoft/sp-application-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-application-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
       '@swc/helpers': 0.5.19
       '@types/react': 17.0.45
       '@types/react-dom': 17.0.17
       react: 17.0.1
       react-dom: 17.0.1(react@17.0.1)
+      scheduler: 0.20.2
       tslib: 2.3.1
     transitivePeerDependencies:
       - '@azure/identity'
@@ -11864,24 +11624,8 @@ snapshots:
       - '@types/node'
       - buffer
       - encoding
-      - scheduler
       - stream-browserify
       - supports-color
-
-  '@microsoft/sp-dynamic-data@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
-    dependencies:
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
-      '@swc/helpers': 0.5.19
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - '@types/react'
-      - '@types/react-dom'
-      - react
-      - react-dom
 
   '@microsoft/sp-dynamic-data@1.25.0-beta.0(@types/node@22.19.13)':
     dependencies:
@@ -11894,13 +11638,13 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@microsoft/sp-extension-base@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
+  '@microsoft/sp-extension-base@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
-      '@microsoft/sp-component-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-loader': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
+      '@microsoft/sp-component-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-loader': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-module-interfaces': 1.25.0-beta.0(@types/node@22.19.13)
       '@swc/helpers': 0.5.19
       tslib: 2.3.1
     transitivePeerDependencies:
@@ -11914,22 +11658,6 @@ snapshots:
       - react
       - react-dom
       - stream-browserify
-      - supports-color
-
-  '@microsoft/sp-http-base@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
-    dependencies:
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-page-context': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/teams-js-v2': '@microsoft/teams-js@2.53.0'
-      '@swc/helpers': 0.5.19
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - '@types/react'
-      - '@types/react-dom'
-      - react
-      - react-dom
       - supports-color
 
   '@microsoft/sp-http-base@1.25.0-beta.0(@types/node@22.19.13)':
@@ -11944,29 +11672,6 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@microsoft/sp-http-msgraph@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
-    dependencies:
-      '@microsoft/microsoft-graph-client': 3.0.2
-      '@microsoft/microsoft-graph-clientv1': '@microsoft/microsoft-graph-client@1.7.2-spfx'
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-loader': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)
-      '@swc/helpers': 0.5.19
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - '@types/node'
-      - '@types/react'
-      - '@types/react-dom'
-      - buffer
-      - encoding
-      - react
-      - react-dom
-      - stream-browserify
-      - supports-color
-
   '@microsoft/sp-http-msgraph@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
       '@microsoft/microsoft-graph-client': 3.0.2
@@ -11975,27 +11680,6 @@ snapshots:
       '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-http-base': 1.25.0-beta.0(@types/node@22.19.13)
       '@microsoft/sp-loader': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@swc/helpers': 0.5.19
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@azure/identity'
-      - '@azure/msal-browser'
-      - '@types/node'
-      - '@types/react'
-      - '@types/react-dom'
-      - buffer
-      - encoding
-      - react
-      - react-dom
-      - stream-browserify
-      - supports-color
-
-  '@microsoft/sp-http@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
-    dependencies:
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http-msgraph': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@swc/helpers': 0.5.19
       tslib: 2.3.1
     transitivePeerDependencies:
@@ -12032,30 +11716,30 @@ snapshots:
       - stream-browserify
       - supports-color
 
-  '@microsoft/sp-image-helper@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
+  '@microsoft/sp-image-helper@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-loader': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-page-context': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-http-base': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-loader': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-lodash-subset': 1.25.0-beta.0
+      '@microsoft/sp-page-context': 1.25.0-beta.0(@types/node@22.19.13)
       '@swc/helpers': 0.5.19
-      '@types/react': 17.0.45
-      '@types/react-dom': 17.0.17
-      react: 17.0.1
-      react-dom: 17.0.1(react@17.0.1)
       tslib: 2.3.1
     transitivePeerDependencies:
       - '@types/node'
+      - '@types/react'
+      - '@types/react-dom'
+      - react
+      - react-dom
       - supports-color
 
-  '@microsoft/sp-listview-extensibility@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
+  '@microsoft/sp-listview-extensibility@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-extension-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
-      '@microsoft/sp-page-context': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-extension-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-module-interfaces': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-page-context': 1.25.0-beta.0(@types/node@22.19.13)
       '@swc/helpers': 0.5.19
       tslib: 2.3.1
     transitivePeerDependencies:
@@ -12069,31 +11753,6 @@ snapshots:
       - react
       - react-dom
       - stream-browserify
-      - supports-color
-
-  '@microsoft/sp-loader@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)':
-    dependencies:
-      '@fluentui/react': 8.125.10(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-dynamic-data': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
-      '@microsoft/sp-odata-types': 1.24.1
-      '@microsoft/sp-page-context': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@rushstack/loader-raw-script': 1.6.29
-      '@swc/helpers': 0.5.19
-      '@types/react': 17.0.45
-      '@types/react-dom': 17.0.17
-      '@types/requirejs': 2.1.29
-      raw-loader: 0.5.1
-      react: 17.0.1
-      react-dom: 17.0.1(react@17.0.1)
-      requirejs: 2.3.7
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@types/node'
       - supports-color
 
   '@microsoft/sp-loader@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
@@ -12121,25 +11780,11 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@microsoft/sp-lodash-subset@1.24.1':
-    dependencies:
-      '@swc/helpers': 0.5.19
-      '@types/lodash': 4.14.117
-      tslib: 2.3.1
-
   '@microsoft/sp-lodash-subset@1.25.0-beta.0':
     dependencies:
       '@swc/helpers': 0.5.19
       '@types/lodash': 4.14.117
       tslib: 2.3.1
-
-  '@microsoft/sp-module-interfaces@1.24.1(@types/node@22.19.13)':
-    dependencies:
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      '@types/json-schema': 7.0.6
-      ajv: 8.18.0
-    transitivePeerDependencies:
-      - '@types/node'
 
   '@microsoft/sp-module-interfaces@1.25.0-beta.0(@types/node@22.19.13)':
     dependencies:
@@ -12149,37 +11794,16 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@microsoft/sp-odata-types@1.24.1':
-    dependencies:
-      '@swc/helpers': 0.5.19
-      tslib: 2.3.1
-
   '@microsoft/sp-odata-types@1.25.0-beta.0':
     dependencies:
       '@swc/helpers': 0.5.19
       tslib: 2.3.1
 
-  '@microsoft/sp-office-ui-fabric-core@1.24.1':
+  '@microsoft/sp-office-ui-fabric-core@1.25.0-beta.0':
     dependencies:
       '@swc/helpers': 0.5.19
       office-ui-fabric-core: 11.0.1
       tslib: 2.3.1
-
-  '@microsoft/sp-page-context@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
-    dependencies:
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-dynamic-data': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-odata-types': 1.24.1
-      '@swc/helpers': 0.5.19
-      tslib: 2.3.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - '@types/react'
-      - '@types/react-dom'
-      - react
-      - react-dom
 
   '@microsoft/sp-page-context@1.25.0-beta.0(@types/node@22.19.13)':
     dependencies:
@@ -12193,25 +11817,26 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@microsoft/sp-property-pane@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)':
+  '@microsoft/sp-property-pane@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
       '@fluentui/react': 8.125.10(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@fluentui/react-components': 9.75.0(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)(scheduler@0.20.2)
       '@fluentui/react-icons': 2.0.314(react@17.0.1)
       '@fluentui/react-tabster': 9.26.19(@types/react@17.0.45)(react@17.0.1)
       '@fluentui/utilities': 8.17.4(@types/react@17.0.45)(react@17.0.1)
-      '@microsoft/sp-component-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-dynamic-data': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-image-helper': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-page-context': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-component-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-dynamic-data': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-image-helper': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-lodash-subset': 1.25.0-beta.0
+      '@microsoft/sp-page-context': 1.25.0-beta.0(@types/node@22.19.13)
       '@swc/helpers': 0.5.19
       '@types/react': 17.0.45
       '@types/react-dom': 17.0.17
       react: 17.0.1
       react-dom: 17.0.1(react@17.0.1)
+      scheduler: 0.20.2
       tslib: 2.3.1
     transitivePeerDependencies:
       - '@azure/identity'
@@ -12219,16 +11844,15 @@ snapshots:
       - '@types/node'
       - buffer
       - encoding
-      - scheduler
       - stream-browserify
       - supports-color
 
-  '@microsoft/sp-search-extensibility@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
+  '@microsoft/sp-search-extensibility@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-extension-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-loader': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-extension-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-loader': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
       '@swc/helpers': 0.5.19
       tslib: 2.3.1
     transitivePeerDependencies:
@@ -12264,24 +11888,24 @@ snapshots:
       - stream-browserify
       - supports-color
 
-  '@microsoft/sp-top-actions@1.24.1':
+  '@microsoft/sp-top-actions@1.25.0-beta.0':
     dependencies:
       '@swc/helpers': 0.5.19
 
-  '@microsoft/sp-webpart-base@1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)':
+  '@microsoft/sp-webpart-base@1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)':
     dependencies:
       '@fluentui/react': 8.125.10(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-component-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-core-library': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-diagnostics': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-http-base': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-loader': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)
-      '@microsoft/sp-lodash-subset': 1.24.1
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
-      '@microsoft/sp-page-context': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
-      '@microsoft/sp-property-pane': 1.24.1(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(scheduler@0.20.2)
-      '@microsoft/sp-top-actions': 1.24.1
+      '@microsoft/sp-component-base': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-core-library': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-diagnostics': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-http': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-http-base': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-loader': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-lodash-subset': 1.25.0-beta.0
+      '@microsoft/sp-module-interfaces': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-page-context': 1.25.0-beta.0(@types/node@22.19.13)
+      '@microsoft/sp-property-pane': 1.25.0-beta.0(@types/node@22.19.13)(@types/react-dom@17.0.17)(@types/react@17.0.45)(react-dom@17.0.1(react@17.0.1))(react@17.0.1)
+      '@microsoft/sp-top-actions': 1.25.0-beta.0
       '@microsoft/teams-js-v2': '@microsoft/teams-js@2.53.0'
       '@swc/helpers': 0.5.19
       '@types/office-js': 1.0.36
@@ -12296,26 +11920,25 @@ snapshots:
       - '@types/node'
       - buffer
       - encoding
-      - scheduler
       - stream-browserify
       - supports-color
 
-  '@microsoft/spfx-heft-plugins@1.24.1(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)':
+  '@microsoft/spfx-heft-plugins@1.25.0-beta.0(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)':
     dependencies:
       '@azure/storage-blob': 12.26.0
       '@microsoft/app-manifest': 1.1.4-beta.2026101507.0
-      '@microsoft/sp-css-loader': 1.24.1(@types/node@22.19.13)(webpack@5.105.4)
-      '@microsoft/sp-module-interfaces': 1.24.1(@types/node@22.19.13)
+      '@microsoft/sp-css-loader': 1.25.0-beta.0(@types/node@22.19.13)(webpack@5.105.4)
+      '@microsoft/sp-module-interfaces': 1.25.0-beta.0(@types/node@22.19.13)
       '@rushstack/heft': 1.3.2(@types/node@22.19.13)
-      '@rushstack/heft-config-file': 0.20.16(@types/node@22.19.13)
-      '@rushstack/localization-utilities': 0.16.7(@types/node@22.19.13)
-      '@rushstack/module-minifier': 0.9.31(@types/node@22.19.13)
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      '@rushstack/rig-package': 0.7.3
-      '@rushstack/set-webpack-public-path-plugin': 5.3.31(@types/node@22.19.13)(webpack@5.105.4)
-      '@rushstack/terminal': 0.24.6(@types/node@22.19.13)
-      '@rushstack/webpack5-localization-plugin': 0.16.30(@types/node@22.19.13)(webpack@5.105.4)
-      '@rushstack/webpack5-module-minifier-plugin': 5.8.31(@rushstack/module-minifier@0.9.31(@types/node@22.19.13))(@types/node@22.19.13)(webpack@5.105.4)
+      '@rushstack/heft-config-file': 0.20.17(@types/node@22.19.13)
+      '@rushstack/localization-utilities': 0.16.8(@types/node@22.19.13)
+      '@rushstack/module-minifier': 0.9.32(@types/node@22.19.13)
+      '@rushstack/node-core-library': 5.25.1(@types/node@22.19.13)
+      '@rushstack/rig-package': 0.7.4
+      '@rushstack/set-webpack-public-path-plugin': 5.3.32(@types/node@22.19.13)(webpack@5.105.4)
+      '@rushstack/terminal': 0.24.7(@types/node@22.19.13)
+      '@rushstack/webpack5-localization-plugin': 0.16.31(@types/node@22.19.13)(webpack@5.105.4)
+      '@rushstack/webpack5-module-minifier-plugin': 5.8.32(@rushstack/module-minifier@0.9.32(@types/node@22.19.13))(@types/node@22.19.13)(webpack@5.105.4)
       '@types/tapable': 1.0.6
       cors: 2.8.5
       express: 4.22.1
@@ -12326,6 +11949,7 @@ snapshots:
       lodash: 4.18.1
       mime: 2.5.2
       resolve: 1.17.0
+      semver: 7.7.4
       source-map: 0.6.1
       source-map-loader: 4.0.2(webpack@5.105.4)
       tapable: 1.1.3
@@ -12383,46 +12007,6 @@ snapshots:
       - esbuild
       - supports-color
       - uglify-js
-      - webpack-cli
-
-  '@microsoft/spfx-web-build-rig@1.24.1(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)':
-    dependencies:
-      '@microsoft/api-extractor': 7.59.3(@types/node@22.19.13)
-      '@microsoft/spfx-heft-plugins': 1.24.1(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
-      '@rushstack/heft': 1.3.2(@types/node@22.19.13)
-      '@rushstack/heft-dev-cert-plugin': 1.1.30(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
-      '@rushstack/heft-jest-plugin': 2.0.19(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/jest@30.0.0)(@types/node@22.19.13)(jest-environment-jsdom@30.3.0)(jest-environment-node@30.5.2)
-      '@rushstack/heft-lint-plugin': 1.3.1(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
-      '@rushstack/heft-sass-plugin': 1.5.0(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
-      '@rushstack/heft-static-asset-typings-plugin': 0.1.26(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
-      '@rushstack/heft-typescript-plugin': 1.3.24(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
-      '@rushstack/heft-webpack5-plugin': 1.3.30(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)(tslib@2.3.1)(webpack@5.105.4)
-      '@types/jest': 30.0.0
-      '@types/webpack-env': 1.15.3
-      eslint: 9.37.0
-      jest-environment-jsdom: 30.3.0
-      jest-junit: 12.3.0
-      typescript: 5.3.3
-      webpack: 5.105.4
-    transitivePeerDependencies:
-      - '@rspack/core'
-      - '@swc/core'
-      - '@types/node'
-      - '@types/webpack'
-      - babel-plugin-macros
-      - bufferutil
-      - canvas
-      - debug
-      - esbuild
-      - esbuild-register
-      - jest-environment-node
-      - jiti
-      - node-notifier
-      - supports-color
-      - ts-node
-      - tslib
-      - uglify-js
-      - utf-8-validate
       - webpack-cli
 
   '@microsoft/spfx-web-build-rig@1.25.0-beta.0(@types/node@22.19.13)(jest-environment-node@30.5.2)(tslib@2.3.1)':
@@ -12844,13 +12428,6 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@rushstack/heft-dev-cert-plugin@1.1.30(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)':
-    dependencies:
-      '@rushstack/debug-certificate-manager': 1.7.30(@types/node@22.19.13)
-      '@rushstack/heft': 1.3.2(@types/node@22.19.13)
-    transitivePeerDependencies:
-      - '@types/node'
-
   '@rushstack/heft-dev-cert-plugin@1.1.31(@rushstack/heft@1.3.3(@types/node@22.19.13))(@types/node@22.19.13)':
     dependencies:
       '@rushstack/debug-certificate-manager': 1.7.31(@types/node@22.19.13)
@@ -12947,18 +12524,6 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@rushstack/heft-sass-plugin@1.5.0(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)':
-    dependencies:
-      '@rushstack/heft': 1.3.2(@types/node@22.19.13)
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      '@types/tapable': 1.0.6
-      postcss: 8.5.31
-      postcss-modules: 6.0.1(postcss@8.5.31)
-      sass-embedded: 1.85.1
-      tapable: 1.1.3
-    transitivePeerDependencies:
-      - '@types/node'
-
   '@rushstack/heft-sass-plugin@1.5.1(@rushstack/heft@1.3.3(@types/node@22.19.13))(@types/node@22.19.13)':
     dependencies:
       '@rushstack/heft': 1.3.3(@types/node@22.19.13)
@@ -12968,16 +12533,6 @@ snapshots:
       postcss-modules: 6.0.1(postcss@8.5.31)
       sass-embedded: 1.85.1
       tapable: 1.1.3
-    transitivePeerDependencies:
-      - '@types/node'
-
-  '@rushstack/heft-static-asset-typings-plugin@0.1.26(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)':
-    dependencies:
-      '@rushstack/heft': 1.3.2(@types/node@22.19.13)
-      '@rushstack/heft-config-file': 0.20.16(@types/node@22.19.13)
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      '@rushstack/terminal': 0.24.6(@types/node@22.19.13)
-      '@rushstack/typings-generator': 0.17.7(@types/node@22.19.13)
     transitivePeerDependencies:
       - '@types/node'
 
@@ -13085,23 +12640,9 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@rushstack/loader-raw-script@1.6.29':
-    dependencies:
-      loader-utils: 1.4.2
-
   '@rushstack/loader-raw-script@1.6.30':
     dependencies:
       loader-utils: 1.4.2
-
-  '@rushstack/localization-utilities@0.16.7(@types/node@22.19.13)':
-    dependencies:
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      '@rushstack/terminal': 0.24.6(@types/node@22.19.13)
-      '@rushstack/typings-generator': 0.17.7(@types/node@22.19.13)
-      pseudolocale: 1.1.0
-      xmldoc: 1.1.4
-    transitivePeerDependencies:
-      - '@types/node'
 
   '@rushstack/localization-utilities@0.16.8(@types/node@22.19.13)':
     dependencies:
@@ -13112,15 +12653,6 @@ snapshots:
       xmldoc: 1.1.4
     transitivePeerDependencies:
       - '@types/node'
-
-  '@rushstack/module-minifier@0.9.31(@types/node@22.19.13)':
-    dependencies:
-      '@rushstack/worker-pool': 0.7.29(@types/node@22.19.13)
-      serialize-javascript: 7.0.5
-      source-map: 0.7.6
-      terser: 5.46.0
-    optionalDependencies:
-      '@types/node': 22.19.13
 
   '@rushstack/module-minifier@0.9.32(@types/node@22.19.13)':
     dependencies:
@@ -13185,16 +12717,6 @@ snapshots:
       jju: 1.4.0
       resolve: 1.22.11
 
-  '@rushstack/set-webpack-public-path-plugin@5.3.31(@types/node@22.19.13)(webpack@5.105.4)':
-    dependencies:
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      '@rushstack/webpack-plugin-utilities': 0.7.10(webpack@5.105.4)
-      webpack: 5.105.4
-    optionalDependencies:
-      '@types/node': 22.19.13
-    transitivePeerDependencies:
-      - '@types/webpack'
-
   '@rushstack/set-webpack-public-path-plugin@5.3.32(@types/node@22.19.13)(webpack@5.105.4)':
     dependencies:
       '@rushstack/node-core-library': 5.25.1(@types/node@22.19.13)
@@ -13241,16 +12763,6 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@rushstack/typings-generator@0.17.7(@types/node@22.19.13)':
-    dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      '@rushstack/terminal': 0.24.6(@types/node@22.19.13)
-      chokidar: 3.6.0
-      fast-glob: 3.3.3
-    optionalDependencies:
-      '@types/node': 22.19.13
-
   '@rushstack/typings-generator@0.17.8(@types/node@22.19.13)':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
@@ -13260,14 +12772,6 @@ snapshots:
       fast-glob: 3.3.3
     optionalDependencies:
       '@types/node': 22.19.13
-
-  '@rushstack/webpack-plugin-utilities@0.7.10(webpack@5.105.4)':
-    dependencies:
-      '@types/estree': 1.0.8
-      memfs: 4.12.0
-      webpack-merge: 5.8.0
-    optionalDependencies:
-      webpack: 5.105.4
 
   '@rushstack/webpack-plugin-utilities@0.7.11(webpack@5.105.4)':
     dependencies:
@@ -13279,31 +12783,11 @@ snapshots:
 
   '@rushstack/webpack-preserve-dynamic-require-plugin@0.12.30': {}
 
-  '@rushstack/webpack5-localization-plugin@0.16.30(@types/node@22.19.13)(webpack@5.105.4)':
-    dependencies:
-      '@rushstack/localization-utilities': 0.16.7(@types/node@22.19.13)
-      '@rushstack/node-core-library': 5.25.0(@types/node@22.19.13)
-      '@rushstack/terminal': 0.24.6(@types/node@22.19.13)
-      webpack: 5.105.4
-    optionalDependencies:
-      '@types/node': 22.19.13
-
   '@rushstack/webpack5-localization-plugin@0.16.31(@types/node@22.19.13)(webpack@5.105.4)':
     dependencies:
       '@rushstack/localization-utilities': 0.16.8(@types/node@22.19.13)
       '@rushstack/node-core-library': 5.25.1(@types/node@22.19.13)
       '@rushstack/terminal': 0.24.7(@types/node@22.19.13)
-      webpack: 5.105.4
-    optionalDependencies:
-      '@types/node': 22.19.13
-
-  '@rushstack/webpack5-module-minifier-plugin@5.8.31(@rushstack/module-minifier@0.9.31(@types/node@22.19.13))(@types/node@22.19.13)(webpack@5.105.4)':
-    dependencies:
-      '@rushstack/module-minifier': 0.9.31(@types/node@22.19.13)
-      '@rushstack/worker-pool': 0.7.29(@types/node@22.19.13)
-      '@types/estree': 1.0.8
-      '@types/tapable': 1.0.6
-      tapable: 2.2.1
       webpack: 5.105.4
     optionalDependencies:
       '@types/node': 22.19.13
@@ -13316,10 +12800,6 @@ snapshots:
       '@types/tapable': 1.0.6
       tapable: 2.2.1
       webpack: 5.105.4
-    optionalDependencies:
-      '@types/node': 22.19.13
-
-  '@rushstack/worker-pool@0.7.29(@types/node@22.19.13)':
     optionalDependencies:
       '@types/node': 22.19.13
 
