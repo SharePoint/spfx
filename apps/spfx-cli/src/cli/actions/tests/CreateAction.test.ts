@@ -84,19 +84,21 @@ function createMockScaffoldLogInstance(hasEntries: boolean): {
   };
 }
 
-const REQUIRED_ARGS: string[] = [
-  '--template',
-  'webpart-minimal',
-  '--library-name',
-  '@test/lib',
-  '--component-name',
-  'Test'
-];
+const REQUIRED_ARGS: string[] = ['--library-name', '@test/lib', '--component-name', 'Test'];
 
-async function runCreateAsync(extraArgs: string[] = []): Promise<void> {
+async function runCreateAsync(
+  extraArgs: string[] = [],
+  templateName: string = 'webpart-minimal'
+): Promise<void> {
   const terminalProvider: StringBufferTerminalProvider = new StringBufferTerminalProvider();
   const parser: SPFxCommandLineParser = new SPFxCommandLineParser(new Terminal(terminalProvider));
-  await parser.executeWithoutErrorHandlingAsync(['create', ...REQUIRED_ARGS, ...extraArgs]);
+  await parser.executeWithoutErrorHandlingAsync([
+    'create',
+    '--template',
+    templateName,
+    ...REQUIRED_ARGS,
+    ...extraArgs
+  ]);
   expect(terminalProvider.getAllOutputAsChunks({ asLines: true })).toMatchSnapshot();
 }
 
@@ -155,7 +157,13 @@ describe('CreateAction', () => {
       renderAsync: jest.fn().mockResolvedValue(mockTemplateFs),
       spfxVersion: '1.22.1'
     };
-    const mockCollection = new Map([['webpart-minimal', mockTemplate]]) as unknown as SPFxTemplateCollection;
+    const mockCollection = new Map(
+      [
+        'webpart-minimal',
+        'single-page-application-generic-react',
+        'single-page-application-generic-noframework'
+      ].map((name) => [name, mockTemplate])
+    ) as unknown as SPFxTemplateCollection;
     (mockCollection as unknown as { toFormattedStringAsync: () => Promise<string> }).toFormattedStringAsync =
       jest.fn().mockResolvedValue('[Mocked SPFxTemplateCollection]');
 
@@ -199,7 +207,12 @@ describe('CreateAction', () => {
       it('should pass the terminal instance to PublicGitHubRepositorySource', async () => {
         const terminal = new Terminal(new StringBufferTerminalProvider());
         const parser = new SPFxCommandLineParser(terminal);
-        await parser.executeWithoutErrorHandlingAsync(['create', ...REQUIRED_ARGS]);
+        await parser.executeWithoutErrorHandlingAsync([
+          'create',
+          '--template',
+          'webpart-minimal',
+          ...REQUIRED_ARGS
+        ]);
         expect(MockedGitHub).toHaveBeenCalledWith({
           repoUrl: 'https://github.com/SharePoint/spfx',
           branch: undefined,
@@ -341,6 +354,37 @@ describe('CreateAction', () => {
       });
     });
   });
+
+  describe.each(['single-page-application-generic-react', 'single-page-application-generic-noframework'])(
+    '%s catalog default',
+    (templateName) => {
+      it('uses the prerelease branch when no branch is specified', async () => {
+        await runCreateAsync([], templateName);
+        expect(MockedGitHub).toHaveBeenCalledWith(expect.objectContaining({ branch: 'version/next' }));
+      });
+
+      it.each(['latest', '1.24'])('honors --spfx-version %s', async (version) => {
+        await runCreateAsync(['--spfx-version', version], templateName);
+        expect(MockedGitHub).toHaveBeenCalledWith(expect.objectContaining({ branch: `version/${version}` }));
+      });
+
+      it('honors the branch in a template URL', async () => {
+        await runCreateAsync(
+          ['--template-url', 'https://github.com/my-org/my-templates/tree/custom'],
+          templateName
+        );
+        expect(MockedGitHub).toHaveBeenCalledWith(
+          expect.objectContaining({ repoUrl: 'https://github.com/my-org/my-templates', branch: 'custom' })
+        );
+      });
+
+      it('uses local templates without adding a GitHub source', async () => {
+        await runCreateAsync(['--local-source', '/local/templates'], templateName);
+        expect(MockedLocal).toHaveBeenCalledWith('/local/templates');
+        expect(MockedGitHub).not.toHaveBeenCalled();
+      });
+    }
+  );
 
   describe('--spfx-version', () => {
     it('passes ref to PublicGitHubRepositorySource when --spfx-version is set', async () => {
