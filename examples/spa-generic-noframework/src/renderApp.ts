@@ -1,11 +1,10 @@
-export function renderApp(
-  root: HTMLElement,
-  strings: IGenericNoFrameworkSpaStrings,
-  className: string
-): void {
+import * as strings from 'GenericNoFrameworkSpaStrings';
+import styles from './GenericNoFrameworkSpa.module.scss';
+
+export function renderApp(root: HTMLElement): void {
   const document: Document = root.ownerDocument;
   const section: HTMLElement = document.createElement('section');
-  section.className = className;
+  section.className = styles.genericNoFramework;
   const title: HTMLHeadingElement = document.createElement('h1');
   title.textContent = strings.Title;
   const description: HTMLParagraphElement = document.createElement('p');

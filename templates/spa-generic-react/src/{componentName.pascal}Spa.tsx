@@ -1,15 +1,19 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot, type Root } from 'react-dom/client';
 import { BaseSinglePageApplication } from '@microsoft/sp-single-page-application-base';
 
 import <%= componentName.pascal %> from './components/<%= componentName.pascal %>';
 
 export default class <%= componentName.pascal %>Spa extends BaseSinglePageApplication {
+  private _root: Root | undefined;
+
   public override render(): void {
-    ReactDOM.render(React.createElement(<%= componentName.pascal %>), this.context.domElement);
+    this._root ??= createRoot(this.context.domElement);
+    this._root.render(React.createElement(<%= componentName.pascal %>));
   }
 
   protected override onDispose(): void {
-    ReactDOM.unmountComponentAtNode(this.context.domElement);
+    this._root?.unmount();
+    this._root = undefined;
   }
 }

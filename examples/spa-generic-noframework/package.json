@@ -6,7 +6,7 @@
     "node": ">=22.14.0 <23.0.0 || >=24.12.0 <25.0.0 || >=26.0.0 <27.0.0"
   },
   "scripts": {
-    "build": "heft build --clean --production",
+    "build": "heft test --clean --production && heft package-solution --production",
     "test": "heft test --production",
     "package-solution": "heft package-solution --production",
     "start": "heft start --clean",
@@ -27,10 +27,10 @@
     "@microsoft/sp-module-interfaces": "1.25.0-beta.0",
     "@microsoft/spfx-web-build-rig": "1.25.0-beta.0",
     "@rushstack/eslint-config": "4.8.0",
-    "@rushstack/heft": "1.3.3",
+    "@rushstack/heft": "^1.3.2",
     "@types/jest": "~30.0.0",
     "@types/webpack-env": "~1.15.2",
     "eslint": "9.37.0",
-    "typescript": "~5.3.3"
+    "typescript": "~5.8.3"
   }
 }
