@@ -177,7 +177,12 @@ export class CreateAction extends SPFxActionBase {
         }
         this._addLocalTemplateSources(manager);
       } else {
-        this._addGitHubTemplateSource(manager);
+        const defaultBranch: string | undefined =
+          templateName === 'single-page-application-generic-react' ||
+          templateName === 'single-page-application-generic-noframework'
+            ? 'version/next'
+            : undefined;
+        this._addGitHubTemplateSource(manager, defaultBranch);
       }
 
       this._addRemoteSources(manager);

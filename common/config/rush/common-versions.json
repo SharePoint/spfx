@@ -68,6 +68,11 @@
    * This design avoids unnecessary churn in this file.
    */
   "allowedAlternativeVersions": {
+    // The React single-page application uses React 18; existing React templates retain React 17.
+    "@types/react": ["18.3.1"],
+    "@types/react-dom": ["18.3.0"],
+    "react": ["18.3.1"],
+    "react-dom": ["18.3.1"],
     /**
      * For example, allow some projects to use an older TypeScript compiler
      * (in addition to whatever "usual" version is being used by other projects in the repo):

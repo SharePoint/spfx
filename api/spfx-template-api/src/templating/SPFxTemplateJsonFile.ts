@@ -16,13 +16,14 @@ const DESCRIPTION_MAX_LENGTH: number = 500;
  * The allowed category values for SPFx templates.
  * @public
  */
-export const SPFX_TEMPLATE_CATEGORIES: readonly ['webpart', 'extension', 'ace', 'library', 'copilot'] = [
+export const SPFX_TEMPLATE_CATEGORIES: readonly [
   'webpart',
   'extension',
   'ace',
   'library',
-  'copilot'
-] as const;
+  'copilot',
+  'singlePageApplication'
+] = ['webpart', 'extension', 'ace', 'library', 'copilot', 'singlePageApplication'] as const;
 
 /**
  * The category of an SPFx template.
