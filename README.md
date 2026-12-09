@@ -60,7 +60,8 @@ See the [CLI README](apps/spfx-cli/README.md) for the full command reference.
 
 ## Templates
 
-All templates target **SPFx 1.24.1**. Use `--spfx-version` to target a different release branch.
+Stable templates target **SPFx 1.24.1**. The SPA scaffolds below target **SPFx 1.25.0-beta.0**.
+Use `--spfx-version` to target a different release branch.
 
 ### Web Parts
 
@@ -69,6 +70,26 @@ All templates target **SPFx 1.24.1**. Use `--spfx-version` to target a different
 | [`webpart-minimal`](templates/webpart-minimal) | Bare-bones web part, no UI framework |
 | [`webpart-noframework`](templates/webpart-noframework) | Full web part scaffold, no UI framework |
 | [`webpart-react`](templates/webpart-react) | Web part with React and Fluent UI |
+
+### Single-Page Applications
+
+| Template | Description |
+|----------|-------------|
+| [`spa-generic-react`](templates/spa-generic-react) | Generic React SPFx SinglePageApplication |
+| [`spa-generic-noframework`](templates/spa-generic-noframework) | Generic HTML/CSS SPFx SinglePageApplication |
+
+These templates extend `BaseSinglePageApplication` and generate a `SinglePageApplication` manifest for the existing
+standalone host lifecycle, not a web part or an Application manifest. They scaffold projects only; they do not
+implement host routing, provision pages, or override the site's default application. See each template's README
+for component-ID query launch URLs and host prerequisites.
+
+**Beta SDK prerequisite:** installation requires `1.25.0-beta.0` of the SPA runtime, schema/interfaces, and build
+rig/plugins in your npm registry. SPFx 1.24.1 does not support this contract. The `spa` category also requires an
+updated CLI/template API, and running the application requires a compatible SPA-enabled tenant.
+
+```bash
+spfx create --template spa-generic-react --library-name my-spa --component-name "My Application"
+```
 
 ### Extensions
 

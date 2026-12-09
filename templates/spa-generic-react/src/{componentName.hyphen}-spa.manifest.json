@@ -1,0 +1,16 @@
+<% const description = componentDescription; -%>
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "<%= componentId %>",
+  "alias": "<%= componentAlias.pascal %>Spa",
+  "componentType": "SinglePageApplication",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "title": {
+    "default": <%- JSON.stringify(componentName.toString()) %>
+  },
+  "description": {
+    "default": <%- JSON.stringify(description.toString()) %>
+  }
+}

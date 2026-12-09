@@ -577,6 +577,18 @@
       "tags": []
     },
     {
+      "packageName": "@spfx-template/spa-generic-noframework",
+      "projectFolder": "examples/spa-generic-noframework",
+      "reviewCategory": "templates",
+      "tags": []
+    },
+    {
+      "packageName": "@spfx-template/spa-generic-react",
+      "projectFolder": "examples/spa-generic-react",
+      "reviewCategory": "templates",
+      "tags": []
+    },
+    {
       "packageName": "@spfx-template/webpart-minimal",
       "projectFolder": "examples/webpart-minimal",
       "reviewCategory": "templates",

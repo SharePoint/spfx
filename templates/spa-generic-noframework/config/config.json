@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "<%= componentName.hyphen %>-spa": {
+      "components": [
+        {
+          "entrypoint": "./lib/<%= componentName.pascal %>Spa.js",
+          "manifest": "./src/<%= componentName.hyphen %>-spa.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "<%= componentName.pascal %>SpaStrings": "lib/loc/{locale}.js"
+  }
+}

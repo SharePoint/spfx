@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "60e27042-e962-5276-be9d-55ffb0bf132f",
+  "alias": "GenericNoFrameworkSpa",
+  "componentType": "SinglePageApplication",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "title": {
+    "default": "Generic No Framework"
+  },
+  "description": {
+    "default": "A generic HTML/CSS single-page application"
+  }
+}
