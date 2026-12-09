@@ -145,6 +145,9 @@ pnpm-lock.yaml
 templates/**/*.ts
 templates/**/*.tsx
 templates/**/*.scss
+templates/spa-generic-*/config/package-solution.json
+templates/spa-generic-*/src/*.manifest.json
+templates/spa-generic-*/src/loc/en-us.js
 
 # These are generated from templates, and are validated to match exactly
 examples/*

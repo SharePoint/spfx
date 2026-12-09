@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules
+lib
+lib-dts
+lib-commonjs
+lib-esm
+dist
+release
+solution
+temp
+.heft
+coverage
+jest-output
+*.log
+*.sppkg
+.spfx-scaffold.jsonl
+.DS_Store

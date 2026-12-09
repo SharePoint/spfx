@@ -1,0 +1,7 @@
+{
+  "name": "spa-generic-noframework",
+  "category": "spa",
+  "description": "A generic HTML/CSS SPFx SinglePageApplication",
+  "version": "0.0.1",
+  "spfxVersion": "1.25.0-beta.0"
+}

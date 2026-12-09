@@ -1,0 +1,40 @@
+<% const description = componentDescription; -%>
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "<%= solution_name %>-client-side-solution",
+    "id": "<%= solutionId %>",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-<%= spfxVersion %>"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": <%- JSON.stringify(description.toString()) %>
+      },
+      "longDescription": {
+        "default": <%- JSON.stringify(description.toString()) %>
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": <%- JSON.stringify(componentName.toString()) %>,
+        "description": <%- JSON.stringify(description.toString()) %>,
+        "id": "<%= featureId %>",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/<%= solution_name %>.sppkg"
+  }
+}

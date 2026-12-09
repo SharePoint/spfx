@@ -162,6 +162,27 @@ does not add templates to `version/next`; the catalog must be updated separately
 | `webpart-noframework` | Full web part scaffold, no UI framework |
 | `webpart-react` | Web part with React and Fluent UI |
 
+### Single-Page Applications
+
+| Name | Description |
+|------|-------------|
+| `spa-generic-react` | Generic React SPFx SinglePageApplication |
+| `spa-generic-noframework` | Generic HTML/CSS SPFx SinglePageApplication |
+
+Both templates extend `BaseSinglePageApplication` with a `SinglePageApplication` manifest and the existing standalone
+host lifecycle. The generated `config/serve.json` selects the app through `PortableComponent.aspx` query parameters.
+Shorter web-root query-only launch requires separately deployed host support; the CLI does not implement routing,
+provision pages, generate a web-part/Application wrapper, or change the site's default application.
+
+**Beta SDK prerequisite:** installation requires `1.25.0-beta.0` of the SPA runtime, schema/interfaces, and rig/plugins
+in your npm registry.
+SPFx 1.24.1 is incompatible. Use an updated CLI/template API that recognizes the `spa` category, plus a compatible tenant.
+
+```bash
+spfx create --template spa-generic-react --library-name my-spa --component-name "My Application"
+spfx create --template spa-generic-noframework --library-name my-spa --component-name "My Application"
+```
+
 ### Extensions
 
 | Name | Description |

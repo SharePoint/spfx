@@ -1,0 +1,12 @@
+**
+!/dist/**
+!/lib/**
+!/lib-*/**
+/dist/*.stats.*
+/dist/**/*.map
+/lib/**/*.map
+/lib/**/*.test.*
+/lib/**/test/**
+/lib-*/**/*.map
+/lib-*/**/*.test.*
+/lib-*/**/test/**
