@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/@microsoft/spfx-cli"><img src="https://img.shields.io/npm/v/@microsoft/spfx-cli" alt="npm version" /></a>
   <a href="https://github.com/SharePoint/spfx/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/node-22.x_%7C_24.x_%7C_26.x-brightgreen" alt="Node.js 22.x | 24.x | 26.x" />
-  <img src="https://img.shields.io/badge/SPFx-1.24.2-blue" alt="SPFx 1.24.2" />
+  <img src="https://img.shields.io/badge/SPFx-1.25.0--beta.0-blue" alt="SPFx 1.25.0-beta.0" />
 </p>
 
 ---
@@ -60,7 +60,8 @@ See the [CLI README](apps/spfx-cli/README.md) for the full command reference.
 
 ## Templates
 
-All templates target **SPFx 1.24.2**. Use `--spfx-version` to target a different release branch.
+All templates target **SPFx 1.25.0-beta.0**. Installation requires the matching beta SDK packages in your npm registry.
+Use `--spfx-version` to target a different release branch.
 
 ### Web Parts
 
@@ -69,6 +70,26 @@ All templates target **SPFx 1.24.2**. Use `--spfx-version` to target a different
 | [`webpart-minimal`](templates/webpart-minimal) | Bare-bones web part, no UI framework |
 | [`webpart-noframework`](templates/webpart-noframework) | Full web part scaffold, no UI framework |
 | [`webpart-react`](templates/webpart-react) | Web part with React and Fluent UI |
+
+### Single-Page Applications
+
+| Template | Description |
+|----------|-------------|
+| [`spa-generic-react`](templates/spa-generic-react) | Generic React SPFx SinglePageApplication |
+| [`spa-generic-noframework`](templates/spa-generic-noframework) | Generic HTML/CSS SPFx SinglePageApplication |
+
+These templates extend `BaseSinglePageApplication` and generate a `SinglePageApplication` manifest for the existing
+standalone host lifecycle, not a web part or an Application manifest. They scaffold projects only; they do not
+implement host routing, provision pages, or override the site's default application. See each template's README
+for component-ID query launch URLs and host prerequisites.
+
+**Beta SDK prerequisite:** installation requires `1.25.0-beta.0` of the SPA runtime, schema/interfaces, and build
+rig/plugins in your npm registry. SPFx 1.24.1 does not support this contract. The `spa` category also requires an
+updated CLI/template API, and running the application requires a compatible SPA-enabled tenant.
+
+```bash
+spfx create --template spa-generic-react --library-name my-spa --component-name "My Application"
+```
 
 ### Extensions
 
