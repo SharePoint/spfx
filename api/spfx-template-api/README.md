@@ -162,8 +162,8 @@ The writer uses these helpers internally. You can also import them directly for 
 | `FileWriteOutcome` | Union type: `'new' \| 'merged' \| 'preserved' \| 'unchanged'` |
 | `IPackageManagerInstallCompletedEvent` | Event recorded after the package-manager install exits |
 | `SCAFFOLD_LOG_FILENAME` | The well-known filename constant (`.spfx-scaffold.jsonl`) |
-| `SPFxTemplateCategory` | Union type of template categories: `'webpart' \| 'extension' \| 'ace' \| 'library' \| 'copilot' \| 'spa'` |
-| `SPFX_TEMPLATE_CATEGORIES` | Array of all valid category values, including `spa` for single-page application scaffolds (useful for validation/iteration) |
+| `SPFxTemplateCategory` | Union type of template categories: `'webpart' \| 'extension' \| 'ace' \| 'library' \| 'copilot' \| 'singlePageApplication'` |
+| `SPFX_TEMPLATE_CATEGORIES` | Array of all valid category values, including `singlePageApplication` (useful for validation/iteration) |
 | `ENGINE_VERSION` | Semver string identifying the installed engine version (matches `package.json` version) |
 | `buildBuiltInContext` | Computes the 10 built-in context variables from raw CLI inputs (UUIDs, solution name, badge URL, etc.) |
 | `ISPFxBuiltInContextInputs` | Input interface for `buildBuiltInContext` |

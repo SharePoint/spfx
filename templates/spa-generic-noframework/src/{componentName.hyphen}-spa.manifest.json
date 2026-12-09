@@ -1,4 +1,3 @@
-<% const description = componentDescription; -%>
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
   "id": "<%= componentId %>",
@@ -8,9 +7,9 @@
   "manifestVersion": 2,
   "requiresCustomScript": false,
   "title": {
-    "default": <%- JSON.stringify(componentName.toString()) %>
+    "default": "<%- JSON.stringify(componentName.toString()).slice(1, -1) %>"
   },
   "description": {
-    "default": <%- JSON.stringify(description.toString()) %>
+    "default": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>"
   }
 }

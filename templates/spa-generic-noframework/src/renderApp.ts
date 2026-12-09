@@ -1,11 +1,10 @@
-export function renderApp(
-  root: HTMLElement,
-  strings: I<%= componentName.pascal %>SpaStrings,
-  className: string
-): void {
+import * as strings from '<%= componentName.pascal %>SpaStrings';
+import styles from './<%= componentName.pascal %>Spa.module.scss';
+
+export function renderApp(root: HTMLElement): void {
   const document: Document = root.ownerDocument;
   const section: HTMLElement = document.createElement('section');
-  section.className = className;
+  section.className = styles.<%= componentName.camel %>;
   const title: HTMLHeadingElement = document.createElement('h1');
   title.textContent = strings.Title;
   const description: HTMLParagraphElement = document.createElement('p');

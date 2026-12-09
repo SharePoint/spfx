@@ -1,6 +1,6 @@
 {
   "name": "spa-generic-react",
-  "category": "spa",
+  "category": "singlePageApplication",
   "description": "A generic React SPFx SinglePageApplication",
   "version": "0.0.1",
   "spfxVersion": "1.25.0-beta.0"

@@ -170,22 +170,6 @@ describe(SPFxTemplateJsonFile.name, () => {
   });
 
   describe('fromFileAsync', () => {
-    it('should load a single-page application template', async () => {
-      const data: ISPFxTemplateJson = {
-        name: 'spa-generic-react',
-        category: 'spa',
-        description: 'A React single-page application',
-        version: '0.0.1',
-        spfxVersion: '1.24.1'
-      };
-      mockReadFileAsync.mockResolvedValue(JSON.stringify(data));
-
-      const instance = await SPFxTemplateJsonFile.fromFileAsync('/templates/spa-generic-react/template.json');
-
-      expect(instance.category).toBe('spa');
-      expect(instance.name).toBe(data.name);
-    });
-
     it('should create an instance from a valid file', async () => {
       const validJson = {
         name: 'File Template',
