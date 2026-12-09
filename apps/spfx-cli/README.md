@@ -109,7 +109,7 @@ spfx list-templates --spfx-version 1.22
 
 ## Templates
 
-Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. All templates target **SPFx 1.25.0-beta.0** by default. Use `--spfx-version` to target a specific release branch (e.g. `--spfx-version 1.22` resolves to the `version/1.22` branch), or `--local-source` to use templates from disk.
+Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. Templates in this branch target **SPFx 1.25.0-beta.0**, but the CLI defaults to the stable catalog (`version/latest`). Use `--spfx-version next` to select the prerelease catalog, `--spfx-version 1.22` to select a specific release branch (`version/1.22`), or `--local-source` to use templates from disk.
 
 ### Web Parts
 
@@ -129,8 +129,8 @@ Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/S
 Create a standalone SharePoint application using React 18 or plain HTML/CSS.
 
 ```bash
-spfx create --template spa-generic-react --library-name my-spa --component-name "My Application"
-spfx create --template spa-generic-noframework --library-name my-spa --component-name "My Application"
+spfx create --template spa-generic-react --spfx-version next --library-name my-spa --component-name "My Application"
+spfx create --template spa-generic-noframework --spfx-version next --library-name my-spa --component-name "My Application"
 ```
 
 ### Extensions
