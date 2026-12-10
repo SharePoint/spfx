@@ -4,6 +4,8 @@
 
 The official CLI for scaffolding [SharePoint Framework (SPFx)](https://aka.ms/spfx) projects.
 
+Component descriptions containing quotes, line breaks, or markup are preserved as string data in generated JSON and localization JavaScript.
+
 ```bash
 npm install -g @microsoft/spfx-cli
 ```

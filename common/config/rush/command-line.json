@@ -12,6 +12,20 @@
    */
   "commands": [
     {
+      "commandKind": "global",
+      "name": "test-scaffolds",
+      "summary": "Fresh standalone source CLI consumer acceptance (bootstrap harness first).",
+      "shellCommand": "node tests/spfx-cli-acceptance/lib/start.js scaffolds",
+      "safeForSimultaneousRushProcesses": false
+    },
+    {
+      "commandKind": "global",
+      "name": "test-distribution",
+      "summary": "Fresh exact-archive CLI/API consumer acceptance (pack separately first).",
+      "shellCommand": "node tests/spfx-cli-acceptance/lib/start.js distribution",
+      "safeForSimultaneousRushProcesses": false
+    },
+    {
       "commandKind": "phased",
       "name": "build",
       "phases": ["_phase:build"]
@@ -264,6 +278,75 @@
    * For example, you might define a "--production" parameter for the "rush build" command.
    */
   "parameters": [
+    {
+      "parameterKind": "string",
+      "longName": "--suite",
+      "argumentName": "SUITE",
+      "description": "smoke (default) or full environment slice.",
+      "associatedCommands": ["test-scaffolds", "test-distribution"]
+    },
+    {
+      "parameterKind": "stringList",
+      "longName": "--template",
+      "argumentName": "NAME",
+      "description": "Filter declared template sequences (OR).",
+      "associatedCommands": ["test-scaffolds", "test-distribution"]
+    },
+    {
+      "parameterKind": "stringList",
+      "longName": "--scenario",
+      "argumentName": "ID",
+      "description": "Exact mode/environment-aware scenario ID (repeatable).",
+      "associatedCommands": ["test-scaffolds", "test-distribution"]
+    },
+    {
+      "parameterKind": "string",
+      "longName": "--package-manager",
+      "argumentName": "MANAGER",
+      "description": "Filter npm, pnpm or yarn rows.",
+      "associatedCommands": ["test-scaffolds", "test-distribution"]
+    },
+    {
+      "parameterKind": "string",
+      "longName": "--packages-path",
+      "argumentName": "PATH",
+      "description": "Read-only directory of exactly one packed CLI/API pair.",
+      "associatedCommands": ["test-distribution"]
+    },
+    {
+      "parameterKind": "string",
+      "longName": "--archive-manifest",
+      "argumentName": "PATH",
+      "description": "Expected immutable archive identities and SHA256 values.",
+      "associatedCommands": ["test-distribution"]
+    },
+    {
+      "parameterKind": "string",
+      "longName": "--bundle-digest",
+      "argumentName": "SHA256",
+      "description": "Candidate Git-bundle digest recorded in scenario evidence.",
+      "associatedCommands": ["test-scaffolds", "test-distribution"]
+    },
+    {
+      "parameterKind": "flag",
+      "longName": "--dry-run",
+      "description": "Label evidence validation-only; production publication rejects it.",
+      "associatedCommands": ["test-scaffolds", "test-distribution"]
+    },
+    {
+      "parameterKind": "string",
+      "longName": "--output-folder",
+      "argumentName": "PATH",
+      "description": "Reports folder, relative to repository root.",
+      "associatedCommands": ["test-scaffolds", "test-distribution"]
+    },
+    {
+      "parameterKind": "string",
+      "longName": "--consumer-root",
+      "argumentName": "PATH",
+      "description": "Owned isolated run parent outside every worktree.",
+      "associatedCommands": ["test-scaffolds", "test-distribution"]
+    },
     // {
     //   /**
     //    * (Required) Determines the type of custom parameter.

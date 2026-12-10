@@ -224,7 +224,17 @@ export class SPFxTemplate {
         // Process text file contents as EJS template
         let rendered: string = ejs.render(contents, ejsContext, {
           filename,
-          cache: false
+          cache: false,
+          // JSON and localization JavaScript interpolate string contents, not HTML.
+          // Preserve user data while keeping quotes and line breaks inside literals.
+          ...(renderedFilename.endsWith('.json') || renderedFilename.endsWith('.js')
+            ? {
+                escape: (value: unknown): string => {
+                  const escaped: string = JSON.stringify(String(value ?? '')).slice(1, -1);
+                  return renderedFilename.endsWith('.js') ? escaped.replace(/'/g, "\\'") : escaped;
+                }
+              }
+            : {})
         });
 
         if (
