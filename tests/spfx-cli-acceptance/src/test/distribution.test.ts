@@ -2,8 +2,10 @@
 // See LICENSE in the project root for license information.
 
 import { randomUUID } from 'node:crypto';
+import { homedir } from 'node:os';
 import { FileSystem, JsonFile } from '@rushstack/node-core-library';
-import { checkResolutionAsync } from '../distribution';
+import { checkResolutionAsync, exerciseApiAsync } from '../distribution';
+import { allocateIsolationAsync } from '../isolation';
 import { runProcessAsync, type IProcessResult } from '../processes';
 
 // Account for cold PowerShell/Add-Type startup around multiple bounded commands.
@@ -38,5 +40,23 @@ describe('Installed API boundary', () => {
     await expect(checkResolutionAsync(root, run)).resolves.toBeUndefined();
     await fixture(`${cli}/node_modules/@microsoft/spfx-template-api`, '@microsoft/spfx-template-api');
     await expect(checkResolutionAsync(root, run)).rejects.toThrow('escaped the exact consumer');
+  });
+  it('fails the API exercise when the installed consumer runtime entrypoint is missing', async () => {
+    const isolation = await allocateIsolationAsync(`${homedir()}/.spfx-consumer-runs`);
+    try {
+      const api: string = `${isolation.neutral}/node_modules/@microsoft/spfx-template-api`;
+      await fixture(api, '@microsoft/spfx-template-api');
+      await FileSystem.deleteFileAsync(`${api}/index.js`);
+      await expect(
+        exerciseApiAsync(
+          isolation.neutral,
+          `${__dirname}/../../../../templates`,
+          async (command, args, cwd, timeoutMs) =>
+            runProcessAsync(command, args, { cwd, timeoutMs, environment: isolation.environment })
+        )
+      ).rejects.toThrow(/spfx-template-api[/\\]index\.js/);
+    } finally {
+      await isolation.cleanupAsync();
+    }
   });
 });

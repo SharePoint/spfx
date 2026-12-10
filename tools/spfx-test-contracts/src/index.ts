@@ -27,7 +27,7 @@ export {
   type IScenarioReport,
   type IAttestation
 } from './evidence';
-export { digestFileAsync, inspectPackagesAsync, assertArchivesEqual, type IArchive } from './packages';
+export { inspectPackagesAsync, assertArchivesEqual, type IArchive } from './packages';
 export {
   SDK_VERSION,
   SDK_PACKAGES,

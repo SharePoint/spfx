@@ -137,27 +137,6 @@ setInterval(() => {}, 1000);
     );
     expect(result.stdout).toBe('token=<redacted>');
   });
-  it('fails a broken consumer runtime import instead of falling back to the installed repository API', async () => {
-    expect(
-      await FileSystem.existsAsync(
-        `${__dirname}/../../node_modules/@microsoft/spfx-template-api/package.json`
-      )
-    ).toBe(true);
-    const isolation = await allocateIsolationAsync(`${homedir()}/.spfx-consumer-runs`);
-    try {
-      const fixture: string = `${isolation.neutral}/broken-consumer.mjs`;
-      await FileSystem.writeFileAsync(fixture, "import '@microsoft/spfx-template-api';\n");
-      await expect(
-        runProcessAsync(process.execPath, [fixture], {
-          cwd: isolation.neutral,
-          environment: isolation.environment,
-          timeoutMs: 30000
-        })
-      ).rejects.toThrow("Cannot find package '@microsoft/spfx-template-api'");
-    } finally {
-      await isolation.cleanupAsync();
-    }
-  });
   it('rejects unknown flags and empty matrix and writes escaped, redacted failure reporting', () => {
     expect(() => parseOptions(['scaffolds', '--unknown'])).toThrow();
     expect(() => matrix([], 'github')).toThrow('Empty');

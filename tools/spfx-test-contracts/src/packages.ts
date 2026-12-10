@@ -13,12 +13,6 @@ export interface IArchive {
   version: string;
   sha256: string;
 }
-export async function digestFileAsync(file: string): Promise<string> {
-  return createHash('sha256')
-    .update(await FileSystem.readFileToBufferAsync(file))
-    .digest('hex');
-}
-
 export async function inspectPackagesAsync(folder: string): Promise<IArchive[]> {
   const files: string[] = (await FileSystem.readFolderItemsAsync(folder))
     .filter((f) => f.isFile() && f.name.endsWith('.tgz'))

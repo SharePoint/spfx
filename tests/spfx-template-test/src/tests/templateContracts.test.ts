@@ -105,10 +105,22 @@ describe('Independent template contracts', () => {
         clearTimeout(timer);
       }
     }
-    await cli(
-      ['create', '--template', 'unknown', '--local-source', TEMPLATES_DIR, '--package-manager', 'none'],
-      false
-    );
+    expect(
+      await cli(
+        [
+          'create',
+          '--template',
+          'unknown',
+          '--local-source',
+          TEMPLATES_DIR,
+          '--component-name',
+          'Unknown Template',
+          '--package-manager',
+          'none'
+        ],
+        false
+      )
+    ).toContain('Template not found: unknown');
     await cli(['--unknown-flag'], false);
     await cli([
       'create',
