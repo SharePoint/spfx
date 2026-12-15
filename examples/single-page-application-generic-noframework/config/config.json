@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "generic-no-framework-single-page-application": {
+      "components": [
+        {
+          "entrypoint": "./lib/GenericNoFrameworkSinglePageApplication.js",
+          "manifest": "./src/generic-no-framework-single-page-application.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "GenericNoFrameworkSinglePageApplicationStrings": "lib/loc/{locale}.js"
+  }
+}

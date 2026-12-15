@@ -4,8 +4,14 @@
 import * as path from 'node:path';
 import ignore from 'ignore';
 
-import { _isBinaryFile as isBinaryFile } from '@microsoft/spfx-template-api';
-import { Async, FileSystem, NewlineKind, Path } from '@rushstack/node-core-library';
+import {
+  _isBinaryFile as isBinaryFile,
+  buildBuiltInContext,
+  SPFxTemplate,
+  type ISPFxBuiltInContext,
+  type TemplateOutput
+} from '@microsoft/spfx-template-api';
+import { Async, FileSystem, JsonFile, NewlineKind, Path } from '@rushstack/node-core-library';
 
 import { PROJECT_ROOT, REPO_ROOT, TEMPLATES_DIR } from './constants';
 
@@ -191,6 +197,26 @@ const TEMPLATE_CONFIGS: ITemplateConfig[] = [
     componentDescription: 'Minimal Web Part Description'
   },
   {
+    libraryName: '@spfx-template/single-page-application-generic-react',
+    templateName: 'single-page-application-generic-react',
+    templatePath: `${REPO_ROOT}/templates/single-page-application-generic-react`,
+    localTemplatePath: TEMPLATES_DIR,
+    componentName: 'Generic React',
+    componentAlias: 'GenericReact',
+    componentDescription: 'A generic React single-page application',
+    solutionName: 'single-page-application-generic-react'
+  },
+  {
+    libraryName: '@spfx-template/single-page-application-generic-noframework',
+    templateName: 'single-page-application-generic-noframework',
+    templatePath: `${REPO_ROOT}/templates/single-page-application-generic-noframework`,
+    localTemplatePath: TEMPLATES_DIR,
+    componentName: 'Generic No Framework',
+    componentAlias: 'GenericNoFramework',
+    componentDescription: 'A generic HTML/CSS single-page application',
+    solutionName: 'single-page-application-generic-noframework'
+  },
+  {
     libraryName: '@spfx-template/copilot-component-minimal',
     templateName: 'copilot-component-minimal',
     templatePath: `${REPO_ROOT}/templates/copilot-component-minimal`,
@@ -351,6 +377,39 @@ describe('SPFx Template Scaffolding', () => {
   beforeAll(async () => {
     await FileSystem.ensureFolderAsync(TEMP_OUTPUT_DIR);
   });
+
+  it.each(['single-page-application-generic-react', 'single-page-application-generic-noframework'])(
+    'should preserve quoted multiline descriptions in %s output',
+    async (templateName) => {
+      const template: SPFxTemplate = await SPFxTemplate.fromFolderAsync(`${TEMPLATES_DIR}/${templateName}`);
+      const description: string = 'A "quoted" description\nwith <markup>, an apostrophe\' and a backslash \\';
+      const context: ISPFxBuiltInContext = buildBuiltInContext(
+        {
+          componentName: 'Example',
+          componentDescription: description,
+          libraryName: '@test/example',
+          spfxVersion: template.spfxVersion
+        },
+        { ciMode: true }
+      );
+      const output: TemplateOutput = await template.renderAsync({ ...context });
+      const manifest: { description: { default: string } } = JsonFile.parseString(
+        output.read('src/example-single-page-application.manifest.json')!.toString()
+      );
+      const solution: { solution: { metadata: { shortDescription: { default: string } } } } =
+        JsonFile.parseString(output.read('config/package-solution.json')!.toString());
+      expect(manifest.description.default).toBe(description);
+      expect(solution.solution.metadata.shortDescription.default).toBe(description);
+      const localizedDescription: RegExpMatchArray | null = output
+        .read('src/loc/en-us.js')!
+        .toString()
+        .match(/Description:\s*("(?:\\.|[^"\\])*")/);
+      if (!localizedDescription?.[1]) {
+        throw new Error('Expected a JSON-escaped localized description');
+      }
+      expect(JSON.parse(localizedDescription[1])).toBe(description);
+    }
+  );
 
   // Create a test for each template configuration
   describe('Template scaffolding and comparison', () => {

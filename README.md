@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/@microsoft/spfx-cli"><img src="https://img.shields.io/npm/v/@microsoft/spfx-cli" alt="npm version" /></a>
   <a href="https://github.com/SharePoint/spfx/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/node-22.x_%7C_24.x_%7C_26.x-brightgreen" alt="Node.js 22.x | 24.x | 26.x" />
-  <img src="https://img.shields.io/badge/SPFx-1.24.1-blue" alt="SPFx 1.24.1" />
+  <img src="https://img.shields.io/badge/SPFx-1.25.0--beta.0-blue" alt="SPFx 1.25.0-beta.0" />
 </p>
 
 ---
@@ -60,7 +60,8 @@ See the [CLI README](apps/spfx-cli/README.md) for the full command reference.
 
 ## Templates
 
-All templates target **SPFx 1.24.1**. Use `--spfx-version` to target a different release branch.
+Templates in this branch target **SPFx 1.25.0-beta.0**.
+The CLI defaults to the stable catalog (`version/latest`), except that creating either single-page application template automatically selects the prerelease catalog (`version/next`). An explicit `--spfx-version` or template URL branch takes precedence.
 
 ### Web Parts
 
@@ -69,6 +70,19 @@ All templates target **SPFx 1.24.1**. Use `--spfx-version` to target a different
 | [`webpart-minimal`](templates/webpart-minimal) | Bare-bones web part, no UI framework |
 | [`webpart-noframework`](templates/webpart-noframework) | Full web part scaffold, no UI framework |
 | [`webpart-react`](templates/webpart-react) | Web part with React and Fluent UI |
+
+### Single-Page Applications
+
+| Template | Description |
+|----------|-------------|
+| [`single-page-application-generic-react`](templates/single-page-application-generic-react) | Generic React SPFx SinglePageApplication |
+| [`single-page-application-generic-noframework`](templates/single-page-application-generic-noframework) | Generic HTML/CSS SPFx SinglePageApplication |
+
+Create a standalone SharePoint application using React 18 or plain HTML/CSS:
+
+```bash
+spfx create --template single-page-application-generic-react --library-name my-application --component-name "My Application"
+```
 
 ### Extensions
 
