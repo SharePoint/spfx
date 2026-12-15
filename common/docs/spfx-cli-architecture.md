@@ -119,7 +119,7 @@ Each template directory contains a `template.json` with the following fields:
 - **`description`** — Human-readable description
 - **`version`** — Template version (semver)
 - **`spfxVersion`** — Compatible SPFx version
-- **`category`** — Template category (`webpart`, `extension`, `ace`, or `library`)
+- **`category`** — Template category (`webpart`, `extension`, `ace`, `library`, `copilot`, or `singlePageApplication`)
 
 The schema is validated with Zod at load time.
 
