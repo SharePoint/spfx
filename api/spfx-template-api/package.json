@@ -1,7 +1,7 @@
 {
   "name": "@microsoft/spfx-template-api",
   "description": "Library for generating SPFx solutions",
-  "version": "0.1.0-pre.2",
+  "version": "0.1.0-pre.4",
   "main": "lib/index.js",
   "license": "MIT",
   "scripts": {
@@ -10,20 +10,20 @@
     "_phase:test": "heft run --only test -- --clean"
   },
   "dependencies": {
-    "@microsoft/spfx-heft-plugins": "1.23.0-rc.1",
-    "@rushstack/node-core-library": "~5.23.1",
-    "@rushstack/terminal": "~0.23.0",
+    "@microsoft/spfx-heft-plugins": "1.24.2",
+    "@rushstack/node-core-library": "~5.25.0",
+    "@rushstack/terminal": "~0.24.6",
     "adm-zip": "^0.5.16",
     "cli-table3": "^0.6.5",
     "ejs": "^3.1.10",
     "lodash": "^4.17.23",
     "semver": "~7.7.4",
     "uuid": "^11.0.5",
-    "zod": "^4.1.5"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@microsoft/spfx-cli-build-rig": "workspace:*",
-    "@rushstack/heft": "^1.2.15",
+    "@rushstack/heft": "^1.3.2",
     "@types/adm-zip": "^0.5.5",
     "@types/ejs": "^3.1.5",
     "@types/lodash": "^4.17.18",

@@ -8,7 +8,7 @@ The official CLI for scaffolding [SharePoint Framework (SPFx)](https://aka.ms/sp
 npm install -g @microsoft/spfx-cli
 ```
 
-**Requires Node.js `>=22.14.0 <23.0.0` or `>=24.12.0 <25.0.0`**
+**Requires Node.js `>=22.14.0 <23.0.0`, `>=24.12.0 <25.0.0`, or `>=26.0.0 <27.0.0`**
 
 ---
 
@@ -109,7 +109,7 @@ spfx list-templates --spfx-version 1.22
 
 ## Templates
 
-Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. Use `--spfx-version` to target a specific release branch (e.g. `--spfx-version 1.22` resolves to the `version/1.22` branch), or `--local-source` to use templates from disk.
+Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. Templates in this branch target **SPFx 1.24.2**. Use `--spfx-version` to target a specific release branch (e.g. `--spfx-version 1.22` resolves to the `version/1.22` branch), or `--local-source` to use templates from disk.
 
 ### Web Parts
 
@@ -141,6 +141,14 @@ Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/S
 | `ace-generic-image-card` | Generic image card |
 | `ace-generic-primarytext-card` | Generic primary text card |
 | `ace-search-card` | Search card |
+
+### Copilot Components
+
+| Name | Description |
+|------|-------------|
+| `copilot-component-minimal` | Bare-bones Copilot Component, no UI framework |
+| `copilot-component-noframework` | No-framework Copilot Component (HTML/CSS) with theming and localization |
+| `copilot-component-react` | React-based Copilot Component using Fluent UI, Microsoft Graph, and SharePoint REST |
 
 ### Other
 

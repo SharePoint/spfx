@@ -8,7 +8,7 @@ Programmatic API for loading, rendering, and writing [SharePoint Framework (SPFx
 npm install @microsoft/spfx-template-api
 ```
 
-**Requires Node.js `>=22.14.0 <23.0.0` or `>=24.12.0 <25.0.0`**
+**Requires Node.js `>=22.14.0 <23.0.0`, `>=24.12.0 <25.0.0`, or `>=26.0.0 <27.0.0`**
 
 ---
 
@@ -68,7 +68,7 @@ const terminal = new Terminal(new ConsoleTerminalProvider());
 new PublicGitHubRepositorySource({ repoUrl: 'https://github.com/SharePoint/spfx', terminal });
 
 // Specific version
-new PublicGitHubRepositorySource({ repoUrl: 'https://github.com/SharePoint/spfx', branch: 'version/1.22', terminal });
+new PublicGitHubRepositorySource({ repoUrl: 'https://github.com/SharePoint/spfx', branch: 'version/1.24', terminal });
 
 // GitHub Enterprise with authentication
 new PublicGitHubRepositorySource({
@@ -162,7 +162,7 @@ The writer uses these helpers internally. You can also import them directly for 
 | `FileWriteOutcome` | Union type: `'new' \| 'merged' \| 'preserved' \| 'unchanged'` |
 | `IPackageManagerInstallCompletedEvent` | Event recorded after the package-manager install exits |
 | `SCAFFOLD_LOG_FILENAME` | The well-known filename constant (`.spfx-scaffold.jsonl`) |
-| `SPFxTemplateCategory` | Union type of template categories: `'webpart' | 'extension' | 'ace' | 'library'` |
+| `SPFxTemplateCategory` | Union type of template categories: `'webpart' \| 'extension' \| 'ace' \| 'library' \| 'copilot' \| 'singlePageApplication'` |
 | `SPFX_TEMPLATE_CATEGORIES` | Array of all valid category values (useful for validation/iteration) |
 | `ENGINE_VERSION` | Semver string identifying the installed engine version (matches `package.json` version) |
 | `buildBuiltInContext` | Computes the 10 built-in context variables from raw CLI inputs (UUIDs, solution name, badge URL, etc.) |
@@ -195,7 +195,7 @@ if (log.hasEntries) {
 }
 
 // Record events during scaffolding
-log.append({ kind: 'template-rendered', templateName: 'webpart-react', templateVersion: '1.0.0', spfxVersion: '1.22.0', context: { componentName: 'MyWebPart' }, cliVersion: '0.1.0' });
+log.append({ kind: 'template-rendered', templateName: 'webpart-react', templateVersion: '1.0.0', spfxVersion: '1.24.2', context: { componentName: 'MyWebPart' }, cliVersion: '0.1.0' });
 
 // Pass to writer to auto-record file-write events
 const writer = new SPFxTemplateWriter();
