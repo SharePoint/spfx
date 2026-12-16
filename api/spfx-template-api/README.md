@@ -163,7 +163,7 @@ The writer uses these helpers internally. You can also import them directly for 
 |--------|-------------|
 | `ICasedString` | Interface exposing `.camel`, `.pascal`, `.hyphen`, `.allCaps`; auto-applied to all string context values during rendering |
 | `createCasedString` | Factory function that creates an `ICasedString` from a raw string |
-| `escapeJsonString` | Escapes double-quoted JSON/JavaScript string contents; automatically available in EJS templates |
+| `escapeJsonString` | Escapes JSON string contents and either quote style in JavaScript string literals; automatically available in EJS templates |
 | `SPFxTemplateRepositoryManager` | Aggregates sources and returns a `SPFxTemplateCollection` |
 | `SPFxTemplateCollection` | `Map<string, SPFxTemplate>` of all loaded templates |
 | `SPFxTemplate` | Single template — exposes `name`, `category`, `spfxVersion`, and `renderAsync()` |
