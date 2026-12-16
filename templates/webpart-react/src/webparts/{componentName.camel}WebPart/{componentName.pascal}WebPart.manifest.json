@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
-  "id": "<%- escapeJsonString(componentId) %>",
+  "id": "<%= componentId %>",
   "alias": "<%- escapeJsonString(componentAlias) %>WebPart",
   "componentType": "WebPart",
 

@@ -2,17 +2,17 @@
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
   "version": "2.0",
   "bundles": {
-    "<%- escapeJsonString(componentName.hyphen) %>-field-customizer": {
+    "<%= componentName.hyphen %>-field-customizer": {
       "components": [
         {
-          "entrypoint": "./lib/extensions/<%- escapeJsonString(componentName.camel) %>/<%- escapeJsonString(componentName.pascal) %>FieldCustomizer.js",
-          "manifest": "./src/extensions/<%- escapeJsonString(componentName.camel) %>/<%- escapeJsonString(componentName.pascal) %>FieldCustomizer.manifest.json"
+          "entrypoint": "./lib/extensions/<%= componentName.camel %>/<%= componentName.pascal %>FieldCustomizer.js",
+          "manifest": "./src/extensions/<%= componentName.camel %>/<%= componentName.pascal %>FieldCustomizer.manifest.json"
         }
       ]
     }
   },
   "externals": {},
   "localizedResources": {
-    "<%- escapeJsonString(componentName.pascal) %>FieldCustomizerStrings": "lib/extensions/<%- escapeJsonString(componentName.camel) %>/loc/{locale}.js"
+    "<%= componentName.pascal %>FieldCustomizerStrings": "lib/extensions/<%= componentName.camel %>/loc/{locale}.js"
   }
 }

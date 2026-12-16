@@ -26,7 +26,8 @@ Every string value is also wrapped with casing helpers: `.camel`, `.pascal`, `.h
 - Templates use EJS syntax (`<%= variableName %>`)
 - Use the correct variable case: `.allCaps` for registry IDs, `.hyphen` for bundle keys, `.pascal` for class names and localization modules, `.camel` for folder names and CSS classes
 - Use `componentDescription` for user descriptions — never generic placeholder text
-- Use `"<%- escapeJsonString(value) %>"` for JSON strings and localization values
+- Use `"<%- escapeJsonString(value) %>"` for raw names, aliases, descriptions and library names in JSON strings or localization values
+- Keep ordinary `<%=` interpolation for generated UUIDs and normalized casing variants
 - Templates using `escapeJsonString` declare `"minimumEngineVersion": "0.1.0-pre.5"`; publish that engine before catalog promotion
 - Use `spfxVersion` for SDK version references, with `escapeJsonString` inside JSON strings; package bumps are automated
 - Never hand-edit examples — edit the template and regenerate

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
   "version": "2.0",
   "bundles": {
-    "<%- escapeJsonString(componentName.hyphen) %>-copilot-component": {
+    "<%= componentName.hyphen %>-copilot-component": {
       "components": [
         {
-          "entrypoint": "./lib/<%- escapeJsonString(componentName.pascal) %>CopilotComponent.js",
-          "manifest": "./src/<%- escapeJsonString(componentName.hyphen) %>-copilot-component.manifest.json"
+          "entrypoint": "./lib/<%= componentName.pascal %>CopilotComponent.js",
+          "manifest": "./src/<%= componentName.hyphen %>-copilot-component.manifest.json"
         }
       ]
     }

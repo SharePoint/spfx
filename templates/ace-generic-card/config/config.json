@@ -2,17 +2,17 @@
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
   "version": "2.0",
   "bundles": {
-    "<%- escapeJsonString(componentName.hyphen) %>-adaptive-card-extension": {
+    "<%= componentName.hyphen %>-adaptive-card-extension": {
       "components": [
         {
-          "entrypoint": "./lib/adaptiveCardExtensions/<%- escapeJsonString(componentName.camel) %>/<%- escapeJsonString(componentName.pascal) %>AdaptiveCardExtension.js",
-          "manifest": "./src/adaptiveCardExtensions/<%- escapeJsonString(componentName.camel) %>/<%- escapeJsonString(componentName.pascal) %>AdaptiveCardExtension.manifest.json"
+          "entrypoint": "./lib/adaptiveCardExtensions/<%= componentName.camel %>/<%= componentName.pascal %>AdaptiveCardExtension.js",
+          "manifest": "./src/adaptiveCardExtensions/<%= componentName.camel %>/<%= componentName.pascal %>AdaptiveCardExtension.manifest.json"
         }
       ]
     }
   },
   "externals": {},
   "localizedResources": {
-    "<%- escapeJsonString(componentName.pascal) %>AdaptiveCardExtensionStrings": "lib/adaptiveCardExtensions/<%- escapeJsonString(componentName.camel) %>/loc/{locale}.js"
+    "<%= componentName.pascal %>AdaptiveCardExtensionStrings": "lib/adaptiveCardExtensions/<%= componentName.camel %>/loc/{locale}.js"
   }
 }

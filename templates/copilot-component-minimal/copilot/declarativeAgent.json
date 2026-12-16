@@ -12,7 +12,7 @@
   ],
   "actions": [
     {
-      "id": "<%- escapeJsonString(componentName.camel) %>Action",
+      "id": "<%= componentName.camel %>Action",
       "file": "ai-plugin.json"
     }
   ]
