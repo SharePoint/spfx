@@ -93,13 +93,21 @@ const REQUIRED_ARGS: string[] = [
   'Test'
 ];
 
+async function executeCreateAsync(
+  extraArgs: string[] = [],
+  requiredArgs: string[] = REQUIRED_ARGS
+): Promise<StringBufferTerminalProvider> {
+  const terminalProvider: StringBufferTerminalProvider = new StringBufferTerminalProvider();
+  const parser: SPFxCommandLineParser = new SPFxCommandLineParser(new Terminal(terminalProvider));
+  await parser.executeWithoutErrorHandlingAsync(['create', ...requiredArgs, ...extraArgs]);
+  return terminalProvider;
+}
+
 async function runCreateAsync(
   extraArgs: string[] = [],
   requiredArgs: string[] = REQUIRED_ARGS
 ): Promise<void> {
-  const terminalProvider: StringBufferTerminalProvider = new StringBufferTerminalProvider();
-  const parser: SPFxCommandLineParser = new SPFxCommandLineParser(new Terminal(terminalProvider));
-  await parser.executeWithoutErrorHandlingAsync(['create', ...requiredArgs, ...extraArgs]);
+  const terminalProvider: StringBufferTerminalProvider = await executeCreateAsync(extraArgs, requiredArgs);
   expect(terminalProvider.getAllOutputAsChunks({ asLines: true })).toMatchSnapshot();
 }
 
@@ -351,6 +359,7 @@ describe('CreateAction', () => {
     });
   });
 
+  // These should be removed when single page applications are released
   describe.each(['single-page-application-generic-react', 'single-page-application-generic-noframework'])(
     '%s catalog default',
     (templateName) => {
@@ -358,14 +367,14 @@ describe('CreateAction', () => {
       requiredArgs[1] = templateName;
 
       it('uses the prerelease branch for the default repository', async () => {
-        await runCreateAsync([], requiredArgs);
+        await executeCreateAsync([], requiredArgs);
         expect(MockedGitHub).toHaveBeenCalledWith(
           expect.objectContaining({ repoUrl: 'https://github.com/SharePoint/spfx', branch: 'version/next' })
         );
       });
 
       it('recognizes a normalized official repository URL', async () => {
-        await runCreateAsync(['--template-url', 'https://github.com/sharepoint/SPFX.git/'], requiredArgs);
+        await executeCreateAsync(['--template-url', 'https://github.com/sharepoint/SPFX.git/'], requiredArgs);
         expect(MockedGitHub).toHaveBeenCalledWith(
           expect.objectContaining({ repoUrl: 'https://github.com/sharepoint/SPFX', branch: 'version/next' })
         );
@@ -374,7 +383,7 @@ describe('CreateAction', () => {
       it.each(['latest', '1.24', 'version/next'])(
         'honors --spfx-version %s over the URL branch and preview default',
         async (version) => {
-          await runCreateAsync(
+          await executeCreateAsync(
             ['--spfx-version', version, '--template-url', 'https://github.com/SharePoint/spfx/tree/custom'],
             requiredArgs
           );
@@ -387,7 +396,7 @@ describe('CreateAction', () => {
       );
 
       it('honors an explicit template URL branch', async () => {
-        await runCreateAsync(
+        await executeCreateAsync(
           ['--template-url', 'https://github.com/SharePoint/spfx/tree/custom'],
           requiredArgs
         );
@@ -406,7 +415,7 @@ describe('CreateAction', () => {
             });
           }
 
-          await runCreateAsync(extraArgs, requiredArgs);
+          await executeCreateAsync(extraArgs, requiredArgs);
           expect(MockedGitHub).toHaveBeenCalledWith(
             expect.objectContaining({ repoUrl: customUrl, branch: undefined })
           );
@@ -414,7 +423,7 @@ describe('CreateAction', () => {
       );
 
       it('keeps local and additional remote sources independent of the preview default', async () => {
-        await runCreateAsync(
+        await executeCreateAsync(
           ['--local-source', '/local/templates', '--remote-source', 'https://github.com/my-org/my-templates'],
           requiredArgs
         );

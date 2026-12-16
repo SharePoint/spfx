@@ -113,6 +113,7 @@ Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/S
 
 When creating `single-page-application-generic-react` or `single-page-application-generic-noframework`
 from the official repository, the CLI defaults to the preview catalog (`version/next`).
+This default is temporary while single-page applications are in preview.
 An explicit `--spfx-version` or `/tree/<branch>` in the template URL takes precedence.
 Custom repositories, local templates, and additional remote sources retain their normal source selection.
 Other templates and `list-templates` continue to default to `version/latest`; use
