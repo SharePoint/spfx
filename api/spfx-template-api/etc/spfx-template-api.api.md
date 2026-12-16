@@ -36,6 +36,9 @@ export function createCasedString(raw: string): ICasedString;
 export const ENGINE_VERSION: string;
 
 // @public
+export function escapeJsonString(value: string | ICasedString): string;
+
+// @public
 export type FileWriteOutcome = 'new' | 'merged' | 'preserved' | 'unchanged';
 
 // @public
@@ -245,7 +248,14 @@ export class ServeJsonMergeHelper extends JsonMergeHelper {
 }
 
 // @public
-export const SPFX_TEMPLATE_CATEGORIES: readonly ['webpart', 'extension', 'ace', 'library'];
+export const SPFX_TEMPLATE_CATEGORIES: readonly [
+'webpart',
+'extension',
+'ace',
+'library',
+'copilot',
+'singlePageApplication'
+];
 
 // @public
 export type SPFxRepositorySource = LocalFileSystemRepositorySource | PublicGitHubRepositorySource;

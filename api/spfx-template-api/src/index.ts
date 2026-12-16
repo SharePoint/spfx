@@ -10,6 +10,7 @@
 export {
   type ICasedString,
   createCasedString,
+  escapeJsonString,
   SPFxTemplate,
   isBinaryFile as _isBinaryFile,
   type ISPFxTemplateJson,

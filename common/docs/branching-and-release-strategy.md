@@ -9,7 +9,7 @@ templates, and how hotfixes are managed across release branches.
 
 | SPFx version | Branch | Description |
 |--------------|--------|-------------|
-| Latest stable | `version/latest` | Tracks the most recent stable SPFx release. **This is the CLI default.** |
+| Latest stable | `version/latest` | Tracks the most recent stable SPFx release. The normal CLI default; see the preview exception below. |
 | Next pre-release | `version/next` | Tracks the most recent pre-release (beta or RC). |
 | Named stable release | `version/X.Y` (e.g. `version/1.22`) | Created at GA for each SPFx minor version. |
 | Named pre-release | `version/X.Y.Z-beta.N` or `version/X.Y.Z-rc.N` | Tags (not branches) created for each pre-release. |
@@ -18,6 +18,20 @@ templates, and how hotfixes are managed across release branches.
 The `version/` prefix keeps release branches organized and avoids collisions with
 tags or other ref names. Note that the branch ruleset configured for `main` also
 applies to all `version/*` branches.
+
+---
+
+## CLI releases versus template catalogs
+
+The CLI/API npm packages and SPFx template catalogs have separate release lifecycles.
+Publishing a CLI/API release from `main` does not update `version/latest` or
+`version/next`. Those catalog branches must be updated separately through reviewed PRs.
+
+The installed CLI downloads templates from the selected catalog at runtime.
+Each template's `spfxVersion` determines its generated SDK dependencies; it does not
+select a catalog. Likewise, `--spfx-version` selects a catalog ref rather than
+rewriting a template's SDK dependencies. A template must exist in the selected
+catalog before the CLI can scaffold it.
 
 ---
 
@@ -33,33 +47,74 @@ https://codeload.github.com/{owner}/{repo}/zip/{ref}
 
 ### Default behavior
 
-When no `--spfx-version` flag is provided, the CLI fetches from the
-**`version/latest`** branch. This branch always points to the most recent stable
-SPFx release, so users get up-to-date templates without specifying a version.
+When no explicit version or URL branch is provided, the CLI normally fetches from
+the **`version/latest`** branch. This branch always points to the most recent
+stable SPFx release.
+
+The `create` command instead defaults to **`version/next`** for the official
+`single-page-application-generic-react` and `single-page-application-generic-noframework`
+templates. This exception does not affect custom repositories, local templates,
+additional remote sources, other templates, or `list-templates`.
+It is temporary while single-page applications are in preview.
+Preview templates must be published to `version/next` separately from the CLI release.
+
+For the primary GitHub source, selection precedence is:
+
+1. An explicit `--spfx-version`.
+2. A supported `/tree/<branch>` in `--template-url` or `SPFX_TEMPLATE_REPO_URL`
+   (see the slash limitation below).
+3. The template-specific default above, or `version/latest` otherwise.
+
+The version flag wins over a URL branch and emits a warning when both are supplied.
 
 ### Selecting a specific version
 
-The `--spfx-version` flag maps to a `version/` branch. The CLI prepends `version/`
+The `--spfx-version` flag maps to a `version/` ref (branch or tag). The CLI prepends `version/`
 to the provided string (unless it already starts with `version/`) and passes it as
-the `branch` parameter to `PublicGitHubRepositorySource`:
+the `branch` parameter to `PublicGitHubRepositorySource`. The ref must already exist:
 
 ```bash
+# Fetches the stable catalog, including for single-page application templates
+spfx list-templates --spfx-version latest
+
 # Fetches templates from the version/1.22 branch
 spfx create --template webpart-minimal --spfx-version 1.22 ...
 
-# Fetches templates from the version/1.23.0-beta.0 branch
+# Fetches templates from the version/1.23.0-beta.0 tag
 spfx create --template webpart-minimal --spfx-version 1.23.0-beta.0 ...
 
 # Fetches templates from the version/next branch
 spfx create --template webpart-minimal --spfx-version next ...
 ```
 
+For example, `next` and `version/next` both select `version/next`.
+These rules also apply when `--template-url` selects a custom repository.
+
+### Selecting a branch via URL
+
+A URL such as `https://github.com/SharePoint/spfx/tree/main` selects `main`
+when no `--spfx-version` is supplied:
+
+```bash
+# Inspect the development catalog, not the stable or preview catalog
+spfx list-templates --template-url https://github.com/SharePoint/spfx/tree/main
+```
+
+**The URL parser reads only the first path segment after `/tree/`.** Branch names
+containing `/` cannot be selected this way: `/tree/version/latest` and
+`/tree/version/next` both resolve to `version`, not the intended catalog, and the
+official repository returns 404 for that ref. Use the repository root URL with
+`--spfx-version latest` or `--spfx-version next` instead. The same URL limitation
+applies to `--remote-source`.
+
 ### Local override
 
 For full control (custom templates, offline work, or development), use
-`--local-source` to point to a directory on disk. This bypasses GitHub entirely.
-When `--local-source` is provided on the `create` command, `--spfx-version` is
-ignored.
+`--local-source` to point to a directory on disk. On `create`, this replaces the
+primary GitHub source and `--spfx-version` is ignored. Additional `--remote-source`
+repositories are still fetched; neither the version flag nor the preview default
+changes their selected branch. On `list-templates`, local sources are additive
+and the primary GitHub source is still fetched.
 
 ---
 
@@ -90,8 +145,9 @@ Two special branches track the latest of each release type:
 - **`version/latest`** — updated to match the newest GA release branch.
 - **`version/next`** — updated to match the newest beta or RC branch.
 
-These are the branches the CLI resolves by default (`version/latest`) or when
-a user passes `--spfx-version next`.
+The CLI normally resolves `version/latest`. It selects `version/next` when a user
+passes `--spfx-version next`, or for the temporary official single-page application
+`create` default described above.
 
 ### Pre-release branches
 
@@ -170,7 +226,7 @@ branches via a repository ruleset. The following protections are enforced:
 
 | Question | Answer |
 |----------|--------|
-| What does the CLI fetch by default? | The `version/latest` branch (latest stable). |
+| What does the CLI fetch by default? | `version/latest`, except `create` defaults to `version/next` for the two official single-page application templates. |
 | How does `--spfx-version` change the branch? | It maps to `version/{value}` (e.g. `version/1.22`). |
 | What branch is stable? | `version/latest` tracks the latest GA. Named releases live under `version/X.Y`. |
 | What branch is pre-release? | `version/next` tracks the latest pre-release. Individual pre-releases are tagged (e.g. `version/1.23.0-beta.0`). |

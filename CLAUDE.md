@@ -6,7 +6,7 @@ This document contains important information for Claude (AI assistant) when work
 
 ### Node.js Version Management
 
-This repository requires **Node.js 22.14.0 or later** (but < 23.0.0) as specified in `rush.json`.
+This repository requires **Node.js `>=22.14.0 <23.0.0`, `>=24.12.0 <25.0.0`, or `>=26.0.0 <27.0.0`** as specified in `rush.json`.
 
 **IMPORTANT**: This system uses **nvs** (Node Version Switcher) to manage Node.js versions.
 
@@ -316,7 +316,7 @@ const filePath = `${tempDir}/config/package-solution.json`;
 ### Template and Example Standards
 
 - **Sort `dependencies` and `devDependencies` alphabetically** in `package.json`.
-- **Don't include direct dependencies that come from the rig** (e.g., `css-loader`, `@typescript-eslint/parser`, `@types/webpack-env`, `@types/heft-jest`, `@microsoft/spfx-heft-plugins`).
+- **Don't include direct dependencies that come from the rig** (e.g., `css-loader`, `@typescript-eslint/parser`, `@types/webpack-env`, `@types/jest`, `@microsoft/spfx-heft-plugins`).
 - **Remove config files that are redundant with `rig.json`** (e.g., `config/sass.json`, `config/typescript.json` when their values are defaults).
 - **Localize hardcoded UI strings** using the `loc/` pattern.
 - **Use `import` for images**, not `require()`.
