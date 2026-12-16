@@ -42,6 +42,8 @@ The [versioning pipeline](../config/azure-pipelines/bump-versions.yaml) stages
 directory as the `metadata` artifact. The 1ES SBOM generator requires an artifact
 directory rather than a single file. The artifact name and the JSON filename
 within the downloaded artifact are unchanged.
+All declared artifact staging directories are created even if an earlier step
+fails, so artifact publication does not mask the original failure.
 
 ## Rush Phased Commands
 

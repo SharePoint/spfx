@@ -122,8 +122,10 @@ extends:
               # steps fail.
               - bash: |
                   mkdir -p "$(Build.ArtifactStagingDirectory)/packages"
+                  mkdir -p "$(Build.ArtifactStagingDirectory)/metadata"
                   mkdir -p "$(Build.ArtifactStagingDirectory)/package-versions"
                 displayName: 'Create artifact staging directories'
+                condition: always()
 
               - template: /common/config/azure-pipelines/templates/prepare-publish-artifacts.yaml@self
 
