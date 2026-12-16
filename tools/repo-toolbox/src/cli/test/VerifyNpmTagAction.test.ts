@@ -63,7 +63,7 @@ describe(VerifyNpmTagAction.name, () => {
     await expect(executeAsync()).rejects.toThrow('One or more packages failed npm tag verification.');
     expect(waitForExit).toHaveBeenCalledTimes(4);
     expect(terminalProvider.getErrorOutput()).toMatchInlineSnapshot(
-      `"[red]Failed to query npm for @microsoft/test@latest: Error: Registry request to https://registry.npmjs.org/@microsoft/test/latest exited with code 22: curl: (22) The requested URL returned error: 405[default][n]"`
+      `"[red]Failed to verify npm tag for @microsoft/test@latest: Error: Registry request to https://registry.npmjs.org/@microsoft/test/latest exited with code 22: curl: (22) The requested URL returned error: 405[default][n]"`
     );
   });
 
@@ -83,14 +83,31 @@ describe(VerifyNpmTagAction.name, () => {
   });
 
   it('still rejects a mismatched tag version', async () => {
-    jest
+    const waitForExit = jest
       .spyOn(Executable, 'waitForExitAsync')
       .mockResolvedValue(registryExitResult('{"name":"@microsoft/test","version":"1.2.2"}', '', 0));
 
     await expect(executeAsync()).rejects.toThrow('One or more packages failed npm tag verification.');
+    expect(waitForExit).toHaveBeenCalledTimes(4);
+    expect(Async.sleepAsync).toHaveBeenCalledTimes(3);
+    expect(Async.sleepAsync).toHaveBeenNthCalledWith(1, 5000);
+    expect(Async.sleepAsync).toHaveBeenNthCalledWith(2, 5000);
+    expect(Async.sleepAsync).toHaveBeenNthCalledWith(3, 5000);
     expect(terminalProvider.getErrorOutput()).toMatchInlineSnapshot(
-      `"[red]Version mismatch for @microsoft/test: expected 1.2.3 at tag \\"latest\\", found \\"1.2.2\\".[default][n]"`
+      `"[red]Failed to verify npm tag for @microsoft/test@latest: Error: Version mismatch for @microsoft/test: expected 1.2.3 at tag \\"latest\\", found \\"1.2.2\\".[default][n]"`
     );
+  });
+
+  it('accepts a tag that catches up after the retry delay', async () => {
+    jest
+      .spyOn(Executable, 'waitForExitAsync')
+      .mockResolvedValueOnce(registryExitResult('{"name":"@microsoft/test","version":"1.2.2"}', '', 0))
+      .mockResolvedValueOnce(registryExitResult('{"name":"@microsoft/test","version":"1.2.3"}', '', 0));
+
+    await expect(executeAsync()).resolves.toBeUndefined();
+    expect(Async.sleepAsync).toHaveBeenCalledTimes(1);
+    expect(Async.sleepAsync).toHaveBeenCalledWith(5000);
+    expect(terminalProvider.getErrorOutput()).toBe('');
   });
 
   it.each([

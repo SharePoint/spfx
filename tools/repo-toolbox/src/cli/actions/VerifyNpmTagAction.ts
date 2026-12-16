@@ -88,14 +88,15 @@ export class VerifyNpmTagAction extends CommandLineAction {
         terminal.writeLine(`Package name: ${packageName}`);
         terminal.writeLine(`Package version: ${packageVersion}`);
 
-        let taggedVersion: string | undefined;
         try {
-          const queryNpmTagVersionAsync = async (): Promise<string> => {
+          const verifyNpmTagVersionAsync = async (): Promise<void> => {
             // The tagged endpoint avoids encoded scope separators rejected by some registry proxies.
             const packagePath: string = encodeURIComponent(packageName)
               .replace(/^%40/, '@')
               .replace(/%2F/g, '/');
             const registryUrl: string = `https://registry.npmjs.org/${packagePath}/${encodeURIComponent(npmTag)}`;
+            // curl honors the agent's proxy settings; fetch does not do so by default on all supported Node versions.
+            // Verify public npm directly because the package mirror delays new versions by seven days.
             const registryProcess: ChildProcess = Executable.spawn('curl', [
               '--fail-with-body',
               '--silent',
@@ -130,27 +131,25 @@ export class VerifyNpmTagAction extends CommandLineAction {
               throw new Error(`Invalid package metadata from ${registryUrl}`);
             }
 
-            return metadata.version;
+            if (packageVersion !== metadata.version) {
+              throw new Error(
+                `Version mismatch for ${packageName}: expected ${packageVersion} at tag "${npmTag}", found "${metadata.version}".`
+              );
+            }
           };
-          taggedVersion = await Async.runWithRetriesAsync({
-            action: queryNpmTagVersionAsync,
+          // Retry stale tag versions as well as request failures while npm indexes the ESRP publication.
+          await Async.runWithRetriesAsync({
+            action: verifyNpmTagVersionAsync,
             maxRetries: 3,
             retryDelayMs: 5000
           });
         } catch (e) {
-          terminal.writeErrorLine(`Failed to query npm for ${packageName}@${npmTag}: ${e}`);
+          terminal.writeErrorLine(`Failed to verify npm tag for ${packageName}@${npmTag}: ${e}`);
           hasFailure = true;
           return;
         }
 
-        if (packageVersion !== taggedVersion) {
-          terminal.writeErrorLine(
-            `Version mismatch for ${packageName}: expected ${packageVersion} at tag "${npmTag}", found "${taggedVersion}".`
-          );
-          hasFailure = true;
-        } else {
-          terminal.writeLine(`Package ${packageName}@${packageVersion} matches "${npmTag}" tag`);
-        }
+        terminal.writeLine(`Package ${packageName}@${packageVersion} matches "${npmTag}" tag`);
       },
       { concurrency: 5 }
     );
