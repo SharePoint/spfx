@@ -20,7 +20,8 @@ steps:
     displayName: 'Ensure Node.js tool cache is writable'
     condition: and(succeeded(), eq(variables['Agent.OS'], 'Linux'))
 
-  - task: NodeTool@0
+  # UseNode supports Node 24 task runners on agents without the retired Node 20 runner.
+  - task: UseNode@1
     inputs:
-      versionSpec: '${{ parameters.NodeVersion }}'
+      version: '${{ parameters.NodeVersion }}'
     displayName: 'Install Node.js ${{ parameters.NodeVersion }}'
