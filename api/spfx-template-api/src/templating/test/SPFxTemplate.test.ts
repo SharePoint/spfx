@@ -18,7 +18,9 @@ jest.mock('@rushstack/node-core-library', () => {
 
 import type { TemplateOutput } from '../../writing/TemplateOutput';
 
-import { Async, FileSystem, type FolderItem } from '@rushstack/node-core-library';
+import { runInNewContext } from 'node:vm';
+
+import { Async, FileSystem, JsonFile, type FolderItem } from '@rushstack/node-core-library';
 
 import { SPFxTemplate } from '../SPFxTemplate';
 import { SPFxTemplateJsonFile, type ISPFxTemplateJson } from '../SPFxTemplateJsonFile';
@@ -407,6 +409,62 @@ describe(SPFxTemplate.name, () => {
 
       expect(result.read('file.txt')).toBe('Hello World!');
       expect(result.read('config.json')).toBe('{"version": "1.0.0"}');
+    });
+
+    it.each(['', 'A "quoted" value\r\nwith <markup> & an apostrophe\' and a backslash \\ and a tab\t.'])(
+      'escapes JSON strings without changing ordinary EJS interpolation for %j',
+      async (value) => {
+        const definition = new SPFxTemplateJsonFile({
+          name: 'EscapedStrings',
+          category: 'webpart',
+          version: '1.0.0',
+          spfxVersion: '1.24.2'
+        });
+        const files = new Map<string, string>([
+          [
+            'config.json',
+            '{"original": "<%- escapeJsonString(value) %>", "literal": "<%- escapeJsonString(\'a \\"quoted\\" string\') %>", "composite": "prefix <%- escapeJsonString(value) %> suffix"}'
+          ],
+          [
+            'strings.js',
+            '({ single: \'<%- escapeJsonString(value) %>\', double: "<%- escapeJsonString(value) %>" })'
+          ],
+          ['text.txt', '<%= raw %>']
+        ]);
+        const template = new SPFxTemplate(definition, files);
+        const result: TemplateOutput = await template.renderAsync({ value, raw: '<tag> & "value"' });
+        const jsonContents: string | Buffer | undefined = result.read('config.json');
+        if (jsonContents === undefined) {
+          throw new Error('Expected escaped JSON output');
+        }
+
+        const parsed: { original: string; literal: string; composite: string } = JsonFile.parseString(
+          jsonContents.toString()
+        );
+        expect(parsed.original).toBe(value);
+        expect(parsed.composite).toBe(`prefix ${value} suffix`);
+        expect(parsed.literal).toBe('a "quoted" string');
+        expect(result.read('text.txt')).toBe('&lt;tag&gt; &amp; &#34;value&#34;');
+        const javascript: string | Buffer | undefined = result.read('strings.js');
+        if (javascript === undefined) {
+          throw new Error('Expected escaped JavaScript output');
+        }
+
+        expect(runInNewContext(javascript.toString())).toEqual({ single: value, double: value });
+      }
+    );
+
+    it('rejects a render context that shadows the JSON escaping helper', async () => {
+      const definition = new SPFxTemplateJsonFile({
+        name: 'ReservedHelper',
+        category: 'webpart',
+        version: '1.0.0',
+        spfxVersion: '1.24.2'
+      });
+      const template = new SPFxTemplate(definition, new Map());
+      await expect(template.renderAsync({ escapeJsonString: 'override' })).rejects.toThrow(
+        'Render context cannot define the reserved helper "escapeJsonString".'
+      );
     });
 
     it('should auto-wrap string context values so dotted casing accessors work in EJS', async () => {

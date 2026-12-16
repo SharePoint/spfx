@@ -1,6 +1,6 @@
 define([], function () {
   return {
-    PropertyPaneDescription: '<%= componentDescription %>',
+    PropertyPaneDescription: '<%- escapeJsonString(componentDescription) %>',
     BasicGroupName: 'Group Name',
     DescriptionFieldLabel: 'Description Field'
   };

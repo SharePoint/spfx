@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-extension-manifest.schema.json",
 
-  "id": "<%= componentId %>",
-  "alias": "<%= componentAlias %>",
+  "id": "<%- escapeJsonString(componentId) %>",
+  "alias": "<%- escapeJsonString(componentAlias) %>",
   "componentType": "Extension",
   "extensionType": "FieldCustomizer",
 

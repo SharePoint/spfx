@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
   "version": "1.0.0",
-  "id": "<%= solutionId %>",
+  "id": "<%- escapeJsonString(solutionId) %>",
   "developer": {
     "name": "Contoso",
     "websiteUrl": "https://www.contoso.com",
@@ -14,18 +14,18 @@
     "outline": "outline.png"
   },
   "name": {
-    "short": "<%= componentName %> Agent",
-    "full": "<%= componentName %> Agent — SPFx CopilotComponent"
+    "short": "<%- escapeJsonString(componentName) %> Agent",
+    "full": "<%- escapeJsonString(componentName) %> Agent — SPFx CopilotComponent"
   },
   "description": {
-    "short": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>",
-    "full": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>"
+    "short": "<%- escapeJsonString(componentDescription) %>",
+    "full": "<%- escapeJsonString(componentDescription) %>"
   },
   "accentColor": "#FFFFFF",
   "copilotAgents": {
     "declarativeAgents": [
       {
-        "id": "<%= componentName.camel %>Agent",
+        "id": "<%- escapeJsonString(componentName.camel) %>Agent",
         "file": "declarativeAgent.json"
       }
     ]

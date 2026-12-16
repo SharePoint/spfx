@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
 
-  "id": "<%= componentId %>",
-  "alias": "<%= componentAlias %>CopilotComponent",
+  "id": "<%- escapeJsonString(componentId) %>",
+  "alias": "<%- escapeJsonString(componentAlias) %>CopilotComponent",
   "componentType": "CopilotComponent",
   "copilotType": "Ux",
   "version": "*",
@@ -14,12 +14,12 @@
 
   "tools": [
     {
-      "name": "<%= componentName.pascal %>Tool",
+      "name": "<%- escapeJsonString(componentName.pascal) %>Tool",
       "description": {
-        "default": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>"
+        "default": "<%- escapeJsonString(componentDescription) %>"
       },
       "propertiesSchema": {
-        "id": "$../lib/<%= componentName.pascal %>Properties.js:default;"
+        "id": "$../lib/<%- escapeJsonString(componentName.pascal) %>Properties.js:default;"
       }
     }
   ]

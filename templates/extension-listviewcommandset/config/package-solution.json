@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
   "solution": {
-    "name": "<%= libraryName %>-client-side-solution",
-    "id": "<%= solutionId %>",
+    "name": "<%- escapeJsonString(libraryName) %>-client-side-solution",
+    "id": "<%- escapeJsonString(solutionId) %>",
     "version": "1.0.0.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
@@ -11,14 +11,14 @@
       "websiteUrl": "",
       "privacyUrl": "",
       "termsOfUseUrl": "",
-      "mpnId": "Undefined-<%= spfxVersion %>"
+      "mpnId": "Undefined-<%- escapeJsonString(spfxVersion) %>"
     },
     "metadata": {
       "shortDescription": {
-        "default": "<%= componentDescription %>"
+        "default": "<%- escapeJsonString(componentDescription) %>"
       },
       "longDescription": {
-        "default": "<%= componentDescription %>"
+        "default": "<%- escapeJsonString(componentDescription) %>"
       },
       "screenshotPaths": [],
       "videoUrl": "",
@@ -28,12 +28,12 @@
       {
         "title": "List View Command Set - Deployment of list view commands",
         "description": "Deploys a List View Command Set associated with a SharePoint list view",
-        "id": "<%= featureId %>",
+        "id": "<%- escapeJsonString(featureId) %>",
         "version": "1.0.0.0"
       }
     ]
   },
   "paths": {
-    "zippedPackage": "solution/<%= libraryName %>.sppkg"
+    "zippedPackage": "solution/<%- escapeJsonString(libraryName) %>.sppkg"
   }
 }

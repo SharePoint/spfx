@@ -24,12 +24,37 @@ Every string value in the render context is automatically wrapped with casing he
 | `componentName.hyphen` | hyphen-case | Bundle IDs in config.json, deploy containers, webpack chunk names | "generic-card" |
 | `componentName.allCaps` | UPPER_SNAKE_CASE | ACE view/quick-view registry IDs, string constants | "GENERIC_CARD" |
 | `libraryName` | original | Package name (via `toString()`) | "@spfx-template/generic-card" |
-| `description` | — | User-provided description | User's text |
+| `componentDescription` | — | User-provided description | User's text |
 | `spfxVersion` | — | SPFx framework version | "1.23.2" |
 
 The same casing helpers are available on **any** string context variable — e.g. `componentAlias.pascal`, `libraryName.hyphen`, etc.
 
 If you need a custom transformation, use inline EJS: `<%= componentName.toString().replace(/[^A-Z0-9]/gi, '') %>`
+
+## JSON String Escaping
+
+Use the shared `escapeJsonString(value)` helper for every interpolation inside a JSON string, including
+names, aliases, descriptions, and paths. It accepts raw strings, casing variants, and auto-wrapped
+context values:
+
+```json
+{
+  "name": "<%- escapeJsonString(libraryName) %>",
+  "alias": "<%- escapeJsonString(componentAlias) %>WebPart",
+  "description": "<%- escapeJsonString(componentDescription) %>"
+}
+```
+
+Keep surrounding double quotes and use raw EJS output (`<%-`); `<%=` applies HTML escaping, which is not
+correct for JSON. Do not repeat `JSON.stringify(...).slice(1, -1)` in templates. The helper returns just
+the escaped string contents, so unrendered templates remain parseable by the JSON formatter.
+
+The helper also escapes apostrophes, so it is valid inside either quote style in JavaScript localization
+strings. Do not use it for HTML, Markdown, or identifiers.
+
+Templates using the helper must declare `"minimumEngineVersion": "0.1.0-pre.5"` (or a later required
+version). Publish the matching CLI/API engine before promoting these templates to `version/latest`,
+`version/next`, or a named runtime catalog.
 
 ## Naming Conventions
 
@@ -72,10 +97,10 @@ Use `componentName.camel` for instances and `componentName.pascal` for class nam
 
 ## Description Placeholders
 
-Use `<%= description %>` for user-provided descriptions. Never leave generic placeholder text like "Short summary of your web part" or "Add your description here".
+Use `componentDescription` for user-provided descriptions. Never leave generic placeholder text like "Short summary of your web part" or "Add your description here".
 
 Note the distinction:
-- **`description`** — user-provided component description (from CLI prompt)
+- **`componentDescription`** — user-provided component description (from CLI input)
 - **`propertyPaneDescription`** — specific UI text for the property pane header
 
 In templates:
@@ -85,14 +110,14 @@ In templates:
 
 ## Summary
 
-<%= description %>
+<%= componentDescription %>
 ```
 
 In localization files:
 
 ```javascript
 // Correct
-PropertyPaneDescription: '<%= description %>',
+PropertyPaneDescription: "<%- escapeJsonString(componentDescription) %>",
 
 // Wrong — generic text
 PropertyPaneDescription: 'Description for property pane',
@@ -144,7 +169,9 @@ Example READMEs should have real content: a component name header, an actual sum
 
 - [ ] String literal IDs use ALL_CAPS
 - [ ] Bundle IDs use `.hyphen`, localization modules use `.pascal`
-- [ ] README uses `<%= description %>` placeholder
+- [ ] README uses `<%= componentDescription %>` placeholder
+- [ ] JSON string interpolations use `escapeJsonString` with raw EJS output and double quotes
+- [ ] Templates declare the minimum engine version required by their helpers
 - [ ] Localization files use description placeholders
 - [ ] All version references use `<%= spfxVersion %>`
 - [ ] No "undefined" strings in generated output

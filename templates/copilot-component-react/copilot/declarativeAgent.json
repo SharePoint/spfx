@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
   "version": "v1.8",
-  "name": "<%= componentName %> Agent",
-  "description": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>",
+  "name": "<%- escapeJsonString(componentName) %> Agent",
+  "description": "<%- escapeJsonString(componentDescription) %>",
   "instructions": "$[file('instruction.txt')]",
   "conversation_starters": [
     {
@@ -12,7 +12,7 @@
   ],
   "actions": [
     {
-      "id": "<%= componentName.camel %>Action",
+      "id": "<%- escapeJsonString(componentName.camel) %>Action",
       "file": "ai-plugin.json"
     }
   ]

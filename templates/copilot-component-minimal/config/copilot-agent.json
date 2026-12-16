@@ -3,9 +3,9 @@
 
   "agents": [
     {
-      "name": { "default": "<%= componentName %> Agent" },
-      "description": { "default": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>" },
-      "components": ["<%= componentId %>"]
+      "name": { "default": "<%- escapeJsonString(componentName) %> Agent" },
+      "description": { "default": "<%- escapeJsonString(componentDescription) %>" },
+      "components": ["<%- escapeJsonString(componentId) %>"]
     }
   ]
 }

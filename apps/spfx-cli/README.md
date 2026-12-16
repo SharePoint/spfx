@@ -44,7 +44,7 @@ Scaffolds a new SPFx component. Templates are pulled from the [SharePoint/spfx](
 | `--solution-name NAME` | hyphen-cased component name | SharePoint solution name |
 | `--library-name NAME` | solution name | npm library name for the component (e.g. `my-spfx-lib`) |
 | `--component-alias ALIAS` | same as `--component-name` | Short identifier for the component |
-| `--component-description TEXT` | `"<name> description"` | Component description string; Copilot JSON manifests preserve quotes, backslashes, and line breaks |
+| `--component-description TEXT` | `"<name> description"` | Component description string; JSON manifests preserve quotes, backslashes, and line breaks |
 | `--spfx-version VERSION` | `version/latest` branch | SPFx version to use; resolves to the `version/<VERSION>` branch (e.g. `1.22`, `1.23-rc.0`) |
 | `--template-url URL` | `https://github.com/SharePoint/spfx` | Custom GitHub template repository |
 | `--local-source PATH` | — | Path to a local template folder (repeatable) |
@@ -110,6 +110,9 @@ spfx list-templates --spfx-version 1.22
 ## Templates
 
 Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. Templates in this branch target **SPFx 1.24.2**. Use `--spfx-version` to target a specific release branch (e.g. `--spfx-version 1.22` resolves to the `version/1.22` branch), or `--local-source` to use templates from disk.
+
+Templates using the shared JSON-string escaping helper require CLI/API **0.1.0-pre.5** or newer. Older
+tooling reports the template's minimum engine version and asks you to upgrade.
 
 ### Web Parts
 

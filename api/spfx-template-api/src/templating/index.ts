@@ -2,7 +2,7 @@
 // See LICENSE in the project root for license information.
 
 export { type ICasedString, createCasedString } from './CasedString';
-export { SPFxTemplate, type IRenderOptions } from './SPFxTemplate';
+export { SPFxTemplate, type IRenderOptions, escapeJsonString } from './SPFxTemplate';
 export { isBinaryFile } from './binaryFiles';
 export {
   type ISPFxTemplateJson,
