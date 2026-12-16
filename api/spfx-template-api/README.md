@@ -161,6 +161,8 @@ when adding or re-scaffolding a component; it is not replaced by a new template'
 `["Connector", "Agent"]` default. Compatible build tooling treats legacy omission as Agent-only.
 New files are written directly, so a new Copilot solution receives its template's explicit default.
 Existing authored Copilot manifests, discovery settings and skill files are preserved by the writer.
+The Copilot templates target the SPFx `1.25.0-beta.0` preview SDK; this is not a GA release
+or a guarantee of SharePoint deployment and target-host compatibility.
 
 ---
 

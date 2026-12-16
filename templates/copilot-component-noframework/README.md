@@ -19,10 +19,10 @@ Short summary on functionality and used technologies.
 
 ## Prerequisites
 
-Connector exposure requires compatible SPFx build tooling and SharePoint deployment support.
-The published SPFx <%= spfxVersion %> tooling does not yet implement the exposure setting or
-root connector placeholder validation/binding. Do not deploy this scaffold until that support
-is released and verified for the target host. The source manifest is not a deployable app package.
+This scaffold targets SPFx <%= spfxVersion %>, a preview SDK rather than a GA release.
+Connector exposure also requires compatible SharePoint deployment support for the portable
+endpoint and authentication binding. Verify that support and the target host before deployment.
+The source manifest is not a deployable app package.
 
 ## Solution
 

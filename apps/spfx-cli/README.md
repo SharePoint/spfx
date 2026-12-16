@@ -152,10 +152,10 @@ Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/S
 
 New Copilot solutions explicitly select `["Connector", "Agent"]` in
 `solution.copilotComponentExposure` (`config/package-solution.json`) and include both source
-declarations at Teams manifest version 1.29. Connector exposure depends on compatible SPFx
-build tooling and SharePoint deployment support; the published 1.24.1 packages do not yet
-implement this contract. These templates must not be promoted for deployment before that
-support is released and target-host acceptance is verified.
+declarations at Teams manifest version 1.29. These templates target SPFx `1.25.0-beta.0`,
+a preview SDK rather than a GA release. Connector exposure also requires compatible
+SharePoint deployment support for portable endpoint/authentication binding and target-host
+acceptance. This does not promote the stable template release channel.
 
 Re-scaffolding or adding a component preserves an existing explicit selection or omission
 (legacy Agent-only), authored Copilot JSON and manual skills. It does not upgrade the SDK.
