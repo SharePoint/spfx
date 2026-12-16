@@ -56,6 +56,8 @@ strings. Do not use it for HTML, Markdown, or identifiers.
 
 Generated UUIDs (`componentId`, `featureId`, `solutionId`) and normalized casing variants (`.camel`,
 `.pascal`, `.hyphen`, `.allCaps`) do not need escaping; keep ordinary `<%=` interpolation for those.
+Use ordinary interpolation for SDK version strings as well; malformed version metadata belongs in
+validation rather than template escaping.
 Although a valid npm package name does not need JSON escaping, `libraryName` is currently passed through
 without npm-name validation, so retain escaping for it. Escaping does not make an invalid package name valid.
 
@@ -135,16 +137,13 @@ PropertyPaneDescription: 'Description for property pane',
 
 ## Version Management
 
-Always use the `spfxVersion` variable — never hardcode SDK version numbers. Escape it with
-`escapeJsonString` inside JSON strings: the current SemVer validator accepts surrounding whitespace
-without normalizing the stored value, including tabs and newlines that require escaping. Ordinary
-checked-in versions do not need escaping, but this protects accepted template metadata.
-For shields.io badge
+Always use the `spfxVersion` variable with ordinary interpolation — never hardcode SDK version numbers.
+SDK versions do not need JSON escaping. For shields.io badge
 URLs, use `spfxVersionForBadgeUrl` instead, which escapes hyphens so the badge renders correctly
 for prerelease versions like `1.23.0-beta.0`.
 
 ```json
-"@microsoft/sp-core-library": "~<%- escapeJsonString(spfxVersion) %>"
+"@microsoft/sp-core-library": "~<%= spfxVersion %>"
 ```
 
 In README badges (use `spfxVersionForBadgeUrl` to escape hyphens for shields.io):
@@ -156,7 +155,7 @@ In README badges (use `spfxVersionForBadgeUrl` to escape hyphens for shields.io)
 In `package-solution.json`:
 
 ```json
-"version": "<%- escapeJsonString(spfxVersion) %>.0"
+"version": "<%= spfxVersion %>.0"
 ```
 
 In rendered examples, all SPFx dependencies within a `package.json` must use the same version — no mixed versions.
@@ -188,7 +187,7 @@ Example READMEs should have real content: a component name header, an actual sum
 - [ ] Generated UUIDs and normalized identifiers retain ordinary interpolation
 - [ ] Templates declare the minimum engine version required by their helpers
 - [ ] Localization files use description placeholders
-- [ ] SDK version references use `spfxVersion`, with `escapeJsonString` inside JSON strings
+- [ ] SDK version references use ordinary `<%= spfxVersion %>` interpolation
 - [ ] No "undefined" strings in generated output
 - [ ] No template syntax (`<%= %>`) remains in rendered examples
 - [ ] SPFx solution examples include `_phase:build`, `_phase:test`, and `_phase:package-solution` scripts

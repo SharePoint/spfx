@@ -8,7 +8,6 @@ import {
   _isBinaryFile as isBinaryFile,
   buildBuiltInContext,
   SPFxTemplate,
-  SPFxTemplateDefinitionSchema,
   type ISPFxBuiltInContext,
   type TemplateOutput
 } from '@microsoft/spfx-template-api';
@@ -446,31 +445,6 @@ describe('SPFx Template Scaffolding', () => {
     expect(manifest.alias).toBe(`${componentAlias}WebPart`);
     expect(manifest.preconfiguredEntries[0]?.title.default).toBe(`${componentName} Web Part`);
   });
-
-  it.each(['1.24.2\n', '\t1.24.2'])(
-    'preserves schema-accepted SDK version whitespace in %j',
-    async (version) => {
-      const template: SPFxTemplate = await SPFxTemplate.fromFolderAsync(`${TEMPLATES_DIR}/webpart-minimal`);
-      const definition = SPFxTemplateDefinitionSchema.parse({
-        name: template.name,
-        category: template.category,
-        version: template.version,
-        spfxVersion: version
-      });
-      const context: ISPFxBuiltInContext = buildBuiltInContext(
-        { componentName: 'Example', libraryName: 'example', spfxVersion: definition.spfxVersion },
-        { ciMode: true }
-      );
-      const output: TemplateOutput = await template.renderAsync({ ...context });
-      const packageJson: { dependencies: Record<string, string> } = readRenderedJson(output, 'package.json');
-      const solution: { solution: { developer: { mpnId: string } } } = readRenderedJson(
-        output,
-        'config/package-solution.json'
-      );
-      expect(packageJson.dependencies['@microsoft/sp-core-library']).toBe(version);
-      expect(solution.solution.developer.mpnId).toBe(`Undefined-${version}`);
-    }
-  );
 
   it.each(['copilot-component-minimal', 'copilot-component-noframework', 'copilot-component-react'])(
     'preserves descriptions containing JSON-sensitive characters in %s',

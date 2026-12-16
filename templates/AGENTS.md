@@ -29,6 +29,6 @@ Every string value is also wrapped with casing helpers: `.camel`, `.pascal`, `.h
 - Use `"<%- escapeJsonString(value) %>"` for raw names, aliases, descriptions and library names in JSON strings or localization values
 - Keep ordinary `<%=` interpolation for generated UUIDs and normalized casing variants
 - Templates using `escapeJsonString` declare `"minimumEngineVersion": "0.1.0-pre.5"`; publish that engine before catalog promotion
-- Use `spfxVersion` for SDK version references, with `escapeJsonString` inside JSON strings; package bumps are automated
+- Use ordinary `<%= spfxVersion %>` interpolation for SDK version references; package bumps are automated
 - Never hand-edit examples — edit the template and regenerate
 - Reference implementation: `webpart-minimal`
