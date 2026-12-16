@@ -52,7 +52,7 @@ extends:
                   targetPath: $(Build.ArtifactStagingDirectory)/packages
                   artifactName: packages
                 - output: pipelineArtifact
-                  targetPath: $(Build.ArtifactStagingDirectory)/artifact-metadata.json
+                  targetPath: $(Build.ArtifactStagingDirectory)/metadata
                   artifactName: metadata
                 - output: pipelineArtifact
                   targetPath: $(Build.ArtifactStagingDirectory)/package-versions
