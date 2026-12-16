@@ -201,6 +201,47 @@ extends:
                         --npm-tag "${{ parameters.NpmTag }}"
                     displayName: 'Verify NPM tag versions'
 
+                  - bash: |
+                      set -euo pipefail
+                      probeDirectory="$(Agent.TempDirectory)/npm-registry-probes"
+                      mkdir -p "$probeDirectory"
+
+                      probe() {
+                        local name="$1"
+                        local url="$2"
+                        local accept="$3"
+                        echo "##[group]$name: $url"
+                        if curl --silent --show-error --connect-timeout 10 --max-time 30 \
+                          --header "Accept: $accept" \
+                          --dump-header "$probeDirectory/headers" \
+                          --output "$probeDirectory/body" \
+                          --write-out 'HTTP %{http_code}\n' "$url"; then
+                          cat "$probeDirectory/headers"
+                          head -c 1200 "$probeDirectory/body"
+                          echo
+                        else
+                          echo "##vso[task.logissue type=warning]Registry probe failed: $name"
+                        fi
+                        echo "##[endgroup]"
+                      }
+
+                      for package in spfx-cli spfx-template-api; do
+                        probe "$package full metadata" \
+                          "https://registry.npmjs.org/@microsoft%2f$package" \
+                          "application/json"
+                        probe "$package abbreviated metadata" \
+                          "https://registry.npmjs.org/@microsoft%2f$package" \
+                          "application/vnd.npm.install-v1+json"
+                        probe "$package dist-tags" \
+                          "https://registry.npmjs.org/-/package/@microsoft%2f$package/dist-tags" \
+                          "application/json"
+                        probe "$package tagged metadata" \
+                          "https://registry.npmjs.org/@microsoft/$package/${{ parameters.NpmTag }}" \
+                          "application/json"
+                      done
+                    condition: failed()
+                    displayName: 'Diagnose npm registry responses'
+
       - ${{ if and(parameters.CreateGitHubTagsAndReleases, not(parameters.DryRun)) }}:
           - stage: Tag
             displayName: 'Tag Published SPFx Packages'
