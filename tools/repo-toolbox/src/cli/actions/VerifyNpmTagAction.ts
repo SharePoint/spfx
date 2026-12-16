@@ -137,11 +137,12 @@ export class VerifyNpmTagAction extends CommandLineAction {
               );
             }
           };
-          // Retry stale tag versions as well as request failures while npm indexes the ESRP publication.
+          // Allow five minutes of retry delays for npm to index the ESRP publication.
+          // Retry stale tag versions as well as request failures.
           await Async.runWithRetriesAsync({
             action: verifyNpmTagVersionAsync,
-            maxRetries: 3,
-            retryDelayMs: 5000
+            maxRetries: 10,
+            retryDelayMs: 30000
           });
         } catch (e) {
           terminal.writeErrorLine(`Failed to verify npm tag for ${packageName}@${npmTag}: ${e}`);
