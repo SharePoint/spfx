@@ -514,6 +514,212 @@ Array [
 ]
 `;
 
+exports[`CreateAction single-page-application-generic-noframework catalog default does not redirect a custom repository selected with --template-url 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/my-org/my-templates[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-noframework catalog default does not redirect a custom repository selected with SPFX_TEMPLATE_REPO_URL 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/my-org/my-templates[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-noframework catalog default honors --spfx-version 1.24 over the URL branch and preview default 1`] = `
+Array [
+  "[warning] --template-url contains a branch ('/tree/custom'). --spfx-version \\"1.24\\" will take precedence.[n]",
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: version/1.24)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-noframework catalog default honors --spfx-version latest over the URL branch and preview default 1`] = `
+Array [
+  "[warning] --template-url contains a branch ('/tree/custom'). --spfx-version \\"latest\\" will take precedence.[n]",
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: version/latest)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-noframework catalog default honors --spfx-version version/next over the URL branch and preview default 1`] = `
+Array [
+  "[warning] --template-url contains a branch ('/tree/custom'). --spfx-version \\"version/next\\" will take precedence.[n]",
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: version/next)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-noframework catalog default honors an explicit template URL branch 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: custom)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-noframework catalog default keeps local and additional remote sources independent of the preview default 1`] = `
+Array [
+  "[    log] Adding local template source: /local/templates[n]",
+  "[    log] Adding remote template source: https://github.com/my-org/my-templates[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-noframework catalog default recognizes a normalized official repository URL 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/sharepoint/SPFX (branch: version/next)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-noframework catalog default uses the prerelease branch for the default repository 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: version/next)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default does not redirect a custom repository selected with --template-url 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/my-org/my-templates[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default does not redirect a custom repository selected with SPFX_TEMPLATE_REPO_URL 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/my-org/my-templates[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default honors --spfx-version 1.24 over the URL branch and preview default 1`] = `
+Array [
+  "[warning] --template-url contains a branch ('/tree/custom'). --spfx-version \\"1.24\\" will take precedence.[n]",
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: version/1.24)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default honors --spfx-version latest over the URL branch and preview default 1`] = `
+Array [
+  "[warning] --template-url contains a branch ('/tree/custom'). --spfx-version \\"latest\\" will take precedence.[n]",
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: version/latest)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default honors --spfx-version version/next over the URL branch and preview default 1`] = `
+Array [
+  "[warning] --template-url contains a branch ('/tree/custom'). --spfx-version \\"version/next\\" will take precedence.[n]",
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: version/next)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default honors an explicit template URL branch 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: custom)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default keeps local and additional remote sources independent of the preview default 1`] = `
+Array [
+  "[    log] Adding local template source: /local/templates[n]",
+  "[    log] Adding remote template source: https://github.com/my-org/my-templates[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default recognizes a normalized official repository URL 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/sharepoint/SPFX (branch: version/next)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
+exports[`CreateAction single-page-application-generic-react catalog default uses the prerelease branch for the default repository 1`] = `
+Array [
+  "[    log] Using GitHub template source: https://github.com/SharePoint/spfx (branch: version/next)[n]",
+  "[    log] [Mocked SPFxTemplateCollection][n]",
+  "[    log] targetDir: /tmp/test/test[n]",
+  "[    log] [n]",
+  "[    log] The following files will be generated:[n]",
+  "[    log] [n]",
+]
+`;
+
 exports[`CreateAction source selection with --local-source should add a LocalFileSystemRepositorySource for the provided path 1`] = `
 Array [
   "[    log] Adding local template source: /path/to/templates[n]",

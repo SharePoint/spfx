@@ -33,9 +33,16 @@ https://codeload.github.com/{owner}/{repo}/zip/{ref}
 
 ### Default behavior
 
-When no `--spfx-version` flag is provided, the CLI fetches from the
-**`version/latest`** branch. This branch always points to the most recent stable
-SPFx release, so users get up-to-date templates without specifying a version.
+When no explicit version or URL branch is provided, the CLI normally fetches from
+the **`version/latest`** branch. This branch always points to the most recent
+stable SPFx release.
+
+The `create` command instead defaults to **`version/next`** for the official
+`single-page-application-generic-react` and `single-page-application-generic-noframework`
+templates. This exception does not affect custom repositories, local templates,
+additional remote sources, other templates, or `list-templates`.
+An explicit `--spfx-version` or `/tree/<branch>` template URL overrides the default.
+Preview templates must be published to `version/next` separately from the CLI release.
 
 ### Selecting a specific version
 
@@ -170,7 +177,7 @@ branches via a repository ruleset. The following protections are enforced:
 
 | Question | Answer |
 |----------|--------|
-| What does the CLI fetch by default? | The `version/latest` branch (latest stable). |
+| What does the CLI fetch by default? | `version/latest`, except `create` defaults to `version/next` for the two official single-page application templates. |
 | How does `--spfx-version` change the branch? | It maps to `version/{value}` (e.g. `version/1.22`). |
 | What branch is stable? | `version/latest` tracks the latest GA. Named releases live under `version/X.Y`. |
 | What branch is pre-release? | `version/next` tracks the latest pre-release. Individual pre-releases are tagged (e.g. `version/1.23.0-beta.0`). |

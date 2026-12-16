@@ -33,6 +33,11 @@ import packageJson from '../../../package.json';
 
 const CLI_VERSION: string = packageJson.version;
 
+const DEFAULT_TEMPLATE_BRANCHES: ReadonlyMap<string, string> = new Map([
+  ['single-page-application-generic-react', 'version/next'],
+  ['single-page-application-generic-noframework', 'version/next']
+]);
+
 interface IScaffoldProfile {
   localTemplateSources?: Array<string> | readonly string[];
   templateName: string;
@@ -177,7 +182,7 @@ export class CreateAction extends SPFxActionBase {
         }
         this._addLocalTemplateSources(manager);
       } else {
-        this._addGitHubTemplateSource(manager);
+        this._addGitHubTemplateSource(manager, DEFAULT_TEMPLATE_BRANCHES.get(templateName));
       }
 
       this._addRemoteSources(manager);

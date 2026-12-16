@@ -158,7 +158,13 @@ describe('CreateAction', () => {
       renderAsync: jest.fn().mockResolvedValue(mockTemplateFs),
       spfxVersion: '1.22.1'
     };
-    const mockCollection = new Map([['webpart-minimal', mockTemplate]]) as unknown as SPFxTemplateCollection;
+    const mockCollection = new Map(
+      [
+        'webpart-minimal',
+        'single-page-application-generic-react',
+        'single-page-application-generic-noframework'
+      ].map((name) => [name, mockTemplate])
+    ) as unknown as SPFxTemplateCollection;
     (mockCollection as unknown as { toFormattedStringAsync: () => Promise<string> }).toFormattedStringAsync =
       jest.fn().mockResolvedValue('[Mocked SPFxTemplateCollection]');
 
@@ -344,6 +350,82 @@ describe('CreateAction', () => {
       });
     });
   });
+
+  describe.each(['single-page-application-generic-react', 'single-page-application-generic-noframework'])(
+    '%s catalog default',
+    (templateName) => {
+      const requiredArgs: string[] = [...REQUIRED_ARGS];
+      requiredArgs[1] = templateName;
+
+      it('uses the prerelease branch for the default repository', async () => {
+        await runCreateAsync([], requiredArgs);
+        expect(MockedGitHub).toHaveBeenCalledWith(
+          expect.objectContaining({ repoUrl: 'https://github.com/SharePoint/spfx', branch: 'version/next' })
+        );
+      });
+
+      it('recognizes a normalized official repository URL', async () => {
+        await runCreateAsync(['--template-url', 'https://github.com/sharepoint/SPFX.git/'], requiredArgs);
+        expect(MockedGitHub).toHaveBeenCalledWith(
+          expect.objectContaining({ repoUrl: 'https://github.com/sharepoint/SPFX', branch: 'version/next' })
+        );
+      });
+
+      it.each(['latest', '1.24', 'version/next'])(
+        'honors --spfx-version %s over the URL branch and preview default',
+        async (version) => {
+          await runCreateAsync(
+            ['--spfx-version', version, '--template-url', 'https://github.com/SharePoint/spfx/tree/custom'],
+            requiredArgs
+          );
+          expect(MockedGitHub).toHaveBeenCalledWith(
+            expect.objectContaining({
+              branch: version.startsWith('version/') ? version : `version/${version}`
+            })
+          );
+        }
+      );
+
+      it('honors an explicit template URL branch', async () => {
+        await runCreateAsync(
+          ['--template-url', 'https://github.com/SharePoint/spfx/tree/custom'],
+          requiredArgs
+        );
+        expect(MockedGitHub).toHaveBeenCalledWith(expect.objectContaining({ branch: 'custom' }));
+      });
+
+      it.each(['--template-url', SPFX_TEMPLATE_REPO_URL_ENV_VAR_NAME])(
+        'does not redirect a custom repository selected with %s',
+        async (sourceOption) => {
+          const customUrl: string = 'https://github.com/my-org/my-templates';
+          const extraArgs: string[] = sourceOption === '--template-url' ? [sourceOption, customUrl] : [];
+          if (sourceOption === SPFX_TEMPLATE_REPO_URL_ENV_VAR_NAME) {
+            jest.replaceProperty(process, 'env', {
+              ...process.env,
+              [SPFX_TEMPLATE_REPO_URL_ENV_VAR_NAME]: customUrl
+            });
+          }
+
+          await runCreateAsync(extraArgs, requiredArgs);
+          expect(MockedGitHub).toHaveBeenCalledWith(
+            expect.objectContaining({ repoUrl: customUrl, branch: undefined })
+          );
+        }
+      );
+
+      it('keeps local and additional remote sources independent of the preview default', async () => {
+        await runCreateAsync(
+          ['--local-source', '/local/templates', '--remote-source', 'https://github.com/my-org/my-templates'],
+          requiredArgs
+        );
+        expect(MockedLocal).toHaveBeenCalledWith('/local/templates');
+        expect(MockedGitHub).toHaveBeenCalledTimes(1);
+        expect(MockedGitHub).toHaveBeenCalledWith(
+          expect.objectContaining({ repoUrl: 'https://github.com/my-org/my-templates', branch: undefined })
+        );
+      });
+    }
+  );
 
   describe('--spfx-version', () => {
     it('passes ref to PublicGitHubRepositorySource when --spfx-version is set', async () => {

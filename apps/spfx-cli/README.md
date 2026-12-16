@@ -45,7 +45,7 @@ Scaffolds a new SPFx component. Templates are pulled from the [SharePoint/spfx](
 | `--library-name NAME` | solution name | npm library name for the component (e.g. `my-spfx-lib`) |
 | `--component-alias ALIAS` | same as `--component-name` | Short identifier for the component |
 | `--component-description TEXT` | `"<name> description"` | Component description string |
-| `--spfx-version VERSION` | `version/latest` branch | SPFx version to use; resolves to the `version/<VERSION>` branch (e.g. `1.22`, `1.23-rc.0`) |
+| `--spfx-version VERSION` | `version/next` for the official single-page application templates; otherwise `version/latest` | SPFx version to use; resolves to the `version/<VERSION>` branch (e.g. `1.22`, `1.23-rc.0`). Overrides any branch in `--template-url`. |
 | `--template-url URL` | `https://github.com/SharePoint/spfx` | Custom GitHub template repository |
 | `--local-source PATH` | — | Path to a local template folder (repeatable) |
 | `--remote-source URL` | — | Public GitHub repo to include as an additional template source (repeatable) |
@@ -110,6 +110,14 @@ spfx list-templates --spfx-version 1.22
 ## Templates
 
 Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. Templates in this branch target **SPFx 1.24.2**. Use `--spfx-version` to target a specific release branch (e.g. `--spfx-version 1.22` resolves to the `version/1.22` branch), or `--local-source` to use templates from disk.
+
+When creating `single-page-application-generic-react` or `single-page-application-generic-noframework`
+from the official repository, the CLI defaults to the preview catalog (`version/next`).
+An explicit `--spfx-version` or `/tree/<branch>` in the template URL takes precedence.
+Custom repositories, local templates, and additional remote sources retain their normal source selection.
+Other templates and `list-templates` continue to default to `version/latest`; use
+`spfx list-templates --spfx-version next` to discover the templates available in the preview catalog.
+The CLI release does not itself add templates to that catalog.
 
 ### Web Parts
 
