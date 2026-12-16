@@ -1,0 +1,89 @@
+// Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT license.
+// See LICENSE in the project root for license information.
+
+import type { ChildProcess } from 'node:child_process';
+
+jest.mock('../../utilities/PackageTgzUtilities');
+
+import {
+  Async,
+  Executable,
+  FileSystem,
+  type FolderItem,
+  type IWaitForExitResult
+} from '@rushstack/node-core-library';
+import { StringBufferTerminalProvider, Terminal } from '@rushstack/terminal';
+import { CommandLineParser } from '@rushstack/ts-command-line';
+
+import { VerifyNpmTagAction } from '../actions/VerifyNpmTagAction';
+import { readPackageInfoFromTgzAsync } from '../../utilities/PackageTgzUtilities';
+
+function npmExitResult(stdout: string, stderr: string, exitCode: number): IWaitForExitResult<string> {
+  return { stdout, stderr, exitCode, signal: null };
+}
+
+describe(VerifyNpmTagAction.name, () => {
+  let parser: CommandLineParser;
+  let terminalProvider: StringBufferTerminalProvider;
+
+  beforeEach(() => {
+    terminalProvider = new StringBufferTerminalProvider(true);
+    parser = new CommandLineParser({ toolFilename: 'test', toolDescription: 'test' });
+    parser.addAction(new VerifyNpmTagAction(new Terminal(terminalProvider)));
+    jest
+      .spyOn(FileSystem, 'readFolderItemsAsync')
+      .mockResolvedValue([{ name: 'package.tgz', isFile: () => true } as FolderItem]);
+    jest.mocked(readPackageInfoFromTgzAsync).mockResolvedValue({
+      name: '@microsoft/test',
+      version: '1.2.3'
+    });
+    jest.spyOn(Executable, 'spawn').mockReturnValue({} as ChildProcess);
+    jest.spyOn(Async, 'sleepAsync').mockResolvedValue();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  async function executeAsync(): Promise<void> {
+    await parser.executeWithoutErrorHandlingAsync([
+      'verify-npm-tag',
+      '--packages-path',
+      '/packages',
+      '--npm-tag',
+      'latest'
+    ]);
+  }
+
+  it('reports npm stderr after exhausting retries', async () => {
+    const waitForExit = jest
+      .spyOn(Executable, 'waitForExitAsync')
+      .mockResolvedValue(npmExitResult('', 'npm error code E403\nnpm error 403 Forbidden\n', 1));
+
+    await expect(executeAsync()).rejects.toThrow('One or more packages failed npm tag verification.');
+    expect(waitForExit).toHaveBeenCalledTimes(4);
+    expect(terminalProvider.getErrorOutput()).toMatchInlineSnapshot(
+      `"[red]Failed to query npm for @microsoft/test@latest: Error: npm view exited with code 1: npm error code E403[n]npm error 403 Forbidden[default][n]"`
+    );
+  });
+
+  it('retries a failed query and accepts a matching version', async () => {
+    const waitForExit = jest
+      .spyOn(Executable, 'waitForExitAsync')
+      .mockResolvedValueOnce(npmExitResult('', 'npm error code ECONNRESET', 1))
+      .mockResolvedValueOnce(npmExitResult('1.2.3\n', '', 0));
+
+    await expect(executeAsync()).resolves.toBeUndefined();
+    expect(waitForExit).toHaveBeenCalledTimes(2);
+    expect(terminalProvider.getErrorOutput()).toBe('');
+  });
+
+  it('still rejects a mismatched tag version', async () => {
+    jest.spyOn(Executable, 'waitForExitAsync').mockResolvedValue(npmExitResult('1.2.2\n', '', 0));
+
+    await expect(executeAsync()).rejects.toThrow('One or more packages failed npm tag verification.');
+    expect(terminalProvider.getErrorOutput()).toMatchInlineSnapshot(
+      `"[red]Version mismatch for @microsoft/test: expected 1.2.3 at tag \\"latest\\", found \\"1.2.2\\".[default][n]"`
+    );
+  });
+});

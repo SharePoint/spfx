@@ -95,11 +95,14 @@ export class VerifyNpmTagAction extends CommandLineAction {
               `${packageName}@${npmTag}`,
               'version'
             ]);
-            const { stdout } = await Executable.waitForExitAsync(npmProcess, {
+            const { stdout, stderr, exitCode } = await Executable.waitForExitAsync(npmProcess, {
               encoding: 'utf8',
-              throwOnNonZeroExitCode: true,
               throwOnSignal: true
             });
+            if (exitCode !== 0) {
+              throw new Error(`npm view exited with code ${exitCode}: ${stderr.trim()}`);
+            }
+
             return stdout.trim();
           };
           taggedVersion = await Async.runWithRetriesAsync({
