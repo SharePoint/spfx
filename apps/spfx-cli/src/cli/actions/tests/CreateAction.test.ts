@@ -93,10 +93,13 @@ const REQUIRED_ARGS: string[] = [
   'Test'
 ];
 
-async function runCreateAsync(extraArgs: string[] = []): Promise<void> {
+async function runCreateAsync(
+  extraArgs: string[] = [],
+  requiredArgs: string[] = REQUIRED_ARGS
+): Promise<void> {
   const terminalProvider: StringBufferTerminalProvider = new StringBufferTerminalProvider();
   const parser: SPFxCommandLineParser = new SPFxCommandLineParser(new Terminal(terminalProvider));
-  await parser.executeWithoutErrorHandlingAsync(['create', ...REQUIRED_ARGS, ...extraArgs]);
+  await parser.executeWithoutErrorHandlingAsync(['create', ...requiredArgs, ...extraArgs]);
   expect(terminalProvider.getAllOutputAsChunks({ asLines: true })).toMatchSnapshot();
 }
 
@@ -546,6 +549,19 @@ describe('CreateAction', () => {
           spfxVersion: '1.22.1',
           spfxVersionForBadgeUrl: '1.22.1'
         }),
+        expect.anything()
+      );
+    });
+  });
+
+  describe('--library-name', () => {
+    it.each([
+      { extraArgs: [], expectedLibraryName: 'hello-world' },
+      { extraArgs: ['--solution-name', 'custom-solution'], expectedLibraryName: 'custom-solution' }
+    ])('uses $expectedLibraryName when the flag is omitted', async ({ extraArgs, expectedLibraryName }) => {
+      await runCreateAsync(extraArgs, ['--template', 'webpart-minimal', '--component-name', 'Hello World']);
+      expect(mockTemplate.renderAsync).toHaveBeenCalledWith(
+        expect.objectContaining({ libraryName: expectedLibraryName }),
         expect.anything()
       );
     });
