@@ -52,11 +52,12 @@ the escaped string contents, so unrendered templates remain parseable by the JSO
 The helper also escapes apostrophes, so it is valid inside either quote style in JavaScript localization
 strings. Do not use it for HTML, Markdown, or identifiers.
 
-Package versions are bumped by the automated release pipeline. During release preparation, set
-`minimumEngineVersion` to the first published engine version containing any required new helpers.
-Publish that compatible CLI/API engine before promoting helper-dependent templates to `version/latest`,
-`version/next`, or a named runtime catalog. Do not manually bump package versions or the lockstep policy
-in a feature PR.
+Templates using this helper declare `"minimumEngineVersion": "0.1.0-pre.5"`, the first compatible engine
+release. Keep this guard in the template manifest so older tooling receives upgrade guidance for local
+sources and explicit branch selections as well as runtime catalogs.
+Publish the compatible CLI/API engine before promoting helper-dependent templates to `version/latest`,
+`version/next`, or a named runtime catalog. Package versions are bumped by the automated release
+pipeline; do not manually bump them or the lockstep policy in a feature PR.
 
 ## Naming Conventions
 
@@ -78,10 +79,10 @@ Used in `config/config.json` bundle keys, `config/deploy-azure-storage.json` con
 
 ```json
 // Correct — config.json bundle key
-"<%= componentName.hyphen %>-web-part": { ... }
+"<%- escapeJsonString(componentName.hyphen) %>-web-part": { ... }
 
 // Wrong — camelCase in bundle key
-"<%= componentName.camel %>WebPart": { ... }
+"<%- escapeJsonString(componentName.camel) %>WebPart": { ... }
 ```
 
 ### Localization modules — PascalCase
@@ -90,7 +91,7 @@ Localization module names in `config.json` `localizedResources` and `loc/*.d.ts`
 
 ```json
 // Correct
-"<%= componentName.pascal %>WebPartStrings": "lib/webparts/<%= componentName.camel %>WebPart/loc/{locale}.js"
+"<%- escapeJsonString(componentName.pascal) %>WebPartStrings": "lib/webparts/<%- escapeJsonString(componentName.camel) %>WebPart/loc/{locale}.js"
 ```
 
 ### TypeScript identifiers — camelCase / PascalCase
@@ -127,12 +128,13 @@ PropertyPaneDescription: 'Description for property pane',
 
 ## Version Management
 
-Always use the `spfxVersion` variable — never hardcode version numbers. For shields.io badge
+Always use the `spfxVersion` variable — never hardcode SDK version numbers. Escape it with
+`escapeJsonString` inside JSON strings. For shields.io badge
 URLs, use `spfxVersionForBadgeUrl` instead, which escapes hyphens so the badge renders correctly
 for prerelease versions like `1.23.0-beta.0`.
 
 ```json
-"@microsoft/sp-core-library": "~<%= spfxVersion %>"
+"@microsoft/sp-core-library": "~<%- escapeJsonString(spfxVersion) %>"
 ```
 
 In README badges (use `spfxVersionForBadgeUrl` to escape hyphens for shields.io):
@@ -144,7 +146,7 @@ In README badges (use `spfxVersionForBadgeUrl` to escape hyphens for shields.io)
 In `package-solution.json`:
 
 ```json
-"version": "<%= spfxVersion %>.0"
+"version": "<%- escapeJsonString(spfxVersion) %>.0"
 ```
 
 In rendered examples, all SPFx dependencies within a `package.json` must use the same version — no mixed versions.
@@ -175,7 +177,7 @@ Example READMEs should have real content: a component name header, an actual sum
 - [ ] JSON string interpolations use `escapeJsonString` with raw EJS output and double quotes
 - [ ] Templates declare the minimum engine version required by their helpers
 - [ ] Localization files use description placeholders
-- [ ] All version references use `<%= spfxVersion %>`
+- [ ] SDK version references use `spfxVersion`, with `escapeJsonString` inside JSON strings
 - [ ] No "undefined" strings in generated output
 - [ ] No template syntax (`<%= %>`) remains in rendered examples
 - [ ] SPFx solution examples include `_phase:build`, `_phase:test`, and `_phase:package-solution` scripts
