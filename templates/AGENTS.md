@@ -26,7 +26,8 @@ Every string value is also wrapped with casing helpers: `.camel`, `.pascal`, `.h
 - Templates use EJS syntax (`<%= variableName %>`)
 - Use the correct variable case: `.allCaps` for registry IDs, `.hyphen` for bundle keys, `.pascal` for class names and localization modules, `.camel` for folder names and CSS classes
 - Use `componentDescription` for user descriptions — never generic placeholder text
-- Use `"<%- escapeJsonString(value) %>"` for JSON strings and localization values; require engine `0.1.0-pre.5` or newer
+- Use `"<%- escapeJsonString(value) %>"` for JSON strings and localization values
+- Before catalog promotion, publish an engine containing required helpers and set `minimumEngineVersion` during release preparation; package bumps are automated
 - Use `<%= spfxVersion %>` for all version references — never hardcode
 - Never hand-edit examples — edit the template and regenerate
 - Reference implementation: `webpart-minimal`

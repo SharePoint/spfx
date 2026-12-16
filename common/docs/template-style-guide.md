@@ -52,9 +52,11 @@ the escaped string contents, so unrendered templates remain parseable by the JSO
 The helper also escapes apostrophes, so it is valid inside either quote style in JavaScript localization
 strings. Do not use it for HTML, Markdown, or identifiers.
 
-Templates using the helper must declare `"minimumEngineVersion": "0.1.0-pre.5"` (or a later required
-version). Publish the matching CLI/API engine before promoting these templates to `version/latest`,
-`version/next`, or a named runtime catalog.
+Package versions are bumped by the automated release pipeline. During release preparation, set
+`minimumEngineVersion` to the first published engine version containing any required new helpers.
+Publish that compatible CLI/API engine before promoting helper-dependent templates to `version/latest`,
+`version/next`, or a named runtime catalog. Do not manually bump package versions or the lockstep policy
+in a feature PR.
 
 ## Naming Conventions
 
