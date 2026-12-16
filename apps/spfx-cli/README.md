@@ -111,6 +111,11 @@ spfx list-templates --spfx-version 1.22
 
 Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. Templates in this branch target **SPFx 1.24.2**. Use `--spfx-version` to target a specific release branch (e.g. `--spfx-version 1.22` resolves to the `version/1.22` branch), or `--local-source` to use templates from disk.
 
+These templates require CLI/API **0.1.0-pre.5** or newer for shared JSON-string escaping.
+Quotes, backslashes, line breaks, and other JSON-sensitive characters are preserved in generated JSON
+strings. Older tooling reports the minimum engine requirement before rendering, including for
+`--local-source` and explicit development-branch selections.
+
 ### Catalog and branch selection
 
 The CLI npm version and the template catalog are separate: the CLI's package version
