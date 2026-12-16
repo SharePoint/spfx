@@ -20,7 +20,7 @@ import type { TemplateOutput } from '../../writing/TemplateOutput';
 
 import { runInNewContext } from 'node:vm';
 
-import { Async, FileSystem, JsonFile, type FolderItem } from '@rushstack/node-core-library';
+import { Async, FileSystem, JsonFile, JsonSyntax, type FolderItem } from '@rushstack/node-core-library';
 
 import { SPFxTemplate } from '../SPFxTemplate';
 import { SPFxTemplateJsonFile, type ISPFxTemplateJson } from '../SPFxTemplateJsonFile';
@@ -439,7 +439,8 @@ describe(SPFxTemplate.name, () => {
         }
 
         const parsed: { original: string; literal: string; composite: string } = JsonFile.parseString(
-          jsonContents.toString()
+          jsonContents.toString(),
+          { jsonSyntax: JsonSyntax.Strict }
         );
         expect(parsed.original).toBe(value);
         expect(parsed.composite).toBe(`prefix ${value} suffix`);
