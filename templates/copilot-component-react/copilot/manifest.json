@@ -18,8 +18,8 @@
     "full": "<%= componentName %> Agent — SPFx CopilotComponent"
   },
   "description": {
-    "short": "<%= componentDescription %>",
-    "full": "<%= componentDescription %>"
+    "short": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>",
+    "full": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>"
   },
   "accentColor": "#FFFFFF",
   "copilotAgents": {

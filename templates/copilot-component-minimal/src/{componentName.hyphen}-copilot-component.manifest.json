@@ -16,7 +16,7 @@
     {
       "name": "<%= componentName.pascal %>Tool",
       "description": {
-        "default": "<%= componentDescription %>"
+        "default": "<%- JSON.stringify(componentDescription.toString()).slice(1, -1) %>"
       },
       "propertiesSchema": {
         "id": "$../lib/<%= componentName.pascal %>Properties.js:default;"

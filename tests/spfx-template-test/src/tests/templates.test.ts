@@ -4,8 +4,14 @@
 import * as path from 'node:path';
 import ignore from 'ignore';
 
-import { _isBinaryFile as isBinaryFile } from '@microsoft/spfx-template-api';
-import { Async, FileSystem, NewlineKind, Path } from '@rushstack/node-core-library';
+import {
+  _isBinaryFile as isBinaryFile,
+  buildBuiltInContext,
+  SPFxTemplate,
+  type ISPFxBuiltInContext,
+  type TemplateOutput
+} from '@microsoft/spfx-template-api';
+import { Async, FileSystem, JsonFile, NewlineKind, Path } from '@rushstack/node-core-library';
 
 import { PROJECT_ROOT, REPO_ROOT, TEMPLATES_DIR } from './constants';
 
@@ -351,6 +357,68 @@ describe('SPFx Template Scaffolding', () => {
   beforeAll(async () => {
     await FileSystem.ensureFolderAsync(TEMP_OUTPUT_DIR);
   });
+
+  it.each(['copilot-component-minimal', 'copilot-component-noframework', 'copilot-component-react'])(
+    'preserves descriptions containing JSON-sensitive characters in %s',
+    async (templateName) => {
+      const template: SPFxTemplate = await SPFxTemplate.fromFolderAsync(`${TEMPLATES_DIR}/${templateName}`);
+      const description: string =
+        'A "quoted" description\r\nwith <markup> & an apostrophe\' and a backslash \\ and a tab\t.';
+      const context: ISPFxBuiltInContext = buildBuiltInContext(
+        {
+          componentName: 'Example',
+          componentDescription: description,
+          libraryName: 'example',
+          spfxVersion: template.spfxVersion
+        },
+        { ciMode: true }
+      );
+      const output: TemplateOutput = await template.renderAsync({ ...context });
+
+      function readJsonText(relativePath: string): string {
+        const content: string | Buffer | undefined = output.read(relativePath);
+        if (content === undefined) {
+          throw new Error(`Expected rendered JSON file: ${relativePath}`);
+        }
+
+        return content.toString();
+      }
+
+      const manifest: { description: { short: string; full: string } } = JsonFile.parseString(
+        readJsonText('copilot/manifest.json')
+      );
+      const plugin: Record<'description_for_human' | 'description_for_model', string> = JsonFile.parseString(
+        readJsonText('copilot/ai-plugin.json')
+      );
+      const declarativeAgent: { description: string } = JsonFile.parseString(
+        readJsonText('copilot/declarativeAgent.json')
+      );
+      const copilotAgent: { agents: { description: { default: string } }[] } = JsonFile.parseString(
+        readJsonText('config/copilot-agent.json')
+      );
+      const solution: {
+        solution: {
+          metadata: { shortDescription: { default: string }; longDescription: { default: string } };
+        };
+      } = JsonFile.parseString(readJsonText('config/package-solution.json'));
+      const componentManifest: { tools: { description: { default: string } }[] } = JsonFile.parseString(
+        readJsonText('src/example-copilot-component.manifest.json')
+      );
+      for (const renderedDescription of [
+        manifest.description.short,
+        manifest.description.full,
+        plugin.description_for_human,
+        plugin.description_for_model,
+        declarativeAgent.description,
+        copilotAgent.agents[0]?.description.default,
+        solution.solution.metadata.shortDescription.default,
+        solution.solution.metadata.longDescription.default,
+        componentManifest.tools[0]?.description.default
+      ]) {
+        expect(renderedDescription).toBe(description);
+      }
+    }
+  );
 
   // Create a test for each template configuration
   describe('Template scaffolding and comparison', () => {
