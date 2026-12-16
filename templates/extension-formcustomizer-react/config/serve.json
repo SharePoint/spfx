@@ -6,7 +6,7 @@
     "default": {
       "pageUrl": "https://{tenantDomain}/_layouts/15/SPListForm.aspx",
       "formCustomizer": {
-        "componentId": "<%= componentId %>",
+        "componentId": "<%- escapeJsonString(componentId) %>",
         "PageType": 8,
         "RootFolder": "/sites/mySite/Lists/MyList",
         "properties": {
@@ -14,10 +14,10 @@
         }
       }
     },
-    "<%= componentName.camel %>_NewForm": {
+    "<%- escapeJsonString(componentName.camel) %>_NewForm": {
       "pageUrl": "https://{tenantDomain}/_layouts/15/SPListForm.aspx",
       "formCustomizer": {
-        "componentId": "<%= componentId %>",
+        "componentId": "<%- escapeJsonString(componentId) %>",
         "PageType": 8,
         "RootFolder": "/sites/mySite/Lists/MyList",
         "properties": {
@@ -25,10 +25,10 @@
         }
       }
     },
-    "<%= componentName.camel %>_EditForm": {
+    "<%- escapeJsonString(componentName.camel) %>_EditForm": {
       "pageUrl": "https://{tenantDomain}/_layouts/15/SPListForm.aspx",
       "formCustomizer": {
-        "componentId": "<%= componentId %>",
+        "componentId": "<%- escapeJsonString(componentId) %>",
         "PageType": 6,
         "RootFolder": "/sites/mySite/Lists/MyList",
         "ID": 1,
@@ -37,10 +37,10 @@
         }
       }
     },
-    "<%= componentName.camel %>_ViewForm": {
+    "<%- escapeJsonString(componentName.camel) %>_ViewForm": {
       "pageUrl": "https://{tenantDomain}/_layouts/15/SPListForm.aspx",
       "formCustomizer": {
-        "componentId": "<%= componentId %>",
+        "componentId": "<%- escapeJsonString(componentId) %>",
         "PageType": 4,
         "RootFolder": "/sites/mySite/Lists/MyList",
         "ID": 1,

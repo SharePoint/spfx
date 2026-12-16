@@ -1,5 +1,5 @@
 {
-  "name": "<%= libraryName %>",
+  "name": "<%- escapeJsonString(libraryName) %>",
   "version": "0.0.1",
   "private": true,
   "engines": {
@@ -16,20 +16,20 @@
   },
   "dependencies": {
     "@fluentui/react": "^8.106.4",
-    "@microsoft/decorators": "<%= spfxVersion %>",
-    "@microsoft/sp-core-library": "<%= spfxVersion %>",
-    "@microsoft/sp-listview-extensibility": "<%= spfxVersion %>",
-    "@microsoft/sp-lodash-subset": "<%= spfxVersion %>",
-    "@microsoft/sp-office-ui-fabric-core": "<%= spfxVersion %>",
+    "@microsoft/decorators": "<%- escapeJsonString(spfxVersion) %>",
+    "@microsoft/sp-core-library": "<%- escapeJsonString(spfxVersion) %>",
+    "@microsoft/sp-listview-extensibility": "<%- escapeJsonString(spfxVersion) %>",
+    "@microsoft/sp-lodash-subset": "<%- escapeJsonString(spfxVersion) %>",
+    "@microsoft/sp-office-ui-fabric-core": "<%- escapeJsonString(spfxVersion) %>",
     "react": "17.0.1",
     "react-dom": "17.0.1",
     "tslib": "2.3.1"
   },
   "devDependencies": {
-    "@microsoft/eslint-config-spfx": "<%= spfxVersion %>",
-    "@microsoft/eslint-plugin-spfx": "<%= spfxVersion %>",
-    "@microsoft/sp-module-interfaces": "<%= spfxVersion %>",
-    "@microsoft/spfx-web-build-rig": "<%= spfxVersion %>",
+    "@microsoft/eslint-config-spfx": "<%- escapeJsonString(spfxVersion) %>",
+    "@microsoft/eslint-plugin-spfx": "<%- escapeJsonString(spfxVersion) %>",
+    "@microsoft/sp-module-interfaces": "<%- escapeJsonString(spfxVersion) %>",
+    "@microsoft/spfx-web-build-rig": "<%- escapeJsonString(spfxVersion) %>",
     "@rushstack/eslint-config": "4.8.0",
     "@rushstack/heft": "^1.3.2",
     "@types/jest": "~30.0.0",

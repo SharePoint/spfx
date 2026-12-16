@@ -6,7 +6,7 @@
     "default": {
       "pageUrl": "https://{tenantDomain}/SitePages/myPage.aspx",
       "customActions": {
-        "<%= componentId %>": {
+        "<%- escapeJsonString(componentId) %>": {
           "location": "ClientSideExtension.SearchQueryModifier",
           "properties": {
             "testMessage": "Test message"
@@ -14,10 +14,10 @@
         }
       }
     },
-    "<%= componentName.camel %>SearchQueryModifier": {
+    "<%- escapeJsonString(componentName.camel) %>SearchQueryModifier": {
       "pageUrl": "https://{tenantDomain}/SitePages/myPage.aspx",
       "customActions": {
-        "<%= componentId %>": {
+        "<%- escapeJsonString(componentId) %>": {
           "location": "ClientSideExtension.SearchQueryModifier",
           "properties": {
             "testMessage": "Test message"

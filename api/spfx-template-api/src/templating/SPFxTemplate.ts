@@ -30,6 +30,20 @@ export interface IRenderOptions {
 }
 
 /**
+ * Escapes JSON string contents without adding surrounding quotes.
+ *
+ * @remarks
+ * Available automatically in EJS templates as `escapeJsonString`.
+ * Use raw EJS interpolation: `"<%- escapeJsonString(componentDescription) %>"`.
+ * Apostrophes are also escaped so the contents can be used in JavaScript string literals.
+ *
+ * @public
+ */
+export function escapeJsonString(value: string | ICasedString): string {
+  return JSON.stringify(value.toString()).slice(1, -1).replace(/'/g, '\\u0027');
+}
+
+/**
  * @public
  * Represents a SharePoint Framework (SPFx) template, which can be rendered.
  */
@@ -194,6 +208,11 @@ export class SPFxTemplate {
 
   /**
    * Renders the template with the provided context object.
+   *
+   * @remarks
+   * The `escapeJsonString` helper is automatically available to EJS templates.
+   * Its name is reserved and cannot be supplied in the render context.
+   *
    * @param context - The context object containing variables to be used in template rendering
    * @param options - Optional render options
    * @returns A Promise that resolves to a TemplateOutput containing the rendered files
@@ -270,7 +289,11 @@ function _buildRenderContext(context: Record<string, string>): {
   ejsContext: Record<string, unknown>;
   flatEntries: Map<string, string>;
 } {
-  const ejsContext: Record<string, unknown> = {};
+  if (Object.hasOwn(context, 'escapeJsonString')) {
+    throw new Error('Render context cannot define the reserved helper "escapeJsonString".');
+  }
+
+  const ejsContext: Record<string, unknown> = { escapeJsonString };
   const flatEntries: Map<string, string> = new Map<string, string>();
 
   for (const [key, value] of Object.entries(context)) {
