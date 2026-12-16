@@ -18,7 +18,7 @@ import { CommandLineParser } from '@rushstack/ts-command-line';
 import { VerifyNpmTagAction } from '../actions/VerifyNpmTagAction';
 import { readPackageInfoFromTgzAsync } from '../../utilities/PackageTgzUtilities';
 
-function npmExitResult(stdout: string, stderr: string, exitCode: number): IWaitForExitResult<string> {
+function registryExitResult(stdout: string, stderr: string, exitCode: number): IWaitForExitResult<string> {
   return { stdout, stderr, exitCode, signal: null };
 }
 
@@ -55,35 +55,53 @@ describe(VerifyNpmTagAction.name, () => {
     ]);
   }
 
-  it('reports npm stderr after exhausting retries', async () => {
+  it('reports HTTP failures after exhausting retries', async () => {
     const waitForExit = jest
       .spyOn(Executable, 'waitForExitAsync')
-      .mockResolvedValue(npmExitResult('', 'npm error code E403\nnpm error 403 Forbidden\n', 1));
+      .mockResolvedValue(registryExitResult('', 'curl: (22) The requested URL returned error: 405\n', 22));
 
     await expect(executeAsync()).rejects.toThrow('One or more packages failed npm tag verification.');
     expect(waitForExit).toHaveBeenCalledTimes(4);
     expect(terminalProvider.getErrorOutput()).toMatchInlineSnapshot(
-      `"[red]Failed to query npm for @microsoft/test@latest: Error: npm view exited with code 1: npm error code E403[n]npm error 403 Forbidden[default][n]"`
+      `"[red]Failed to query npm for @microsoft/test@latest: Error: Registry request to https://registry.npmjs.org/@microsoft/test/latest exited with code 22: curl: (22) The requested URL returned error: 405[default][n]"`
     );
   });
 
   it('retries a failed query and accepts a matching version', async () => {
     const waitForExit = jest
       .spyOn(Executable, 'waitForExitAsync')
-      .mockResolvedValueOnce(npmExitResult('', 'npm error code ECONNRESET', 1))
-      .mockResolvedValueOnce(npmExitResult('1.2.3\n', '', 0));
+      .mockResolvedValueOnce(registryExitResult('', 'curl: (56) Connection reset by peer', 56))
+      .mockResolvedValueOnce(registryExitResult('{"name":"@microsoft/test","version":"1.2.3"}', '', 0));
 
     await expect(executeAsync()).resolves.toBeUndefined();
     expect(waitForExit).toHaveBeenCalledTimes(2);
+    expect(Executable.spawn).toHaveBeenCalledWith(
+      'curl',
+      expect.arrayContaining(['--url', 'https://registry.npmjs.org/@microsoft/test/latest'])
+    );
     expect(terminalProvider.getErrorOutput()).toBe('');
   });
 
   it('still rejects a mismatched tag version', async () => {
-    jest.spyOn(Executable, 'waitForExitAsync').mockResolvedValue(npmExitResult('1.2.2\n', '', 0));
+    jest
+      .spyOn(Executable, 'waitForExitAsync')
+      .mockResolvedValue(registryExitResult('{"name":"@microsoft/test","version":"1.2.2"}', '', 0));
 
     await expect(executeAsync()).rejects.toThrow('One or more packages failed npm tag verification.');
     expect(terminalProvider.getErrorOutput()).toMatchInlineSnapshot(
       `"[red]Version mismatch for @microsoft/test: expected 1.2.3 at tag \\"latest\\", found \\"1.2.2\\".[default][n]"`
     );
+  });
+
+  it.each([
+    'null',
+    '{"name":"@microsoft/other","version":"1.2.3"}',
+    '{"name":"@microsoft/test"}',
+    '{"name":"@microsoft/test","version":123}'
+  ])('rejects invalid registry metadata: %s', async (metadata: string) => {
+    jest.spyOn(Executable, 'waitForExitAsync').mockResolvedValue(registryExitResult(metadata, '', 0));
+
+    await expect(executeAsync()).rejects.toThrow('One or more packages failed npm tag verification.');
+    expect(terminalProvider.getErrorOutput()).toContain('Invalid package metadata');
   });
 });

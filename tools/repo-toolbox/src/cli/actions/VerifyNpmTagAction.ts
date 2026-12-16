@@ -9,6 +9,7 @@ import {
   Async,
   Executable,
   FileSystem,
+  JsonFile,
   type FolderItem,
   type IPackageJson
 } from '@rushstack/node-core-library';
@@ -90,20 +91,46 @@ export class VerifyNpmTagAction extends CommandLineAction {
         let taggedVersion: string | undefined;
         try {
           const queryNpmTagVersionAsync = async (): Promise<string> => {
-            const npmProcess: ChildProcess = Executable.spawn('npm', [
-              'view',
-              `${packageName}@${npmTag}`,
-              'version'
+            // The tagged endpoint avoids encoded scope separators rejected by some registry proxies.
+            const packagePath: string = encodeURIComponent(packageName)
+              .replace(/^%40/, '@')
+              .replace(/%2F/g, '/');
+            const registryUrl: string = `https://registry.npmjs.org/${packagePath}/${encodeURIComponent(npmTag)}`;
+            const registryProcess: ChildProcess = Executable.spawn('curl', [
+              '--fail-with-body',
+              '--silent',
+              '--show-error',
+              '--connect-timeout',
+              '10',
+              '--max-time',
+              '30',
+              '--url',
+              registryUrl
             ]);
-            const { stdout, stderr, exitCode } = await Executable.waitForExitAsync(npmProcess, {
+            const { stdout, stderr, exitCode } = await Executable.waitForExitAsync(registryProcess, {
               encoding: 'utf8',
               throwOnSignal: true
             });
             if (exitCode !== 0) {
-              throw new Error(`npm view exited with code ${exitCode}: ${stderr.trim()}`);
+              throw new Error(
+                `Registry request to ${registryUrl} exited with code ${exitCode}: ${stderr.trim()}`
+              );
             }
 
-            return stdout.trim();
+            const metadata: unknown = JsonFile.parseString(stdout);
+            if (
+              typeof metadata !== 'object' ||
+              metadata === null ||
+              !('name' in metadata) ||
+              metadata.name !== packageName ||
+              !('version' in metadata) ||
+              typeof metadata.version !== 'string' ||
+              !metadata.version
+            ) {
+              throw new Error(`Invalid package metadata from ${registryUrl}`);
+            }
+
+            return metadata.version;
           };
           taggedVersion = await Async.runWithRetriesAsync({
             action: queryNpmTagVersionAsync,
