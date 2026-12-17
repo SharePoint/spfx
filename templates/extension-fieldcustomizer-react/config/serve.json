@@ -7,18 +7,18 @@
       "pageUrl": "https://{tenantDomain}/SitePages/myPage.aspx",
       "fieldCustomizers": {
         "InternalFieldName": {
-          "id": "<%- escapeJsonString(componentId) %>",
+          "id": "<%= componentId %>",
           "properties": {
             "sampleText": "Value"
           }
         }
       }
     },
-    "<%- escapeJsonString(componentName.camel) %>": {
+    "<%= componentName.camel %>": {
       "pageUrl": "https://{tenantDomain}/SitePages/myPage.aspx",
       "fieldCustomizers": {
         "InternalFieldName": {
-          "id": "<%- escapeJsonString(componentId) %>",
+          "id": "<%= componentId %>",
           "properties": {
             "sampleText": "Value"
           }

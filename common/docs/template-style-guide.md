@@ -33,15 +33,17 @@ If you need a custom transformation, use inline EJS: `<%= componentName.toString
 
 ## JSON String Escaping
 
-Use the shared `escapeJsonString(value)` helper for every interpolation inside a JSON string, including
-names, aliases, descriptions, and paths. It accepts raw strings, casing variants, and auto-wrapped
-context values:
+Use the shared `escapeJsonString(value)` helper for raw user-provided text inside JSON strings:
+`componentName`, `componentAlias`, `componentDescription`, and `libraryName`, including when embedded in
+paths. It accepts raw strings and auto-wrapped context values:
 
 ```json
 {
   "name": "<%- escapeJsonString(libraryName) %>",
   "alias": "<%- escapeJsonString(componentAlias) %>WebPart",
-  "description": "<%- escapeJsonString(componentDescription) %>"
+  "description": "<%- escapeJsonString(componentDescription) %>",
+  "id": "<%= solutionId %>",
+  "entrypoint": "./lib/<%= componentName.pascal %>.js"
 }
 ```
 
@@ -51,6 +53,13 @@ the escaped string contents, so unrendered templates remain parseable by the JSO
 
 The helper also escapes apostrophes, so it is valid inside either quote style in JavaScript localization
 strings. Do not use it for HTML, Markdown, or identifiers.
+
+Generated UUIDs (`componentId`, `featureId`, `solutionId`) and normalized casing variants (`.camel`,
+`.pascal`, `.hyphen`, `.allCaps`) do not need escaping; keep ordinary `<%=` interpolation for those.
+Use ordinary interpolation for SDK version strings as well; malformed version metadata belongs in
+validation rather than template escaping.
+Although a valid npm package name does not need JSON escaping, `libraryName` is currently passed through
+without npm-name validation, so retain escaping for it. Escaping does not make an invalid package name valid.
 
 Templates using this helper declare `"minimumEngineVersion": "0.1.0-pre.5"`, the first compatible engine
 release. Keep this guard in the template manifest so older tooling receives upgrade guidance for local
@@ -79,10 +88,10 @@ Used in `config/config.json` bundle keys, `config/deploy-azure-storage.json` con
 
 ```json
 // Correct — config.json bundle key
-"<%- escapeJsonString(componentName.hyphen) %>-web-part": { ... }
+"<%= componentName.hyphen %>-web-part": { ... }
 
 // Wrong — camelCase in bundle key
-"<%- escapeJsonString(componentName.camel) %>WebPart": { ... }
+"<%= componentName.camel %>WebPart": { ... }
 ```
 
 ### Localization modules — PascalCase
@@ -91,7 +100,7 @@ Localization module names in `config.json` `localizedResources` and `loc/*.d.ts`
 
 ```json
 // Correct
-"<%- escapeJsonString(componentName.pascal) %>WebPartStrings": "lib/webparts/<%- escapeJsonString(componentName.camel) %>WebPart/loc/{locale}.js"
+"<%= componentName.pascal %>WebPartStrings": "lib/webparts/<%= componentName.camel %>WebPart/loc/{locale}.js"
 ```
 
 ### TypeScript identifiers — camelCase / PascalCase
@@ -128,13 +137,13 @@ PropertyPaneDescription: 'Description for property pane',
 
 ## Version Management
 
-Always use the `spfxVersion` variable — never hardcode SDK version numbers. Escape it with
-`escapeJsonString` inside JSON strings. For shields.io badge
+Always use the `spfxVersion` variable with ordinary interpolation — never hardcode SDK version numbers.
+SDK versions do not need JSON escaping. For shields.io badge
 URLs, use `spfxVersionForBadgeUrl` instead, which escapes hyphens so the badge renders correctly
 for prerelease versions like `1.23.0-beta.0`.
 
 ```json
-"@microsoft/sp-core-library": "~<%- escapeJsonString(spfxVersion) %>"
+"@microsoft/sp-core-library": "~<%= spfxVersion %>"
 ```
 
 In README badges (use `spfxVersionForBadgeUrl` to escape hyphens for shields.io):
@@ -146,7 +155,7 @@ In README badges (use `spfxVersionForBadgeUrl` to escape hyphens for shields.io)
 In `package-solution.json`:
 
 ```json
-"version": "<%- escapeJsonString(spfxVersion) %>.0"
+"version": "<%= spfxVersion %>.0"
 ```
 
 In rendered examples, all SPFx dependencies within a `package.json` must use the same version — no mixed versions.
@@ -174,10 +183,11 @@ Example READMEs should have real content: a component name header, an actual sum
 - [ ] String literal IDs use ALL_CAPS
 - [ ] Bundle IDs use `.hyphen`, localization modules use `.pascal`
 - [ ] README uses `<%= componentDescription %>` placeholder
-- [ ] JSON string interpolations use `escapeJsonString` with raw EJS output and double quotes
+- [ ] Raw text in JSON strings uses `escapeJsonString` with raw EJS output and double quotes
+- [ ] Generated UUIDs and normalized identifiers retain ordinary interpolation
 - [ ] Templates declare the minimum engine version required by their helpers
 - [ ] Localization files use description placeholders
-- [ ] SDK version references use `spfxVersion`, with `escapeJsonString` inside JSON strings
+- [ ] SDK version references use ordinary `<%= spfxVersion %>` interpolation
 - [ ] No "undefined" strings in generated output
 - [ ] No template syntax (`<%= %>`) remains in rendered examples
 - [ ] SPFx solution examples include `_phase:build`, `_phase:test`, and `_phase:package-solution` scripts

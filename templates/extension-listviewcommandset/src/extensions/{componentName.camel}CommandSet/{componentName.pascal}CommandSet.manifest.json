@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/command-set-extension-manifest.schema.json",
 
-  "id": "<%- escapeJsonString(componentId) %>",
-  "alias": "<%- escapeJsonString(componentName.pascal) %>CommandSet",
+  "id": "<%= componentId %>",
+  "alias": "<%= componentName.pascal %>CommandSet",
   "componentType": "Extension",
   "extensionType": "ListViewCommandSet",
 

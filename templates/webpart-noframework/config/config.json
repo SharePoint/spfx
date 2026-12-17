@@ -2,17 +2,17 @@
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
   "version": "2.0",
   "bundles": {
-    "<%- escapeJsonString(componentName.hyphen) %>-web-part": {
+    "<%= componentName.hyphen %>-web-part": {
       "components": [
         {
-          "entrypoint": "./lib/webparts/<%- escapeJsonString(componentName.camel) %>WebPart/<%- escapeJsonString(componentName.pascal) %>WebPart.js",
-          "manifest": "./src/webparts/<%- escapeJsonString(componentName.camel) %>WebPart/<%- escapeJsonString(componentName.pascal) %>WebPart.manifest.json"
+          "entrypoint": "./lib/webparts/<%= componentName.camel %>WebPart/<%= componentName.pascal %>WebPart.js",
+          "manifest": "./src/webparts/<%= componentName.camel %>WebPart/<%= componentName.pascal %>WebPart.manifest.json"
         }
       ]
     }
   },
   "externals": {},
   "localizedResources": {
-    "<%- escapeJsonString(componentName.pascal) %>WebPartStrings": "lib/webparts/<%- escapeJsonString(componentName.camel) %>WebPart/loc/{locale}.js"
+    "<%= componentName.pascal %>WebPartStrings": "lib/webparts/<%= componentName.camel %>WebPart/loc/{locale}.js"
   }
 }

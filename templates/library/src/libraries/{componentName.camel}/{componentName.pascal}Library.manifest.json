@@ -1,5 +1,5 @@
 {
-  "id": "<%- escapeJsonString(componentId) %>",
+  "id": "<%= componentId %>",
   "alias": "<%- escapeJsonString(componentAlias) %>",
   "componentType": "Library",
 
