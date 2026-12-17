@@ -9,6 +9,7 @@ import {
   Async,
   Executable,
   FileSystem,
+  JsonFile,
   type FolderItem,
   type IPackageJson
 } from '@rushstack/node-core-library';
@@ -87,40 +88,69 @@ export class VerifyNpmTagAction extends CommandLineAction {
         terminal.writeLine(`Package name: ${packageName}`);
         terminal.writeLine(`Package version: ${packageVersion}`);
 
-        let taggedVersion: string | undefined;
         try {
-          const queryNpmTagVersionAsync = async (): Promise<string> => {
-            const npmProcess: ChildProcess = Executable.spawn('npm', [
-              'view',
-              `${packageName}@${npmTag}`,
-              'version'
+          const verifyNpmTagVersionAsync = async (): Promise<void> => {
+            // The tagged endpoint avoids encoded scope separators rejected by some registry proxies.
+            const packagePath: string = encodeURIComponent(packageName)
+              .replace(/^%40/, '@')
+              .replace(/%2F/g, '/');
+            const registryUrl: string = `https://registry.npmjs.org/${packagePath}/${encodeURIComponent(npmTag)}`;
+            // curl honors the agent's proxy settings; fetch does not do so by default on all supported Node versions.
+            // Verify public npm directly because the package mirror delays new versions by seven days.
+            const registryProcess: ChildProcess = Executable.spawn('curl', [
+              '--fail-with-body',
+              '--silent',
+              '--show-error',
+              '--connect-timeout',
+              '10',
+              '--max-time',
+              '30',
+              '--url',
+              registryUrl
             ]);
-            const { stdout } = await Executable.waitForExitAsync(npmProcess, {
+            const { stdout, stderr, exitCode } = await Executable.waitForExitAsync(registryProcess, {
               encoding: 'utf8',
-              throwOnNonZeroExitCode: true,
               throwOnSignal: true
             });
-            return stdout.trim();
+            if (exitCode !== 0) {
+              throw new Error(
+                `Registry request to ${registryUrl} exited with code ${exitCode}: ${stderr.trim()}\n${stdout.trim()}`
+              );
+            }
+
+            const metadata: unknown = JsonFile.parseString(stdout);
+            if (
+              typeof metadata !== 'object' ||
+              metadata === null ||
+              !('name' in metadata) ||
+              metadata.name !== packageName ||
+              !('version' in metadata) ||
+              typeof metadata.version !== 'string' ||
+              !metadata.version
+            ) {
+              throw new Error(`Invalid package metadata from ${registryUrl}`);
+            }
+
+            if (packageVersion !== metadata.version) {
+              throw new Error(
+                `Version mismatch for ${packageName}: expected ${packageVersion} at tag "${npmTag}", found "${metadata.version}".`
+              );
+            }
           };
-          taggedVersion = await Async.runWithRetriesAsync({
-            action: queryNpmTagVersionAsync,
-            maxRetries: 3,
-            retryDelayMs: 5000
+          // Allow five minutes of retry delays for npm to index the ESRP publication.
+          // Retry stale tag versions as well as request failures.
+          await Async.runWithRetriesAsync({
+            action: verifyNpmTagVersionAsync,
+            maxRetries: 10,
+            retryDelayMs: 30000
           });
         } catch (e) {
-          terminal.writeErrorLine(`Failed to query npm for ${packageName}@${npmTag}: ${e}`);
+          terminal.writeErrorLine(`Failed to verify npm tag for ${packageName}@${npmTag}: ${e}`);
           hasFailure = true;
           return;
         }
 
-        if (packageVersion !== taggedVersion) {
-          terminal.writeErrorLine(
-            `Version mismatch for ${packageName}: expected ${packageVersion} at tag "${npmTag}", found "${taggedVersion}".`
-          );
-          hasFailure = true;
-        } else {
-          terminal.writeLine(`Package ${packageName}@${packageVersion} matches "${npmTag}" tag`);
-        }
+        terminal.writeLine(`Package ${packageName}@${packageVersion} matches "${npmTag}" tag`);
       },
       { concurrency: 5 }
     );
