@@ -22,6 +22,18 @@
     "full": "<%- escapeJsonString(componentDescription) %>"
   },
   "accentColor": "#FFFFFF",
+  "agentConnectors": [
+    {
+      "id": "<%= componentName.camel %>Connector",
+      "displayName": "<%- escapeJsonString(componentName) %>",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "{{TENANT_MCP_URL}}",
+          "authorization": { "type": "None" }
+        }
+      }
+    }
+  ],
   "copilotAgents": {
     "declarativeAgents": [
       {

@@ -404,6 +404,14 @@ describe('SPFx Template Scaffolding', () => {
       expect(solution.solution.metadata.shortDescription.default).toBe(description);
       expect(solution.solution.metadata.longDescription.default).toBe(description);
 
+      if (template.category === 'copilot') {
+        const manifest: { agentConnectors: { displayName: string }[] } = readRenderedJson(
+          output,
+          'copilot/manifest.json'
+        );
+        expect(manifest.agentConnectors[0]?.displayName).toBe(componentName);
+      }
+
       if (template.category === 'ace' || templateName === 'library') {
         const localizationPath: string | undefined = [...output.files.keys()].find((relativePath) =>
           relativePath.endsWith('loc/en-us.js')
@@ -555,6 +563,44 @@ describe('SPFx Template Scaffolding', () => {
         } catch (error: unknown) {
           const message = error instanceof Error ? error.message : String(error);
           throw new Error(`Failed to scaffold template '${templateName}': ${message}`);
+        }
+
+        if (templateName.startsWith('copilot-component-')) {
+          const packageSolution = await JsonFile.loadAsync(`${outputPath}/config/package-solution.json`);
+          expect(packageSolution.solution.copilotComponentExposure).toEqual(['Connector', 'Agent']);
+
+          const [manifest, agentConfig] = await Promise.all([
+            JsonFile.loadAsync(`${outputPath}/copilot/manifest.json`),
+            JsonFile.loadAsync(`${outputPath}/config/copilot-agent.json`)
+          ]);
+          expect(manifest.manifestVersion).toBe('1.29');
+          expect(manifest.$schema).toContain('/teams/v1.29/');
+          expect(manifest.agentConnectors).toHaveLength(1);
+          expect(manifest.agentConnectors[0]).toMatchObject({
+            id: expect.stringMatching(/Connector$/),
+            displayName: componentName,
+            toolSource: {
+              remoteMcpServer: {
+                mcpServerUrl: '{{TENANT_MCP_URL}}',
+                authorization: { type: 'None' }
+              }
+            }
+          });
+          expect(manifest.agentConnectors[0].toolSource.remoteMcpServer).not.toHaveProperty(
+            'mcpToolDescription'
+          );
+          expect(manifest.copilotAgents.declarativeAgents).toHaveLength(1);
+          expect(manifest).not.toHaveProperty('agentSkills');
+          expect(agentConfig.agents).toHaveLength(1);
+          expect(agentConfig.agents[0]).not.toHaveProperty('toolDiscovery');
+          expect(await FileSystem.existsAsync(`${outputPath}/copilot/mcp-tools.json`)).toBe(false);
+          expect(await FileSystem.existsAsync(`${outputPath}/copilot/skills`)).toBe(false);
+        } else {
+          if (templateName !== 'test') {
+            const packageSolution = await JsonFile.loadAsync(`${outputPath}/config/package-solution.json`);
+            expect(packageSolution.solution).not.toHaveProperty('copilotComponentExposure');
+          }
+          expect(await FileSystem.existsAsync(`${outputPath}/copilot`)).toBe(false);
         }
 
         // Parse .gitignore from template
