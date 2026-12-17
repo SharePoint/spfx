@@ -155,14 +155,10 @@ The writer uses these helpers internally. You can also import them directly for 
 | `PackageSolutionJsonMergeHelper` | `config/package-solution.json` |
 | `ServeJsonMergeHelper` | `config/serve.json` |
 
-For Copilot solutions, `PackageSolutionJsonMergeHelper` preserves an existing
-`solution.copilotComponentExposure` selection exactly. An omitted selection remains omitted
-when adding or re-scaffolding a component; it is not replaced by a new template's
-`["Connector", "Agent"]` default. Compatible build tooling treats legacy omission as Agent-only.
-New files are written directly, so a new Copilot solution receives its template's explicit default.
-Existing authored Copilot manifests, discovery settings and skill files are preserved by the writer.
-The Copilot templates target the SPFx `1.25.0-beta.0` preview SDK; this is not a GA release
-or a guarantee of SharePoint deployment and target-host compatibility.
+`PackageSolutionJsonMergeHelper` preserves `solution.copilotComponentExposure` exactly,
+including an omitted setting (legacy Agent-only). For example, adding a component from a
+template that specifies `["Connector", "Agent"]` won't enable Connector on a legacy solution.
+New solutions receive the template's setting.
 
 ---
 

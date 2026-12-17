@@ -193,20 +193,11 @@ does not add templates to `version/next`; the catalog must be updated separately
 | `copilot-component-noframework` | No-framework Copilot Component (HTML/CSS) with theming and localization |
 | `copilot-component-react` | React-based Copilot Component using Fluent UI, Microsoft Graph, and SharePoint REST |
 
-New Copilot solutions explicitly select `["Connector", "Agent"]` in
-`solution.copilotComponentExposure` (`config/package-solution.json`) and include both source
-declarations at Teams manifest version 1.29. These templates target SPFx `1.25.0-beta.0`,
-a preview SDK rather than a GA release. Connector exposure also requires compatible
-SharePoint deployment support for portable endpoint/authentication binding and target-host
-acceptance. This does not promote the stable template release channel.
-
-Re-scaffolding or adding a component preserves an existing explicit selection or omission
-(legacy Agent-only), authored Copilot JSON and manual skills. It does not upgrade the SDK.
-Discovery still defaults to dynamic via the existing `agents[].toolDiscovery` setting in
-`config/copilot-agent.json`; explicit `"static"` remains supported by compatible tooling.
-The generated solution README explains the mode-dependent catalogs and optional
-`copilot/skills/<name>/SKILL.md` layout with root ZIP-relative `agentSkills` references.
-No skill folder, catalog or dangling reference is scaffolded automatically.
+When you re-scaffold or add a component, `spfx create` keeps your existing
+`solution.copilotComponentExposure` selection in `config/package-solution.json`.
+If you omitted the setting (legacy Agent-only), it stays omitted even when the
+template supplies a default for new solutions. Existing Copilot manifests,
+discovery settings and manual skills are preserved.
 
 ### Other
 

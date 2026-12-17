@@ -78,19 +78,34 @@ describe('Multi-component scaffolding', () => {
   ])(
     'should preserve $selection and authored Copilot assets through re-scaffolding and component-add',
     async ({ exposure }) => {
+      const targetDir = `${tempDir}/solution`;
+      const localTemplatePath = `${tempDir}/templates`;
+      const templateName = 'copilot-component-minimal';
+      const templateDir = `${localTemplatePath}/${templateName}`;
+      // Exercise an incoming default independently of the published template catalog.
+      await FileSystem.copyFilesAsync({
+        sourcePath: `${TEMPLATES_DIR}/${templateName}`,
+        destinationPath: templateDir
+      });
+      const templateSolutionPath = `${templateDir}/config/package-solution.json`;
+      const templateSolution = await JsonFile.loadAsync(templateSolutionPath);
+      templateSolution.solution.copilotComponentExposure = ['Connector', 'Agent'];
+      await JsonFile.saveAsync(templateSolution, templateSolutionPath);
+
       const options = {
-        templateName: 'copilot-component-minimal',
-        targetDir: tempDir,
-        localTemplatePath: TEMPLATES_DIR,
+        templateName,
+        targetDir,
+        localTemplatePath,
         libraryName: '@spfx-template/copilot-preservation-test',
         componentName: 'First'
       };
       await scaffoldAsync(options);
 
-      const solutionPath = `${tempDir}/config/package-solution.json`;
-      const manifestPath = `${tempDir}/copilot/manifest.json`;
-      const agentConfigPath = `${tempDir}/config/copilot-agent.json`;
+      const solutionPath = `${targetDir}/config/package-solution.json`;
+      const manifestPath = `${targetDir}/copilot/manifest.json`;
+      const agentConfigPath = `${targetDir}/config/copilot-agent.json`;
       const solution = await JsonFile.loadAsync(solutionPath);
+      expect(solution.solution.copilotComponentExposure).toEqual(['Connector', 'Agent']);
       if (exposure) {
         solution.solution.copilotComponentExposure = exposure;
       } else {
@@ -99,7 +114,7 @@ describe('Multi-component scaffolding', () => {
       await JsonFile.saveAsync(solution, solutionPath);
 
       const manifest = await JsonFile.loadAsync(manifestPath);
-      manifest.agentConnectors[0].id = 'authoredConnector';
+      manifest.agentConnectors = [{ id: 'authoredConnector' }];
       manifest.agentSkills = [{ folder: 'skills/authored' }];
       await JsonFile.saveAsync(manifest, manifestPath);
 
@@ -107,8 +122,8 @@ describe('Multi-component scaffolding', () => {
       agentConfig.agents[0].toolDiscovery = 'static';
       await JsonFile.saveAsync(agentConfig, agentConfigPath);
 
-      const skillPath = `${tempDir}/copilot/skills/authored/SKILL.md`;
-      const supportPath = `${tempDir}/copilot/skills/authored/references/example.bin`;
+      const skillPath = `${targetDir}/copilot/skills/authored/SKILL.md`;
+      const supportPath = `${targetDir}/copilot/skills/authored/references/example.bin`;
       const skill = '# Authored skill\n\nKeep these instructions unchanged.\n';
       const support = Buffer.from([0, 1, 127, 128, 255]);
       await Promise.all([
@@ -118,7 +133,7 @@ describe('Multi-component scaffolding', () => {
       const [authoredManifest, authoredConfig, authoredPlugin] = await Promise.all([
         FileSystem.readFileAsync(manifestPath),
         FileSystem.readFileAsync(agentConfigPath),
-        FileSystem.readFileAsync(`${tempDir}/copilot/ai-plugin.json`)
+        FileSystem.readFileAsync(`${targetDir}/copilot/ai-plugin.json`)
       ]);
 
       for (const componentName of ['First', 'Second']) {
@@ -133,7 +148,7 @@ describe('Multi-component scaffolding', () => {
         const [actualManifest, actualConfig, actualPlugin, actualSkill, actualSupport] = await Promise.all([
           FileSystem.readFileAsync(manifestPath),
           FileSystem.readFileAsync(agentConfigPath),
-          FileSystem.readFileAsync(`${tempDir}/copilot/ai-plugin.json`),
+          FileSystem.readFileAsync(`${targetDir}/copilot/ai-plugin.json`),
           FileSystem.readFileAsync(skillPath),
           FileSystem.readFileToBufferAsync(supportPath)
         ]);
@@ -143,9 +158,9 @@ describe('Multi-component scaffolding', () => {
         expect(actualSkill).toBe(skill);
         expect(actualSupport).toEqual(support);
       }
-      const config = await JsonFile.loadAsync(`${tempDir}/config/config.json`);
+      const config = await JsonFile.loadAsync(`${targetDir}/config/config.json`);
       expect(Object.keys(config.bundles)).toEqual(['first-copilot-component', 'second-copilot-component']);
-      expect(await FileSystem.existsAsync(`${tempDir}/src/SecondCopilotComponent.ts`)).toBe(true);
+      expect(await FileSystem.existsAsync(`${targetDir}/src/SecondCopilotComponent.ts`)).toBe(true);
     }
   );
 });
