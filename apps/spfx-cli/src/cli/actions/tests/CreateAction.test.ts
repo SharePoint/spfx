@@ -93,10 +93,21 @@ const REQUIRED_ARGS: string[] = [
   'Test'
 ];
 
-async function runCreateAsync(extraArgs: string[] = []): Promise<void> {
+async function executeCreateAsync(
+  extraArgs: string[] = [],
+  requiredArgs: string[] = REQUIRED_ARGS
+): Promise<StringBufferTerminalProvider> {
   const terminalProvider: StringBufferTerminalProvider = new StringBufferTerminalProvider();
   const parser: SPFxCommandLineParser = new SPFxCommandLineParser(new Terminal(terminalProvider));
-  await parser.executeWithoutErrorHandlingAsync(['create', ...REQUIRED_ARGS, ...extraArgs]);
+  await parser.executeWithoutErrorHandlingAsync(['create', ...requiredArgs, ...extraArgs]);
+  return terminalProvider;
+}
+
+async function runCreateAsync(
+  extraArgs: string[] = [],
+  requiredArgs: string[] = REQUIRED_ARGS
+): Promise<void> {
+  const terminalProvider: StringBufferTerminalProvider = await executeCreateAsync(extraArgs, requiredArgs);
   expect(terminalProvider.getAllOutputAsChunks({ asLines: true })).toMatchSnapshot();
 }
 
@@ -155,7 +166,13 @@ describe('CreateAction', () => {
       renderAsync: jest.fn().mockResolvedValue(mockTemplateFs),
       spfxVersion: '1.22.1'
     };
-    const mockCollection = new Map([['webpart-minimal', mockTemplate]]) as unknown as SPFxTemplateCollection;
+    const mockCollection = new Map(
+      [
+        'webpart-minimal',
+        'single-page-application-generic-react',
+        'single-page-application-generic-noframework'
+      ].map((name) => [name, mockTemplate])
+    ) as unknown as SPFxTemplateCollection;
     (mockCollection as unknown as { toFormattedStringAsync: () => Promise<string> }).toFormattedStringAsync =
       jest.fn().mockResolvedValue('[Mocked SPFxTemplateCollection]');
 
@@ -342,6 +359,83 @@ describe('CreateAction', () => {
     });
   });
 
+  // These should be removed when single page applications are released
+  describe.each(['single-page-application-generic-react', 'single-page-application-generic-noframework'])(
+    '%s catalog default',
+    (templateName) => {
+      const requiredArgs: string[] = [...REQUIRED_ARGS];
+      requiredArgs[1] = templateName;
+
+      it('uses the prerelease branch for the default repository', async () => {
+        await executeCreateAsync([], requiredArgs);
+        expect(MockedGitHub).toHaveBeenCalledWith(
+          expect.objectContaining({ repoUrl: 'https://github.com/SharePoint/spfx', branch: 'version/next' })
+        );
+      });
+
+      it('recognizes a normalized official repository URL', async () => {
+        await executeCreateAsync(['--template-url', 'https://github.com/sharepoint/SPFX.git/'], requiredArgs);
+        expect(MockedGitHub).toHaveBeenCalledWith(
+          expect.objectContaining({ repoUrl: 'https://github.com/sharepoint/SPFX', branch: 'version/next' })
+        );
+      });
+
+      it.each(['latest', '1.24', 'version/next'])(
+        'honors --spfx-version %s over the URL branch and preview default',
+        async (version) => {
+          await executeCreateAsync(
+            ['--spfx-version', version, '--template-url', 'https://github.com/SharePoint/spfx/tree/custom'],
+            requiredArgs
+          );
+          expect(MockedGitHub).toHaveBeenCalledWith(
+            expect.objectContaining({
+              branch: version.startsWith('version/') ? version : `version/${version}`
+            })
+          );
+        }
+      );
+
+      it('honors an explicit template URL branch', async () => {
+        await executeCreateAsync(
+          ['--template-url', 'https://github.com/SharePoint/spfx/tree/custom'],
+          requiredArgs
+        );
+        expect(MockedGitHub).toHaveBeenCalledWith(expect.objectContaining({ branch: 'custom' }));
+      });
+
+      it.each(['--template-url', SPFX_TEMPLATE_REPO_URL_ENV_VAR_NAME])(
+        'does not redirect a custom repository selected with %s',
+        async (sourceOption) => {
+          const customUrl: string = 'https://github.com/my-org/my-templates';
+          const extraArgs: string[] = sourceOption === '--template-url' ? [sourceOption, customUrl] : [];
+          if (sourceOption === SPFX_TEMPLATE_REPO_URL_ENV_VAR_NAME) {
+            jest.replaceProperty(process, 'env', {
+              ...process.env,
+              [SPFX_TEMPLATE_REPO_URL_ENV_VAR_NAME]: customUrl
+            });
+          }
+
+          await executeCreateAsync(extraArgs, requiredArgs);
+          expect(MockedGitHub).toHaveBeenCalledWith(
+            expect.objectContaining({ repoUrl: customUrl, branch: undefined })
+          );
+        }
+      );
+
+      it('keeps local and additional remote sources independent of the preview default', async () => {
+        await executeCreateAsync(
+          ['--local-source', '/local/templates', '--remote-source', 'https://github.com/my-org/my-templates'],
+          requiredArgs
+        );
+        expect(MockedLocal).toHaveBeenCalledWith('/local/templates');
+        expect(MockedGitHub).toHaveBeenCalledTimes(1);
+        expect(MockedGitHub).toHaveBeenCalledWith(
+          expect.objectContaining({ repoUrl: 'https://github.com/my-org/my-templates', branch: undefined })
+        );
+      });
+    }
+  );
+
   describe('--spfx-version', () => {
     it('passes ref to PublicGitHubRepositorySource when --spfx-version is set', async () => {
       await runCreateAsync(['--spfx-version', '1.22']);
@@ -526,12 +620,12 @@ describe('CreateAction', () => {
 
   describe('spfxVersionForBadgeUrl', () => {
     it('escapes hyphens in prerelease versions for shields.io badge URLs', async () => {
-      mockTemplate.spfxVersion = '1.23.0-rc.1';
+      mockTemplate.spfxVersion = '1.23.0-beta.0';
       await runCreateAsync();
       expect(mockTemplate.renderAsync).toHaveBeenCalledWith(
         expect.objectContaining({
-          spfxVersion: '1.23.0-rc.1',
-          spfxVersionForBadgeUrl: '1.23.0--rc.1'
+          spfxVersion: '1.23.0-beta.0',
+          spfxVersionForBadgeUrl: '1.23.0--beta.0'
         }),
         expect.anything()
       );
@@ -546,6 +640,19 @@ describe('CreateAction', () => {
           spfxVersion: '1.22.1',
           spfxVersionForBadgeUrl: '1.22.1'
         }),
+        expect.anything()
+      );
+    });
+  });
+
+  describe('--library-name', () => {
+    it.each([
+      { extraArgs: [], expectedLibraryName: 'hello-world' },
+      { extraArgs: ['--solution-name', 'custom-solution'], expectedLibraryName: 'custom-solution' }
+    ])('uses $expectedLibraryName when the flag is omitted', async ({ extraArgs, expectedLibraryName }) => {
+      await runCreateAsync(extraArgs, ['--template', 'webpart-minimal', '--component-name', 'Hello World']);
+      expect(mockTemplate.renderAsync).toHaveBeenCalledWith(
+        expect.objectContaining({ libraryName: expectedLibraryName }),
         expect.anything()
       );
     });

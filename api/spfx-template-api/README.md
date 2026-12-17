@@ -8,7 +8,7 @@ Programmatic API for loading, rendering, and writing [SharePoint Framework (SPFx
 npm install @microsoft/spfx-template-api
 ```
 
-**Requires Node.js `>=22.14.0 <23.0.0` or `>=24.12.0 <25.0.0`**
+**Requires Node.js `>=22.14.0 <23.0.0`, `>=24.12.0 <25.0.0`, or `>=26.0.0 <27.0.0`**
 
 ---
 
@@ -68,7 +68,7 @@ const terminal = new Terminal(new ConsoleTerminalProvider());
 new PublicGitHubRepositorySource({ repoUrl: 'https://github.com/SharePoint/spfx', terminal });
 
 // Specific version
-new PublicGitHubRepositorySource({ repoUrl: 'https://github.com/SharePoint/spfx', branch: 'version/1.22', terminal });
+new PublicGitHubRepositorySource({ repoUrl: 'https://github.com/SharePoint/spfx', branch: 'version/1.24', terminal });
 
 // GitHub Enterprise with authentication
 new PublicGitHubRepositorySource({
@@ -110,6 +110,30 @@ const templates = await manager.getTemplatesAsync();
 
 ---
 
+## Escaping template strings
+
+Every EJS template automatically receives `escapeJsonString(value)`, which accepts a plain string or an
+auto-wrapped context value. It returns JSON-escaped contents without surrounding quotes:
+
+```json
+{
+  "description": "<%- escapeJsonString(componentDescription) %>",
+  "title": "<%- escapeJsonString(componentName) %>",
+  "alias": "<%- escapeJsonString(componentAlias) %>WebPart"
+}
+```
+
+Keep the JSON quotes and use `<%-`, not `<%=`, so EJS does not HTML-escape the result. The helper also
+escapes apostrophes for JavaScript string literals, such as localization values. Do not use it for
+HTML, Markdown, or identifiers. `escapeJsonString` is reserved in the render context and cannot be
+overridden by a supplied value.
+
+Templates using this helper should declare `minimumEngineVersion` as a published engine version that
+provides it. Repository-manager loading enforces the minimum; callers constructing templates directly
+must enforce it themselves.
+
+---
+
 ## Writing to disk
 
 `SPFxTemplateWriter` writes the in-memory `TemplateOutput` to the target directory. When scaffolding into an existing SPFx solution, it intelligently merges known config files (package.json, serve.json, etc.) via registered merge helpers. Unregistered text files that already exist on disk are preserved; binary files and new files are written directly.
@@ -139,6 +163,7 @@ The writer uses these helpers internally. You can also import them directly for 
 |--------|-------------|
 | `ICasedString` | Interface exposing `.camel`, `.pascal`, `.hyphen`, `.allCaps`; auto-applied to all string context values during rendering |
 | `createCasedString` | Factory function that creates an `ICasedString` from a raw string |
+| `escapeJsonString` | Escapes JSON string contents and either quote style in JavaScript string literals; automatically available in EJS templates |
 | `SPFxTemplateRepositoryManager` | Aggregates sources and returns a `SPFxTemplateCollection` |
 | `SPFxTemplateCollection` | `Map<string, SPFxTemplate>` of all loaded templates |
 | `SPFxTemplate` | Single template — exposes `name`, `category`, `spfxVersion`, and `renderAsync()` |
@@ -162,7 +187,7 @@ The writer uses these helpers internally. You can also import them directly for 
 | `FileWriteOutcome` | Union type: `'new' \| 'merged' \| 'preserved' \| 'unchanged'` |
 | `IPackageManagerInstallCompletedEvent` | Event recorded after the package-manager install exits |
 | `SCAFFOLD_LOG_FILENAME` | The well-known filename constant (`.spfx-scaffold.jsonl`) |
-| `SPFxTemplateCategory` | Union type of template categories: `'webpart' | 'extension' | 'ace' | 'library'` |
+| `SPFxTemplateCategory` | Union type of template categories: `'webpart' \| 'extension' \| 'ace' \| 'library' \| 'copilot' \| 'singlePageApplication'` |
 | `SPFX_TEMPLATE_CATEGORIES` | Array of all valid category values (useful for validation/iteration) |
 | `ENGINE_VERSION` | Semver string identifying the installed engine version (matches `package.json` version) |
 | `buildBuiltInContext` | Computes the 10 built-in context variables from raw CLI inputs (UUIDs, solution name, badge URL, etc.) |
@@ -195,7 +220,7 @@ if (log.hasEntries) {
 }
 
 // Record events during scaffolding
-log.append({ kind: 'template-rendered', templateName: 'webpart-react', templateVersion: '1.0.0', spfxVersion: '1.22.0', context: { componentName: 'MyWebPart' }, cliVersion: '0.1.0' });
+log.append({ kind: 'template-rendered', templateName: 'webpart-react', templateVersion: '1.0.0', spfxVersion: '1.24.2', context: { componentName: 'MyWebPart' }, cliVersion: '0.1.0' });
 
 // Pass to writer to auto-record file-write events
 const writer = new SPFxTemplateWriter();

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "<%- escapeJsonString(libraryName) %>-client-side-solution",
+    "id": "<%= solutionId %>",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-<%= spfxVersion %>"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "<%- escapeJsonString(componentDescription) %>"
+      },
+      "longDescription": {
+        "default": "<%- escapeJsonString(componentDescription) %>"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "<%- escapeJsonString(libraryName) %> Feature",
+        "description": "The feature that activates elements of the <%- escapeJsonString(libraryName) %> solution.",
+        "id": "<%= featureId %>",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/<%- escapeJsonString(libraryName) %>.sppkg"
+  }
+}

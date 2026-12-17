@@ -13,12 +13,11 @@ export default class Minimal extends React.Component<IMinimalProps> {
       description,
       isDarkTheme,
       environmentMessage,
-      hasTeamsContext,
       userDisplayName
     } = this.props;
 
     return (
-      <section className={`${styles.minimal} ${hasTeamsContext ? styles.teams : ''}`}>
+      <section className={`${styles.minimal}`}>
         <div className={styles.welcome}>
           <img alt="" src={isDarkTheme ? welcomeDarkImage : welcomeLightImage} className={styles.welcomeImage} />
           <h2>{strings.GreetingMessage.replace(/\{0\}/g, escape(userDisplayName))}</h2>

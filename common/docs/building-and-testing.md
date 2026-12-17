@@ -23,6 +23,28 @@ cd tests/spfx-template-test
 rushx build
 ```
 
+## Azure DevOps Node.js Setup
+
+The versioning and publishing pipelines share the
+[Node.js installer template](../config/azure-pipelines/templates/install-node.yaml).
+The `publish-rushstack` pool's `ubuntu-24-minimal` image leaves the agent tool cache
+owned by root. On Linux, the template repairs ownership of only
+`$(Agent.ToolsDirectory)/node` when needed before running `UseNode@1`, following
+[Rush Stack's workaround](https://github.com/microsoft/rushstack/blob/main/common/config/azure-pipelines/templates/install-node.yaml).
+It preserves the standard cache location and leaves other tool caches unchanged.
+`UseNode@1` supports the Node 24 task runner, so setup also works on agents that no
+longer include the Node 20 runner.
+
+## Azure DevOps Artifact Metadata
+
+The [versioning pipeline](../config/azure-pipelines/bump-versions.yaml) stages
+`artifact-metadata.json` in a dedicated `metadata` directory and publishes that
+directory as the `metadata` artifact. The 1ES SBOM generator requires an artifact
+directory rather than a single file. The artifact name and the JSON filename
+within the downloaded artifact are unchanged.
+All declared artifact staging directories are created even if an earlier step
+fails, so artifact publication does not mask the original failure.
+
 ## Rush Phased Commands
 
 This repo uses explicit Rush phases defined in `common/config/rush/command-line.json`:

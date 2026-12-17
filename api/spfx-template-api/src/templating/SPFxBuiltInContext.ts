@@ -34,9 +34,9 @@ export interface ISPFxBuiltInContext {
   solution_name: string;
   /** npm package / library name (e.g. "\@contoso/hello-world"). */
   libraryName: string;
-  /** SPFx version from the template manifest (e.g. "1.22.2"). */
+  /** SPFx version from the template manifest (e.g. "1.24.0"). */
   spfxVersion: string;
-  /** SPFx version with hyphens escaped for shields.io badge URLs (e.g. "1.23.0--rc.1"). */
+  /** SPFx version with hyphens escaped for shields.io badge URLs (e.g. "1.23.0--beta.0"). */
   spfxVersionForBadgeUrl: string;
   /** Random (or deterministic in CI mode) GUID identifying the component. */
   componentId: string;
@@ -145,7 +145,7 @@ export function buildBuiltInContext(
     spfxVersion,
     // The shields.io badge URL uses hyphens as separators, so hyphens in version
     // numbers need to be escaped as double-hyphens to avoid ambiguity.
-    // For example, "1.23.0-rc.1" becomes "1.23.0--rc.1".
+    // For example, "1.23.0-beta.0" becomes "1.23.0--beta.0".
     spfxVersionForBadgeUrl: spfxVersion.replace(/-/g, '--'),
     componentId,
     featureId,

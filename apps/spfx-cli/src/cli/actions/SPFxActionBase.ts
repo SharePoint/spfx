@@ -53,7 +53,10 @@ export abstract class SPFxActionBase extends CommandLineAction {
       argumentName: 'VERSION',
       description:
         'The SPFx version to use (e.g., "1.22", "1.23-rc.0"). Resolves to the "version/<VERSION>" branch ' +
-        'in the template repository. Defaults to the "version/latest" branch.'
+        'in the template repository. ' +
+        (options.actionName === 'create'
+          ? 'Defaults to "version/next" for the official single-page application templates, otherwise "version/latest".'
+          : 'Defaults to the "version/latest" branch.')
     });
 
     this._localSourceParameter = this.defineStringListParameter({
@@ -82,8 +85,9 @@ export abstract class SPFxActionBase extends CommandLineAction {
    * Parses the template URL from `--template-url` (or the provided override), emits a warning
    * when `--template-url` contains a `/tree/` branch that conflicts with `--spfx-version`,
    * then registers a {@link PublicGitHubRepositorySource} on the given manager.
+   * An action-specific default applies only to the official repository when neither option specifies a branch.
    */
-  protected _addGitHubTemplateSource(manager: SPFxTemplateRepositoryManager): void {
+  protected _addGitHubTemplateSource(manager: SPFxTemplateRepositoryManager, defaultBranch?: string): void {
     const rawUrl: string = (this._templateUrlParameter.value ?? '').trim() || DEFAULT_GITHUB_REPO;
     const { repoUrl, urlBranch } = parseGitHubUrlAndRef(rawUrl);
     const terminal: Terminal = this._terminal;
@@ -104,7 +108,10 @@ export abstract class SPFxActionBase extends CommandLineAction {
           `${this._spfxVersionParameter.longName} "${trimmedVersion}" will take precedence.`
       );
     }
-    const ref: string | undefined = spfxVersionBranch ?? urlBranch;
+    const ref: string | undefined =
+      spfxVersionBranch ??
+      urlBranch ??
+      (repoUrl.toLowerCase() === DEFAULT_GITHUB_REPO.toLowerCase() ? defaultBranch : undefined);
 
     const token: string | undefined = this._githubTokenParameter.value?.trim() || undefined;
 

@@ -462,5 +462,17 @@ describe('SPFxTemplateDefinitionSchema', () => {
       const result = SPFxTemplateDefinitionSchema.safeParse(data);
       expect(result.success).toBe(false);
     });
+
+    it('should validate singlePageApplication category', () => {
+      const data = {
+        name: 'Valid Name',
+        category: 'singlePageApplication',
+        version: '1.0.0',
+        spfxVersion: '1.18.0'
+      };
+
+      const result = SPFxTemplateDefinitionSchema.safeParse(data);
+      expect(result.success).toBe(true);
+    });
   });
 });

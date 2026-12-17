@@ -1,0 +1,11 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+
+  "agents": [
+    {
+      "name": { "default": "<%- escapeJsonString(componentName) %> Agent" },
+      "description": { "default": "<%- escapeJsonString(componentDescription) %>" },
+      "components": ["<%= componentId %>"]
+    }
+  ]
+}
