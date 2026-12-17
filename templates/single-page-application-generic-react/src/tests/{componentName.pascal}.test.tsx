@@ -7,20 +7,20 @@ jest.mock('../components/<%= componentName.pascal %>.module.scss', () => ({}));
 
 import * as React from 'react';
 import { flushSync } from 'react-dom';
-import { createRoot, type Root } from 'react-dom/client';
-import <%= componentName.pascal %> from '../components/<%= componentName.pascal %>';
+import { createRoot, type Root as ReactRoot } from 'react-dom/client';
+import <%= componentName.pascal %>Component from '../components/<%= componentName.pascal %>';
 
 describe('<%= componentName.pascal %>', () => {
   it('renders localized content as text', () => {
     const container: HTMLDivElement = document.createElement('div');
-    const root: Root = createRoot(container);
+    const reactRoot: ReactRoot = createRoot(container);
     try {
-      flushSync(() => root.render(React.createElement(<%= componentName.pascal %>)));
+      flushSync(() => reactRoot.render(React.createElement(<%= componentName.pascal %>Component)));
       expect(container.querySelector('h1')?.textContent).toBe('Example application');
       expect(container.textContent).toContain('<script>not executable</script>');
       expect(container.querySelector('script')).toBeNull();
     } finally {
-      root.unmount();
+      reactRoot.unmount();
     }
   });
 });

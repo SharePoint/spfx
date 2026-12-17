@@ -1,12 +1,12 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import { createRoot, type Root as ReactRoot } from 'react-dom/client';
 
 import { BaseCopilotComponent } from '@microsoft/sp-copilot-component';
 import type { SPCopilotDisplayMode } from '@microsoft/sp-copilot-component';
 import type { MSGraphClientV3 } from '@microsoft/sp-http';
 import { SPHttpClient, type SPHttpClientResponse } from '@microsoft/sp-http';
 
-import Sample from './components/Sample';
+import SampleComponent from './components/Sample';
 import type { ISampleProps } from './components/ISampleProps';
 import type { ISampleCopilotComponentProperties } from './SampleProperties';
 
@@ -28,7 +28,7 @@ export default class SampleCopilotComponent extends BaseCopilotComponent<ISample
   private _userDisplayName: string = '';
   private _siteTitle: string = '';
   private _siteUrl: string = '';
-  private _root: Root | undefined;
+  private _root: ReactRoot | undefined;
 
   protected override async onInit(): Promise<void> {
     this._siteUrl = this.context.pageContext.web.absoluteUrl;
@@ -76,7 +76,7 @@ export default class SampleCopilotComponent extends BaseCopilotComponent<ISample
     };
 
     this._root ??= createRoot(this.context.domElement);
-    this._root.render(React.createElement(Sample, props));
+    this._root.render(React.createElement(SampleComponent, props));
   }
 
   protected override async onTeardown(): Promise<void> {

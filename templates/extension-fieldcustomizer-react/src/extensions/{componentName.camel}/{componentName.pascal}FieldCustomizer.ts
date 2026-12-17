@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import { createRoot, type Root as ReactRoot } from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
@@ -8,7 +8,7 @@ import {
 } from '@microsoft/sp-listview-extensibility';
 
 import * as strings from '<%= componentName.pascal %>FieldCustomizerStrings';
-import <%= componentName.pascal %>, { I<%= componentName.pascal %>Props } from './components/<%= componentName.pascal %>';
+import <%= componentName.pascal %>Component, { I<%= componentName.pascal %>Props } from './components/<%= componentName.pascal %>';
 
 /**
  * If your field customizer uses the ClientSideComponentProperties JSON input,
@@ -24,7 +24,7 @@ const LOG_SOURCE: string = '<%= componentName.pascal %>FieldCustomizer';
 
 export default class <%= componentName.pascal %>FieldCustomizer
   extends BaseFieldCustomizer<I<%= componentName.pascal %>FieldCustomizerProperties> {
-  private readonly _rootsByCell: WeakMap<HTMLElement, Root> = new WeakMap<HTMLElement, Root>();
+  private readonly _rootsByCell: WeakMap<HTMLElement, ReactRoot> = new WeakMap<HTMLElement, ReactRoot>();
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method.  The framework will wait
@@ -39,24 +39,24 @@ export default class <%= componentName.pascal %>FieldCustomizer
     // Use this method to perform your custom cell rendering.
     const text: string = `${this.properties.sampleText}: ${event.fieldValue}`;
 
-    const <%= componentName.camel %>: React.ReactElement<I<%= componentName.pascal %>Props> =
-      React.createElement(<%= componentName.pascal %>, { text } as I<%= componentName.pascal %>Props);
+    const componentElement: React.ReactElement<I<%= componentName.pascal %>Props> =
+      React.createElement(<%= componentName.pascal %>Component, { text } as I<%= componentName.pascal %>Props);
 
-    let root: Root | undefined = this._rootsByCell.get(event.domElement);
-    if (root === undefined) {
-      root = createRoot(event.domElement);
-      this._rootsByCell.set(event.domElement, root);
+    let reactRoot: ReactRoot | undefined = this._rootsByCell.get(event.domElement);
+    if (reactRoot === undefined) {
+      reactRoot = createRoot(event.domElement);
+      this._rootsByCell.set(event.domElement, reactRoot);
     }
 
-    root.render(<%= componentName.camel %>);
+    reactRoot.render(componentElement);
   }
 
   public onDisposeCell(event: IFieldCustomizerCellEventParameters): void {
     // This method should be used to free any resources that were allocated during rendering.
     // For example, if your onRenderCell() rendered a React root, then you should
     // unmount it here.
-    const root: Root | undefined = this._rootsByCell.get(event.domElement);
-    root?.unmount();
+    const reactRoot: ReactRoot | undefined = this._rootsByCell.get(event.domElement);
+    reactRoot?.unmount();
     this._rootsByCell.delete(event.domElement);
     super.onDisposeCell(event);
   }

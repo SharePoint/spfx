@@ -1,12 +1,12 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import { createRoot, type Root as ReactRoot } from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
   BaseFormCustomizer
 } from '@microsoft/sp-listview-extensibility';
 
-import <%= componentName.pascal %>, { I<%= componentName.pascal %>Props } from './components/<%= componentName.pascal %>';
+import <%= componentName.pascal %>Component, { I<%= componentName.pascal %>Props } from './components/<%= componentName.pascal %>';
 
 /**
  * If your form customizer uses the ClientSideComponentProperties JSON input,
@@ -21,7 +21,7 @@ export interface I<%= componentName.pascal %>FormCustomizerProperties {
 const LOG_SOURCE: string = '<%= componentName.pascal %>FormCustomizer';
 export default class <%= componentName.pascal %>FormCustomizer
   extends BaseFormCustomizer<I<%= componentName.pascal %>FormCustomizerProperties> {
-  private _root: Root | undefined;
+  private _root: ReactRoot | undefined;
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method. The framework will wait
@@ -33,8 +33,8 @@ export default class <%= componentName.pascal %>FormCustomizer
 
   public render(): void {
     // Use this method to perform your custom rendering.
-    const <%= componentName.camel %>: React.ReactElement<I<%= componentName.pascal %>Props> =
-      React.createElement(<%= componentName.pascal %>, {
+    const componentElement: React.ReactElement<I<%= componentName.pascal %>Props> =
+      React.createElement(<%= componentName.pascal %>Component, {
         context: this.context,
         displayMode: this.displayMode,
         onSave: this._onSave,
@@ -42,7 +42,7 @@ export default class <%= componentName.pascal %>FormCustomizer
        } as I<%= componentName.pascal %>Props);
 
     this._root ??= createRoot(this.domElement);
-    this._root.render(<%= componentName.camel %>);
+    this._root.render(componentElement);
   }
 
   public onDispose(): void {
