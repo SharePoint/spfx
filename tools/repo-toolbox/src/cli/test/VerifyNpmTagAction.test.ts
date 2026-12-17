@@ -58,12 +58,18 @@ describe(VerifyNpmTagAction.name, () => {
   it('reports HTTP failures after exhausting retries', async () => {
     const waitForExit = jest
       .spyOn(Executable, 'waitForExitAsync')
-      .mockResolvedValue(registryExitResult('', 'curl: (22) The requested URL returned error: 405\n', 22));
+      .mockResolvedValue(
+        registryExitResult(
+          '{"code":"MethodNotAllowedError","message":"GET is not allowed"}\n',
+          'curl: (22) The requested URL returned error: 405\n',
+          22
+        )
+      );
 
     await expect(executeAsync()).rejects.toThrow('One or more packages failed npm tag verification.');
     expect(waitForExit).toHaveBeenCalledTimes(11);
     expect(terminalProvider.getErrorOutput()).toMatchInlineSnapshot(
-      `"[red]Failed to verify npm tag for @microsoft/test@latest: Error: Registry request to https://registry.npmjs.org/@microsoft/test/latest exited with code 22: curl: (22) The requested URL returned error: 405[default][n]"`
+      `"[red]Failed to verify npm tag for @microsoft/test@latest: Error: Registry request to https://registry.npmjs.org/@microsoft/test/latest exited with code 22: curl: (22) The requested URL returned error: 405[n]{\\"code\\":\\"MethodNotAllowedError\\",\\"message\\":\\"GET is not allowed\\"}[default][n]"`
     );
   });
 

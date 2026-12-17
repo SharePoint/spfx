@@ -114,7 +114,7 @@ export class VerifyNpmTagAction extends CommandLineAction {
             });
             if (exitCode !== 0) {
               throw new Error(
-                `Registry request to ${registryUrl} exited with code ${exitCode}: ${stderr.trim()}`
+                `Registry request to ${registryUrl} exited with code ${exitCode}: ${stderr.trim()}\n${stdout.trim()}`
               );
             }
 
