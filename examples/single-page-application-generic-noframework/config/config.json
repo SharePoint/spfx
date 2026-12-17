@@ -13,6 +13,6 @@
   },
   "externals": {},
   "localizedResources": {
-    "GenericNoFrameworkSinglePageApplicationStrings": "lib/loc/{locale}.js"
+    "GenericNoFrameworkSinglePageApplicationStrings": "lib/loc/GenericNoFramework/{locale}.js"
   }
 }

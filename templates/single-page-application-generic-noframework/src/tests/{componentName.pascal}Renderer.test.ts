@@ -5,7 +5,7 @@ jest.mock('<%= componentName.pascal %>SinglePageApplicationStrings', () => ({
 }), { virtual: true });
 jest.mock('../<%= componentName.pascal %>SinglePageApplication.module.scss', () => ({ <%= componentName.camel %>: 'application' }));
 
-import { renderApp } from '../renderApp';
+import { renderApp } from '../<%= componentName.pascal %>Renderer';
 
 describe(renderApp.name, () => {
   it('replaces previous content and renders localized content as text', () => {

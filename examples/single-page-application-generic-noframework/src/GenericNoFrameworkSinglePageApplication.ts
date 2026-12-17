@@ -1,5 +1,5 @@
 import { BaseSinglePageApplication } from '@microsoft/sp-single-page-application-base';
-import { renderApp } from './renderApp';
+import { renderApp } from './GenericNoFrameworkRenderer';
 
 export default class GenericNoFrameworkSinglePageApplication extends BaseSinglePageApplication {
   public override render(): void {

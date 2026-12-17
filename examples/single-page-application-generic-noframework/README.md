@@ -31,4 +31,4 @@ Upload `sharepoint/solution/single-page-application-generic-noframework.sppkg` t
 
 ## Customize
 
-The entry point is `src/GenericNoFrameworkSinglePageApplication.ts`. Update the DOM renderer in `src/renderApp.ts` and localized text in `src/loc/en-us.js` to build your application. Tests are in `src/tests/`.
+The entry point is `src/GenericNoFrameworkSinglePageApplication.ts`. Update the DOM renderer in `src/GenericNoFrameworkRenderer.ts` and localized text in `src/loc/GenericNoFramework/en-us.js` to build your application. Tests are in `src/tests/`.

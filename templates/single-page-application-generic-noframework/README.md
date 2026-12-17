@@ -32,4 +32,4 @@ Upload `sharepoint/solution/<%= solution_name %>.sppkg` to your app catalog, dep
 
 ## Customize
 
-The entry point is `src/<%= componentName.pascal %>SinglePageApplication.ts`. Update the DOM renderer in `src/renderApp.ts` and localized text in `src/loc/en-us.js` to build your application. Tests are in `src/tests/`.
+The entry point is `src/<%= componentName.pascal %>SinglePageApplication.ts`. Update the DOM renderer in `src/<%= componentName.pascal %>Renderer.ts` and localized text in `src/loc/<%= componentName.pascal %>/en-us.js` to build your application. Tests are in `src/tests/`.

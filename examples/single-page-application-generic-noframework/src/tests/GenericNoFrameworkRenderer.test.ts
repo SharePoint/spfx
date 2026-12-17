@@ -5,7 +5,7 @@ jest.mock('GenericNoFrameworkSinglePageApplicationStrings', () => ({
 }), { virtual: true });
 jest.mock('../GenericNoFrameworkSinglePageApplication.module.scss', () => ({ genericNoFramework: 'application' }));
 
-import { renderApp } from '../renderApp';
+import { renderApp } from '../GenericNoFrameworkRenderer';
 
 describe(renderApp.name, () => {
   it('replaces previous content and renders localized content as text', () => {

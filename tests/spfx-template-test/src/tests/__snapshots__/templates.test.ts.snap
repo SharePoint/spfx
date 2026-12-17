@@ -1444,13 +1444,13 @@ targetDir: <TARGET_DIR>
 [green]  config/serve.json[default]
 [green]  eslint.config.cjs[default]
 [green]  package.json[default]
+[green]  src/GenericNoFrameworkRenderer.ts[default]
 [green]  src/GenericNoFrameworkSinglePageApplication.module.scss[default]
 [green]  src/GenericNoFrameworkSinglePageApplication.ts[default]
 [green]  src/generic-no-framework-single-page-application.manifest.json[default]
+[green]  src/loc/GenericNoFramework/en-us.js[default]
 [green]  src/loc/GenericNoFrameworkSinglePageApplicationStrings.d.ts[default]
-[green]  src/loc/en-us.js[default]
-[green]  src/renderApp.ts[default]
-[green]  src/tests/renderApp.test.ts[default]
+[green]  src/tests/GenericNoFrameworkRenderer.test.ts[default]
 [green]  tsconfig.json[default]
 
 "
@@ -1523,8 +1523,8 @@ targetDir: <TARGET_DIR>
 [green]  src/components/GenericReact.module.scss[default]
 [green]  src/components/GenericReact.tsx[default]
 [green]  src/generic-react-single-page-application.manifest.json[default]
+[green]  src/loc/GenericReact/en-us.js[default]
 [green]  src/loc/GenericReactSinglePageApplicationStrings.d.ts[default]
-[green]  src/loc/en-us.js[default]
 [green]  src/tests/GenericReact.test.tsx[default]
 [green]  tsconfig.json[default]
 

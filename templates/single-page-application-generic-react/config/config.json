@@ -13,6 +13,6 @@
   },
   "externals": {},
   "localizedResources": {
-    "<%= componentName.pascal %>SinglePageApplicationStrings": "lib/loc/{locale}.js"
+    "<%= componentName.pascal %>SinglePageApplicationStrings": "lib/loc/<%= componentName.pascal %>/{locale}.js"
   }
 }

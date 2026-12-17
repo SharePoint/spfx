@@ -13,6 +13,6 @@
   },
   "externals": {},
   "localizedResources": {
-    "GenericReactSinglePageApplicationStrings": "lib/loc/{locale}.js"
+    "GenericReactSinglePageApplicationStrings": "lib/loc/GenericReact/{locale}.js"
   }
 }

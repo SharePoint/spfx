@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot, type Root } from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
@@ -21,6 +21,7 @@ export interface I<%= componentName.pascal %>FormCustomizerProperties {
 const LOG_SOURCE: string = '<%= componentName.pascal %>FormCustomizer';
 export default class <%= componentName.pascal %>FormCustomizer
   extends BaseFormCustomizer<I<%= componentName.pascal %>FormCustomizerProperties> {
+  private _root: Root | undefined;
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method. The framework will wait
@@ -40,12 +41,14 @@ export default class <%= componentName.pascal %>FormCustomizer
         onClose: this._onClose
        } as I<%= componentName.pascal %>Props);
 
-    ReactDOM.render(<%= componentName.camel %>, this.domElement);
+    this._root ??= createRoot(this.domElement);
+    this._root.render(<%= componentName.camel %>);
   }
 
   public onDispose(): void {
     // This method should be used to free any resources that were allocated during rendering.
-    ReactDOM.unmountComponentAtNode(this.domElement);
+    this._root?.unmount();
+    this._root = undefined;
     super.onDispose();
   }
 

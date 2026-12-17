@@ -31,4 +31,4 @@ Upload `sharepoint/solution/single-page-application-generic-react.sppkg` to your
 
 ## Customize
 
-The entry point is `src/GenericReactSinglePageApplication.tsx`. Update the React component in `src/components/` and localized text in `src/loc/en-us.js` to build your application. Tests are in `src/tests/`.
+The entry point is `src/GenericReactSinglePageApplication.tsx`. Update the React component in `src/components/` and localized text in `src/loc/GenericReact/en-us.js` to build your application. Tests are in `src/tests/`.
