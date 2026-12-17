@@ -34,13 +34,13 @@ Scaffolds a new SPFx component. Templates are pulled from the [SharePoint/spfx](
 | Flag | Description |
 |------|-------------|
 | `--template NAME` | Template to use (see [Templates](#templates) below) |
-| `--library-name NAME` | npm library name for the component (e.g. `my-spfx-lib`) |
 | `--component-name NAME` | Display name of the component (e.g. `"Hello World"`) |
 
 ### Optional flags
 
 | Flag | Default | Description |
 |------|---------|-------------|
+| `--library-name NAME` | solution name | npm library name for the component (e.g. `my-spfx-lib`) |
 | `--target-dir PATH` | `./<solution-name>` | Directory to scaffold into (derived from solution name when omitted) |
 | `--solution-name NAME` | hyphen-cased component name | SharePoint solution name |
 | `--component-alias ALIAS` | same as `--component-name` | Short identifier for the component |
