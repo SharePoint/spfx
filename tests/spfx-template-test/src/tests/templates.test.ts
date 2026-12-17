@@ -197,24 +197,24 @@ const TEMPLATE_CONFIGS: ITemplateConfig[] = [
     componentDescription: 'Minimal Web Part Description'
   },
   {
-    libraryName: '@spfx-template/spa-generic-react',
-    templateName: 'spa-generic-react',
-    templatePath: `${REPO_ROOT}/templates/spa-generic-react`,
+    libraryName: '@spfx-template/single-page-application-generic-react',
+    templateName: 'single-page-application-generic-react',
+    templatePath: `${REPO_ROOT}/templates/single-page-application-generic-react`,
     localTemplatePath: TEMPLATES_DIR,
     componentName: 'Generic React',
     componentAlias: 'GenericReact',
     componentDescription: 'A generic React single-page application',
-    solutionName: 'spa-generic-react'
+    solutionName: 'single-page-application-generic-react'
   },
   {
-    libraryName: '@spfx-template/spa-generic-noframework',
-    templateName: 'spa-generic-noframework',
-    templatePath: `${REPO_ROOT}/templates/spa-generic-noframework`,
+    libraryName: '@spfx-template/single-page-application-generic-noframework',
+    templateName: 'single-page-application-generic-noframework',
+    templatePath: `${REPO_ROOT}/templates/single-page-application-generic-noframework`,
     localTemplatePath: TEMPLATES_DIR,
     componentName: 'Generic No Framework',
     componentAlias: 'GenericNoFramework',
     componentDescription: 'A generic HTML/CSS single-page application',
-    solutionName: 'spa-generic-noframework'
+    solutionName: 'single-page-application-generic-noframework'
   },
   {
     libraryName: '@spfx-template/copilot-component-minimal',
