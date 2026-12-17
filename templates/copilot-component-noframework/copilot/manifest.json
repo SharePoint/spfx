@@ -14,18 +14,18 @@
     "outline": "outline.png"
   },
   "name": {
-    "short": "<%= componentName %> Agent",
-    "full": "<%= componentName %> Agent — SPFx CopilotComponent"
+    "short": "<%- escapeJsonString(componentName) %> Agent",
+    "full": "<%- escapeJsonString(componentName) %> Agent — SPFx CopilotComponent"
   },
   "description": {
-    "short": "<%= componentDescription %>",
-    "full": "<%= componentDescription %>"
+    "short": "<%- escapeJsonString(componentDescription) %>",
+    "full": "<%- escapeJsonString(componentDescription) %>"
   },
   "accentColor": "#FFFFFF",
   "agentConnectors": [
     {
       "id": "<%= componentName.camel %>Connector",
-      "displayName": "<%= componentName %>",
+      "displayName": "<%- escapeJsonString(componentName) %>",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "{{TENANT_MCP_URL}}",

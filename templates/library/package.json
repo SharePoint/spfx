@@ -1,5 +1,5 @@
 {
-  "name": "<%= libraryName %>",
+  "name": "<%- escapeJsonString(libraryName) %>",
   "version": "0.0.1",
   "private": false,
   "engines": {

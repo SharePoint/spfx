@@ -4,7 +4,13 @@
 import * as path from 'node:path';
 import ignore from 'ignore';
 
-import { _isBinaryFile as isBinaryFile } from '@microsoft/spfx-template-api';
+import {
+  _isBinaryFile as isBinaryFile,
+  buildBuiltInContext,
+  SPFxTemplate,
+  type ISPFxBuiltInContext,
+  type TemplateOutput
+} from '@microsoft/spfx-template-api';
 import { Async, FileSystem, JsonFile, NewlineKind, Path } from '@rushstack/node-core-library';
 
 import { PROJECT_ROOT, REPO_ROOT, TEMPLATES_DIR } from './constants';
@@ -344,6 +350,15 @@ async function filterFilesIterableAsync(iterable: AsyncIterable<string>): Promis
   return result;
 }
 
+function readRenderedJson<T>(output: TemplateOutput, relativePath: string): T {
+  const contents: string | Buffer | undefined = output.read(relativePath);
+  if (contents === undefined) {
+    throw new Error(`Expected rendered JSON file: ${relativePath}`);
+  }
+
+  return JsonFile.parseString(contents.toString());
+}
+
 describe('SPFx Template Scaffolding', () => {
   // Increase timeout for scaffolding operations
   jest.setTimeout(120000);
@@ -351,6 +366,155 @@ describe('SPFx Template Scaffolding', () => {
   beforeAll(async () => {
     await FileSystem.ensureFolderAsync(TEMP_OUTPUT_DIR);
   });
+
+  it.each(TEMPLATE_CONFIGS.filter(({ templateName }) => templateName !== 'test'))(
+    'preserves JSON-sensitive parameters in $templateName',
+    async ({ templateName }) => {
+      const template: SPFxTemplate = await SPFxTemplate.fromFolderAsync(`${TEMPLATES_DIR}/${templateName}`);
+      const description: string =
+        'A "quoted" description\r\nwith <markup> & an apostrophe\' and a backslash \\ and a tab\t.';
+      const componentName: string = 'A "quoted" component & <markup>\nwith \\ and a tab\t';
+      const componentAlias: string = 'An "alias" & <markup>\\with\nlines';
+      const libraryName: string = 'a-"quoted"-library\\with & <markup>';
+      const context: ISPFxBuiltInContext = buildBuiltInContext(
+        {
+          componentName,
+          componentAlias,
+          componentDescription: description,
+          libraryName,
+          solutionName: 'json-parameters',
+          spfxVersion: template.spfxVersion
+        },
+        { ciMode: true }
+      );
+      const output: TemplateOutput = await template.renderAsync({ ...context });
+      for (const [relativePath] of output.files) {
+        if (relativePath.endsWith('.json')) {
+          readRenderedJson<unknown>(output, relativePath);
+        }
+      }
+
+      const packageJson: { name: string } = readRenderedJson(output, 'package.json');
+      const solution: {
+        solution: {
+          metadata: { shortDescription: { default: string }; longDescription: { default: string } };
+        };
+      } = readRenderedJson(output, 'config/package-solution.json');
+      expect(packageJson.name).toBe(libraryName);
+      expect(solution.solution.metadata.shortDescription.default).toBe(description);
+      expect(solution.solution.metadata.longDescription.default).toBe(description);
+
+      if (template.category === 'copilot') {
+        const manifest: { agentConnectors: { displayName: string }[] } = readRenderedJson(
+          output,
+          'copilot/manifest.json'
+        );
+        expect(manifest.agentConnectors[0]?.displayName).toBe(componentName);
+      }
+
+      if (template.category === 'ace' || templateName === 'library') {
+        const localizationPath: string | undefined = [...output.files.keys()].find((relativePath) =>
+          relativePath.endsWith('loc/en-us.js')
+        );
+        const localization: string | Buffer | undefined = localizationPath
+          ? output.read(localizationPath)
+          : undefined;
+        const match: RegExpMatchArray | null | undefined = localization
+          ?.toString()
+          .match(/PropertyPaneDescription:\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')/);
+        const escapedDescription: string | undefined = match?.[1] ?? match?.[2];
+        if (escapedDescription === undefined) {
+          throw new Error(`Expected escaped localized description in ${templateName}`);
+        }
+
+        expect(JsonFile.parseString(`"${escapedDescription}"`)).toBe(description);
+      }
+    }
+  );
+
+  it('preserves raw names and aliases in web part manifests', async () => {
+    const template: SPFxTemplate = await SPFxTemplate.fromFolderAsync(`${TEMPLATES_DIR}/webpart-minimal`);
+    const componentName: string = 'A "name" & <markup>\nwith \\';
+    const componentAlias: string = 'An "alias" & <markup>\nwith \\';
+    const context: ISPFxBuiltInContext = buildBuiltInContext(
+      { componentName, componentAlias, libraryName: 'example', spfxVersion: template.spfxVersion },
+      { ciMode: true }
+    );
+    const output: TemplateOutput = await template.renderAsync({ ...context });
+    const manifestPath: string | undefined = [...output.files.keys()].find((relativePath) =>
+      relativePath.endsWith('.manifest.json')
+    );
+    if (manifestPath === undefined) {
+      throw new Error('Expected rendered web part manifest');
+    }
+
+    const manifest: { alias: string; preconfiguredEntries: { title: { default: string } }[] } =
+      readRenderedJson(output, manifestPath);
+    expect(manifest.alias).toBe(`${componentAlias}WebPart`);
+    expect(manifest.preconfiguredEntries[0]?.title.default).toBe(`${componentName} Web Part`);
+  });
+
+  it.each(['copilot-component-minimal', 'copilot-component-noframework', 'copilot-component-react'])(
+    'preserves descriptions containing JSON-sensitive characters in %s',
+    async (templateName) => {
+      const template: SPFxTemplate = await SPFxTemplate.fromFolderAsync(`${TEMPLATES_DIR}/${templateName}`);
+      const description: string =
+        'A "quoted" description\r\nwith <markup> & an apostrophe\' and a backslash \\ and a tab\t.';
+      const context: ISPFxBuiltInContext = buildBuiltInContext(
+        {
+          componentName: 'Example',
+          componentDescription: description,
+          libraryName: 'example',
+          spfxVersion: template.spfxVersion
+        },
+        { ciMode: true }
+      );
+      const output: TemplateOutput = await template.renderAsync({ ...context });
+
+      function readJsonText(relativePath: string): string {
+        const content: string | Buffer | undefined = output.read(relativePath);
+        if (content === undefined) {
+          throw new Error(`Expected rendered JSON file: ${relativePath}`);
+        }
+
+        return content.toString();
+      }
+
+      const manifest: { description: { short: string; full: string } } = JsonFile.parseString(
+        readJsonText('copilot/manifest.json')
+      );
+      const plugin: Record<'description_for_human' | 'description_for_model', string> = JsonFile.parseString(
+        readJsonText('copilot/ai-plugin.json')
+      );
+      const declarativeAgent: { description: string } = JsonFile.parseString(
+        readJsonText('copilot/declarativeAgent.json')
+      );
+      const copilotAgent: { agents: { description: { default: string } }[] } = JsonFile.parseString(
+        readJsonText('config/copilot-agent.json')
+      );
+      const solution: {
+        solution: {
+          metadata: { shortDescription: { default: string }; longDescription: { default: string } };
+        };
+      } = JsonFile.parseString(readJsonText('config/package-solution.json'));
+      const componentManifest: { tools: { description: { default: string } }[] } = JsonFile.parseString(
+        readJsonText('src/example-copilot-component.manifest.json')
+      );
+      for (const renderedDescription of [
+        manifest.description.short,
+        manifest.description.full,
+        plugin.description_for_human,
+        plugin.description_for_model,
+        declarativeAgent.description,
+        copilotAgent.agents[0]?.description.default,
+        solution.solution.metadata.shortDescription.default,
+        solution.solution.metadata.longDescription.default,
+        componentManifest.tools[0]?.description.default
+      ]) {
+        expect(renderedDescription).toBe(description);
+      }
+    }
+  );
 
   // Create a test for each template configuration
   describe('Template scaffolding and comparison', () => {
