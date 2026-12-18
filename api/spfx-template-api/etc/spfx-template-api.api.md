@@ -353,6 +353,9 @@ export function tryReadPackageManagerFromPackageJsonEnginesAsync(targetDir: stri
 export const VALID_PACKAGE_MANAGERS: readonly ["npm", "pnpm", "yarn"];
 
 // @public
+export function validateBuiltInContextInputs(inputs: Pick<ISPFxBuiltInContextInputs, 'componentName' | 'libraryName' | 'solutionName'>): void;
+
+// @public
 export function writePackageManagerToPackageJsonEnginesAsync(packageManager: PackageManager, targetDir: string, terminal: ITerminal): Promise<void>;
 
 ```

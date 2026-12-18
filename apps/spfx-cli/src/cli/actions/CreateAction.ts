@@ -20,6 +20,7 @@ import {
   SPFxScaffoldLog,
   type TemplateOutput,
   buildBuiltInContext,
+  validateBuiltInContextInputs,
   type ISPFxBuiltInContext,
   toHyphenCase,
   type PackageManager,
@@ -27,7 +28,6 @@ import {
   writePackageManagerToPackageJsonEnginesAsync
 } from '@microsoft/spfx-template-api';
 
-import { SOLUTION_NAME_PATTERN } from '../../utilities/validation';
 import { SPFxActionBase } from './SPFxActionBase';
 import packageJson from '../../../package.json';
 
@@ -133,14 +133,15 @@ export class CreateAction extends SPFxActionBase {
       }
 
       const rawSolutionName: string | undefined = this._solutionNameParameter.value?.trim();
-      if (rawSolutionName !== undefined && !SOLUTION_NAME_PATTERN.test(rawSolutionName)) {
-        throw new Error(
-          `Invalid solution name: "${rawSolutionName}". Must contain only alphanumeric characters, hyphens, and underscores.`
-        );
-      }
       // Compute a preliminary hyphen-case solution name for targetDir before the
       // template is loaded. buildBuiltInContext will produce the same value.
       const solutionName: string = rawSolutionName || toHyphenCase(componentName);
+      const libraryName: string = this._libraryNameParameter.value ?? solutionName;
+      validateBuiltInContextInputs({
+        componentName,
+        solutionName: rawSolutionName ?? solutionName,
+        libraryName
+      });
 
       const rawTargetDir: string | undefined = this._targetDirParameter.value?.trim();
       const targetDir: string =
@@ -213,7 +214,7 @@ export class CreateAction extends SPFxActionBase {
       const builtInContext: ISPFxBuiltInContext = buildBuiltInContext(
         {
           componentName,
-          libraryName: this._libraryNameParameter.value || solutionName,
+          libraryName,
           spfxVersion: template.spfxVersion,
           solutionName: rawSolutionName || undefined,
           componentAlias: this._componentAliasParameter.value?.trim() || undefined,

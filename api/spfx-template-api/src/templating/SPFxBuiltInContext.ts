@@ -2,9 +2,13 @@
 // See LICENSE in the project root for license information.
 
 import { randomUUID } from 'node:crypto';
+import { isBuiltin } from 'node:module';
 
-import { kebabCase } from 'lodash';
+import { parse, type Pattern } from 'acorn';
+import { camelCase, kebabCase } from 'lodash';
 import { v5 as uuidv5 } from 'uuid';
+
+import { PackageName } from '@rushstack/node-core-library';
 
 /**
  * Raw CLI inputs used to compute the built-in template context.
@@ -103,6 +107,65 @@ const CI_NAMESPACE: string = '035a23a9-8c9e-569b-ae00-7ff2e4c82fb0';
 // real GUID in generated output.
 const CI_SOLUTION_ID: string = '22222222-2222-2222-2222-222222222222';
 
+function _isValidComponentIdentifier(identifier: string): boolean {
+  try {
+    // Module parsing applies keyword and strict-mode binding restrictions.
+    const { body } = parse(`let ${identifier};`, { ecmaVersion: 'latest', sourceType: 'module' });
+    const [statement] = body;
+    if (body.length !== 1 || statement?.type !== 'VariableDeclaration') {
+      return false;
+    }
+
+    const { declarations } = statement;
+    const binding: Pattern | undefined = declarations[0]?.id;
+    return declarations.length === 1 && binding?.type === 'Identifier' && binding.name === identifier;
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return false;
+    }
+
+    throw error;
+  }
+}
+
+/**
+ * Validates the names used by built-in template variables.
+ *
+ * @public
+ */
+export function validateBuiltInContextInputs(
+  inputs: Pick<ISPFxBuiltInContextInputs, 'componentName' | 'libraryName' | 'solutionName'>
+): void {
+  const { componentName, libraryName, solutionName = toHyphenCase(componentName) } = inputs;
+  if (!_isValidComponentIdentifier(camelCase(componentName))) {
+    throw new Error(
+      'Invalid component name. Its camel-case form must be a valid, non-reserved TypeScript identifier.'
+    );
+  }
+
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9-_]*$/.test(solutionName)) {
+    throw new Error(
+      `Invalid solution name: "${solutionName}". Must contain only alphanumeric characters, hyphens, and underscores, and start with an alphanumeric character.`
+    );
+  }
+
+  const { scope, error } = PackageName.tryParse(libraryName);
+  // node-core-library 5.25.0 skips the scope's final character (microsoft/rushstack#6223).
+  const isValidScope: boolean = !scope || PackageName.isValidName(scope.slice(1));
+  if (
+    error ||
+    !isValidScope ||
+    libraryName !== libraryName.toLowerCase() ||
+    isBuiltin(libraryName) ||
+    libraryName === 'node_modules' ||
+    libraryName === 'favicon.ico'
+  ) {
+    throw new Error(
+      `Invalid library name: "${libraryName}". Use a lowercase npm package name compatible with Rush naming rules, of at most 214 characters, for example "example" or "@contoso/example".`
+    );
+  }
+}
+
 /**
  * Computes the full set of built-in context variables from the raw CLI inputs.
  *
@@ -116,6 +179,7 @@ export function buildBuiltInContext(
   inputs: ISPFxBuiltInContextInputs,
   options?: IBuildBuiltInContextOptions
 ): ISPFxBuiltInContext {
+  validateBuiltInContextInputs(inputs);
   const {
     componentName,
     libraryName,

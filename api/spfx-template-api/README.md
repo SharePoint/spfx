@@ -50,6 +50,16 @@ const writer = new SPFxTemplateWriter();
 await writer.writeAsync(templateFs, '/path/to/output');
 ```
 
+`buildBuiltInContext` validates the library name as a new npm package name, the solution name as a
+folder name, and the component name's camel-case form as a non-reserved TypeScript identifier.
+It throws for invalid inputs. Use `validateBuiltInContextInputs` to validate these names separately.
+Library and scope names follow Rush's `PackageName` rules: only lowercase letters, digits, periods,
+underscores, and hyphens are allowed, and neither part may start with a period or underscore.
+Scoped names and leading hyphens are supported (for example, `@contoso/example` and `-example`).
+Node.js built-in module names, `node_modules`, and `favicon.ico` cannot be used as unscoped names.
+Component identifiers are checked against JavaScript
+keywords and strict-mode module binding restrictions, including `await`, `eval`, and `arguments`.
+
 ---
 
 ## Template sources
@@ -196,6 +206,7 @@ New solutions receive the template's setting.
 | `SPFX_TEMPLATE_CATEGORIES` | Array of all valid category values (useful for validation/iteration) |
 | `ENGINE_VERSION` | Semver string identifying the installed engine version (matches `package.json` version) |
 | `buildBuiltInContext` | Computes the 10 built-in context variables from raw CLI inputs (UUIDs, solution name, badge URL, etc.) |
+| `validateBuiltInContextInputs` | Validates component, solution, and npm library names before building a context |
 | `ISPFxBuiltInContextInputs` | Input interface for `buildBuiltInContext` |
 | `ISPFxBuiltInContext` | Output interface — the 10 built-in variables every template receives |
 | `IBuildBuiltInContextOptions` | Options for `buildBuiltInContext` (e.g. `ciMode`) |
