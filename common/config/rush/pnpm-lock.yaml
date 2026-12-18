@@ -1283,6 +1283,9 @@ importers:
       eslint:
         specifier: 9.37.0
         version: 9.37.0
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
 
   ../../tools/repo-toolbox:
     dependencies:

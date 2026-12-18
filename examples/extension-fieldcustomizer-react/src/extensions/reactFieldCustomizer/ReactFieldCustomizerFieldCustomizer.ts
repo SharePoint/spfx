@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import * as ReactDOM from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
@@ -25,7 +25,7 @@ const LOG_SOURCE: string = 'ReactFieldCustomizerFieldCustomizer';
 export default class ReactFieldCustomizerFieldCustomizer
   extends BaseFieldCustomizer<IReactFieldCustomizerFieldCustomizerProperties> {
 
-  private readonly _roots: Map<HTMLElement, Root> = new Map<HTMLElement, Root>();
+  private readonly _roots: Map<HTMLElement, ReactDOM.Root> = new Map<HTMLElement, ReactDOM.Root>();
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method.  The framework will wait
@@ -41,16 +41,16 @@ export default class ReactFieldCustomizerFieldCustomizer
     const { domElement, fieldValue } = event;
     const text: string = `${this.properties.sampleText}: ${fieldValue}`;
 
-    const reactFieldCustomizer: React.ReactElement<IReactFieldCustomizerProps> =
+    const element: React.ReactElement<IReactFieldCustomizerProps> =
       React.createElement(ReactFieldCustomizer, { text } as IReactFieldCustomizerProps);
 
-    let root: Root | undefined = this._roots.get(domElement);
+    let root: ReactDOM.Root | undefined = this._roots.get(domElement);
     if (!root) {
-      root = createRoot(domElement);
+      root = ReactDOM.createRoot(domElement);
       this._roots.set(domElement, root);
     }
 
-    root.render(reactFieldCustomizer);
+    root.render(element);
   }
 
   public onDisposeCell(event: IFieldCustomizerCellEventParameters): void {

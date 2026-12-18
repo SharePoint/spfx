@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import * as ReactDOM from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
@@ -22,7 +22,7 @@ const LOG_SOURCE: string = '<%= componentName.pascal %>FormCustomizer';
 export default class <%= componentName.pascal %>FormCustomizer
   extends BaseFormCustomizer<I<%= componentName.pascal %>FormCustomizerProperties> {
 
-  private _root: Root | undefined;
+  private _root: ReactDOM.Root | undefined;
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method. The framework will wait
@@ -42,7 +42,7 @@ export default class <%= componentName.pascal %>FormCustomizer
         onClose: this._onClose
        } as I<%= componentName.pascal %>Props);
 
-    this._root ??= createRoot(this.domElement);
+    this._root ??= ReactDOM.createRoot(this.domElement);
     this._root.render(<%= componentName.camel %>);
   }
 

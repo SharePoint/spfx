@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import * as ReactDOM from 'react-dom/client';
 
 import { BaseCopilotComponent } from '@microsoft/sp-copilot-component';
 import type { SPCopilotDisplayMode } from '@microsoft/sp-copilot-component';
@@ -28,7 +28,7 @@ export default class SampleCopilotComponent extends BaseCopilotComponent<ISample
   private _userDisplayName: string = '';
   private _siteTitle: string = '';
   private _siteUrl: string = '';
-  private _root: Root | undefined;
+  private _root: ReactDOM.Root | undefined;
 
   protected override async onInit(): Promise<void> {
     this._siteUrl = this.context.pageContext.web.absoluteUrl;
@@ -75,7 +75,7 @@ export default class SampleCopilotComponent extends BaseCopilotComponent<ISample
       strings
     };
 
-    this._root ??= createRoot(this.context.domElement);
+    this._root ??= ReactDOM.createRoot(this.context.domElement);
     this._root.render(React.createElement(Sample, props));
   }
 

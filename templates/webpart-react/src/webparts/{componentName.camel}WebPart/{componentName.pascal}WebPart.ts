@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import * as ReactDOM from 'react-dom/client';
 import { Version } from '@microsoft/sp-core-library';
 import {
   type IPropertyPaneConfiguration,
@@ -20,7 +20,7 @@ export default class <%= componentName.pascal %>WebPart extends BaseClientSideWe
 
   private _isDarkTheme: boolean = false;
   private _environmentMessage: string = '';
-  private _root: Root | undefined;
+  private _root: ReactDOM.Root | undefined;
 
   public render(): void {
     const element: React.ReactElement<I<%= componentName.pascal %>Props> = React.createElement(
@@ -33,7 +33,7 @@ export default class <%= componentName.pascal %>WebPart extends BaseClientSideWe
       }
     );
 
-    this._root ??= createRoot(this.domElement);
+    this._root ??= ReactDOM.createRoot(this.domElement);
     this._root.render(element);
   }
 

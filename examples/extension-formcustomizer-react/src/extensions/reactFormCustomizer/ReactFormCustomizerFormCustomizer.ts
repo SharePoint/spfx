@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import * as ReactDOM from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
@@ -22,7 +22,7 @@ const LOG_SOURCE: string = 'ReactFormCustomizerFormCustomizer';
 export default class ReactFormCustomizerFormCustomizer
   extends BaseFormCustomizer<IReactFormCustomizerFormCustomizerProperties> {
 
-  private _root: Root | undefined;
+  private _root: ReactDOM.Root | undefined;
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method. The framework will wait
@@ -42,7 +42,7 @@ export default class ReactFormCustomizerFormCustomizer
         onClose: this._onClose
        } as IReactFormCustomizerProps);
 
-    this._root ??= createRoot(this.domElement);
+    this._root ??= ReactDOM.createRoot(this.domElement);
     this._root.render(reactFormCustomizer);
   }
 

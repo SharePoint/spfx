@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import * as ReactDOM from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
@@ -25,7 +25,7 @@ const LOG_SOURCE: string = '<%= componentName.pascal %>FieldCustomizer';
 export default class <%= componentName.pascal %>FieldCustomizer
   extends BaseFieldCustomizer<I<%= componentName.pascal %>FieldCustomizerProperties> {
 
-  private readonly _roots: Map<HTMLElement, Root> = new Map<HTMLElement, Root>();
+  private readonly _roots: Map<HTMLElement, ReactDOM.Root> = new Map<HTMLElement, ReactDOM.Root>();
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method.  The framework will wait
@@ -41,16 +41,16 @@ export default class <%= componentName.pascal %>FieldCustomizer
     const { domElement, fieldValue } = event;
     const text: string = `${this.properties.sampleText}: ${fieldValue}`;
 
-    const <%= componentName.camel %>: React.ReactElement<I<%= componentName.pascal %>Props> =
+    const element: React.ReactElement<I<%= componentName.pascal %>Props> =
       React.createElement(<%= componentName.pascal %>, { text } as I<%= componentName.pascal %>Props);
 
-    let root: Root | undefined = this._roots.get(domElement);
+    let root: ReactDOM.Root | undefined = this._roots.get(domElement);
     if (!root) {
-      root = createRoot(domElement);
+      root = ReactDOM.createRoot(domElement);
       this._roots.set(domElement, root);
     }
 
-    root.render(<%= componentName.camel %>);
+    root.render(element);
   }
 
   public onDisposeCell(event: IFieldCustomizerCellEventParameters): void {
