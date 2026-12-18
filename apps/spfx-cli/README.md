@@ -193,6 +193,12 @@ does not add templates to `version/next`; the catalog must be updated separately
 | `copilot-component-noframework` | No-framework Copilot Component (HTML/CSS) with theming and localization |
 | `copilot-component-react` | React-based Copilot Component using Fluent UI, Microsoft Graph, and SharePoint REST |
 
+When you re-scaffold or add a component, `spfx create` keeps your existing
+`solution.copilotComponentExposure` selection in `config/package-solution.json`.
+If you omitted the setting (legacy Agent-only), it stays omitted even when the
+template supplies a default for new solutions. Existing Copilot manifests,
+discovery settings and manual skills are preserved.
+
 ### Other
 
 | Name | Description |

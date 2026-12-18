@@ -1,5 +1,545 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`Multi-component scaffolding should preserve Agent only and authored Copilot assets through re-scaffolding and component-add: stdout 1`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve Agent only and authored Copilot assets through re-scaffolding and component-add: stdout 2`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve Agent only and authored Copilot assets through re-scaffolding and component-add: stdout 3`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/SecondCopilotComponent.ts[default]
+[green]  src/SecondProperties.ts[default]
+[green]  src/second-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve Connector only and authored Copilot assets through re-scaffolding and component-add: stdout 1`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve Connector only and authored Copilot assets through re-scaffolding and component-add: stdout 2`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve Connector only and authored Copilot assets through re-scaffolding and component-add: stdout 3`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/SecondCopilotComponent.ts[default]
+[green]  src/SecondProperties.ts[default]
+[green]  src/second-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve both and authored Copilot assets through re-scaffolding and component-add: stdout 1`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve both and authored Copilot assets through re-scaffolding and component-add: stdout 2`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve both and authored Copilot assets through re-scaffolding and component-add: stdout 3`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/SecondCopilotComponent.ts[default]
+[green]  src/SecondProperties.ts[default]
+[green]  src/second-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve legacy omission and authored Copilot assets through re-scaffolding and component-add: stdout 1`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve legacy omission and authored Copilot assets through re-scaffolding and component-add: stdout 2`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve legacy omission and authored Copilot assets through re-scaffolding and component-add: stdout 3`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/SecondCopilotComponent.ts[default]
+[green]  src/SecondProperties.ts[default]
+[green]  src/second-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve reversed both and authored Copilot assets through re-scaffolding and component-add: stdout 1`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve reversed both and authored Copilot assets through re-scaffolding and component-add: stdout 2`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/FirstCopilotComponent.ts[default]
+[green]  src/FirstProperties.ts[default]
+[green]  src/first-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
+exports[`Multi-component scaffolding should preserve reversed both and authored Copilot assets through re-scaffolding and component-add: stdout 3`] = `
+"Adding local template source: <LOCAL_TEMPLATE_PATH>
+Found 1 template:
+
+[gray]┌───────────────────────────[default][gray]┬──────────[default][gray]┬──────────────────────────────────────────────────────────────[default][gray]┬─────────[default][gray]┬──────────────[default][gray]┬───────┐[default]
+[gray]│[default][red] Name                      [default][gray]│[default][red] Category [default][gray]│[default][red] Description                                                  [default][gray]│[default][red] Version [default][gray]│[default][red] SPFx Version [default][gray]│[default][red] Files [default][gray]│[default]
+[gray]├───────────────────────────[default][gray]┼──────────[default][gray]┼──────────────────────────────────────────────────────────────[default][gray]┼─────────[default][gray]┼──────────────[default][gray]┼───────┤[default]
+[gray]│[default] copilot-component-minimal [gray]│[default] copilot  [gray]│[default] A minimal Copilot Component template (no framework) for SPFx [gray]│[default] 0.0.1   [gray]│[default] 1.24.2       [gray]│[default] 20    [gray]│[default]
+[gray]└───────────────────────────[default][gray]┴──────────[default][gray]┴──────────────────────────────────────────────────────────────[default][gray]┴─────────[default][gray]┴──────────────[default][gray]┴───────┘[default]
+targetDir: <TARGET_DIR>
+
+[cyan]The following files will be generated:[default]
+[green]  .eslintrc.js[default]
+[green]  .gitignore[default]
+[green]  .npmignore[default]
+[green]  README.md[default]
+[green]  config/config.json[default]
+[green]  config/copilot-agent.json[default]
+[green]  config/package-solution.json[default]
+[green]  config/rig.json[default]
+[green]  config/serve.json[default]
+[green]  copilot/ai-plugin.json[default]
+[green]  copilot/color.png[default]
+[green]  copilot/declarativeAgent.json[default]
+[green]  copilot/instruction.txt[default]
+[green]  copilot/manifest.json[default]
+[green]  copilot/outline.png[default]
+[green]  package.json[default]
+[green]  src/SecondCopilotComponent.ts[default]
+[green]  src/SecondProperties.ts[default]
+[green]  src/second-copilot-component.manifest.json[default]
+[green]  tsconfig.json[default]
+
+"
+`;
+
 exports[`Multi-component scaffolding should scaffold webpart-minimal then extension-application-customizer into same directory: merged config/config.json 1`] = `
 Object {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",

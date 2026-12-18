@@ -155,6 +155,11 @@ The writer uses these helpers internally. You can also import them directly for 
 | `PackageSolutionJsonMergeHelper` | `config/package-solution.json` |
 | `ServeJsonMergeHelper` | `config/serve.json` |
 
+`PackageSolutionJsonMergeHelper` preserves `solution.copilotComponentExposure` exactly,
+including an omitted setting (legacy Agent-only). For example, adding a component from a
+template that specifies `["Connector", "Agent"]` won't enable Connector on a legacy solution.
+New solutions receive the template's setting.
+
 ---
 
 ## API reference
