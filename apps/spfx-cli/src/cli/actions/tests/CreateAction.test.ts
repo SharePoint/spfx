@@ -620,16 +620,19 @@ describe('CreateAction', () => {
       }
     );
 
-    it.each(['example', '@contoso/example'])('preserves valid library name %s', async (libraryName) => {
-      await executeCreateAsync(
-        ['--library-name', libraryName],
-        ['--template', 'webpart-minimal', '--component-name', 'Example']
-      );
-      expect(mockTemplate.renderAsync).toHaveBeenCalledWith(
-        expect.objectContaining({ libraryName }),
-        expect.anything()
-      );
-    });
+    it.each(['example', '-example', '@contoso/example'])(
+      'preserves valid library name %s',
+      async (libraryName) => {
+        await executeCreateAsync(
+          [`--library-name=${libraryName}`],
+          ['--template', 'webpart-minimal', '--component-name', 'Example']
+        );
+        expect(mockTemplate.renderAsync).toHaveBeenCalledWith(
+          expect.objectContaining({ libraryName }),
+          expect.anything()
+        );
+      }
+    );
 
     it('validates the solution-name fallback as an npm name', async () => {
       await expect(

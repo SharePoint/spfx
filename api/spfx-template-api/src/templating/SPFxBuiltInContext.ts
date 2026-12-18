@@ -2,10 +2,11 @@
 // See LICENSE in the project root for license information.
 
 import { randomUUID } from 'node:crypto';
-import { builtinModules } from 'node:module';
 
+import { isIdentifierName, isKeyword, isStrictBindReservedWord } from '@babel/helper-validator-identifier';
 import { camelCase, kebabCase } from 'lodash';
 import { v5 as uuidv5 } from 'uuid';
+import validatePackageName from 'validate-npm-package-name';
 
 /**
  * Raw CLI inputs used to compute the built-in template context.
@@ -104,59 +105,6 @@ const CI_NAMESPACE: string = '035a23a9-8c9e-569b-ae00-7ff2e4c82fb0';
 // real GUID in generated output.
 const CI_SOLUTION_ID: string = '22222222-2222-2222-2222-222222222222';
 
-const RESERVED_IDENTIFIERS: ReadonlySet<string> = new Set([
-  'arguments',
-  'await',
-  'break',
-  'case',
-  'catch',
-  'class',
-  'const',
-  'continue',
-  'debugger',
-  'default',
-  'delete',
-  'do',
-  'else',
-  'enum',
-  'eval',
-  'export',
-  'extends',
-  'false',
-  'finally',
-  'for',
-  'function',
-  'if',
-  'implements',
-  'import',
-  'in',
-  'instanceof',
-  'interface',
-  'let',
-  'new',
-  'null',
-  'package',
-  'private',
-  'protected',
-  'public',
-  'return',
-  'static',
-  'super',
-  'switch',
-  'this',
-  'throw',
-  'true',
-  'try',
-  'typeof',
-  'var',
-  'void',
-  'while',
-  'with',
-  'yield'
-]);
-
-const RESERVED_PACKAGE_NAMES: ReadonlySet<string> = new Set([...builtinModules, 'node_modules', 'favicon.ico']);
-
 /**
  * Validates the names used by built-in template variables.
  *
@@ -168,11 +116,12 @@ export function validateBuiltInContextInputs(
   const { componentName, libraryName, solutionName = toHyphenCase(componentName) } = inputs;
   const componentIdentifier: string = camelCase(componentName);
   if (
-    !/^[\p{ID_Start}_$][\p{ID_Continue}$\u200c\u200d]*$/u.test(componentIdentifier) ||
-    RESERVED_IDENTIFIERS.has(componentIdentifier)
+    !isIdentifierName(componentIdentifier) ||
+    isKeyword(componentIdentifier) ||
+    isStrictBindReservedWord(componentIdentifier, true)
   ) {
     throw new Error(
-      'Invalid component name. Its camel-case form must be a non-reserved TypeScript identifier starting with a letter.'
+      'Invalid component name. Its camel-case form must be a valid, non-reserved TypeScript identifier.'
     );
   }
 
@@ -182,11 +131,7 @@ export function validateBuiltInContextInputs(
     );
   }
 
-  if (
-    libraryName.length > 214 ||
-    RESERVED_PACKAGE_NAMES.has(libraryName) ||
-    !/^(?:[a-z0-9][a-z0-9._-]*|@[a-z0-9._~!'()*-]+\/[a-z0-9_-][a-z0-9._-]*)$/.test(libraryName)
-  ) {
+  if (!validatePackageName(libraryName).validForNewPackages) {
     throw new Error(
       `Invalid library name: "${libraryName}". Use a valid lowercase npm package name of at most 214 characters, for example "example" or "@contoso/example".`
     );

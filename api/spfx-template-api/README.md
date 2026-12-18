@@ -53,6 +53,9 @@ await writer.writeAsync(templateFs, '/path/to/output');
 `buildBuiltInContext` validates the library name as a new npm package name, the solution name as a
 folder name, and the component name's camel-case form as a non-reserved TypeScript identifier.
 It throws for invalid inputs. Use `validateBuiltInContextInputs` to validate these names separately.
+Library names follow npm's rules for new packages, including scoped names and leading hyphens
+(for example, `@contoso/example` and `-example`). Component identifiers are checked against JavaScript
+keywords and strict-mode module binding restrictions, including `await`, `eval`, and `arguments`.
 
 ---
 
