@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as ReactDom from 'react-dom';
+import * as ReactDOM from 'react-dom/client';
 import { Version } from '@microsoft/sp-core-library';
 import {
   type IPropertyPaneConfiguration,
@@ -20,6 +20,7 @@ export default class MinimalWebPart extends BaseClientSideWebPart<IMinimalWebPar
 
   private _isDarkTheme: boolean = false;
   private _environmentMessage: string = '';
+  private _root: ReactDOM.Root | undefined;
 
   public render(): void {
     const element: React.ReactElement<IMinimalProps> = React.createElement(
@@ -32,7 +33,8 @@ export default class MinimalWebPart extends BaseClientSideWebPart<IMinimalWebPar
       }
     );
 
-    ReactDom.render(element, this.domElement);
+    this._root ??= ReactDOM.createRoot(this.domElement);
+    this._root.render(element);
   }
 
   protected onInit(): Promise<void> {
@@ -103,7 +105,8 @@ export default class MinimalWebPart extends BaseClientSideWebPart<IMinimalWebPar
   }
 
   protected onDispose(): void {
-    ReactDom.unmountComponentAtNode(this.domElement);
+    this._root?.unmount();
+    this._root = undefined;
   }
 
   protected get dataVersion(): Version {
