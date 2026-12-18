@@ -17,6 +17,59 @@ const DEFAULT_INPUTS: ISPFxBuiltInContextInputs = {
 };
 
 describe(buildBuiltInContext.name, () => {
+  describe('input validation', () => {
+    it.each(['example', '@contoso/example', '@scope/_example', 'a'.repeat(214)])(
+      'preserves valid npm name %s',
+      (libraryName) => {
+        expect(buildBuiltInContext({ ...DEFAULT_INPUTS, libraryName }).libraryName).toBe(libraryName);
+      }
+    );
+
+    it.each([
+      'Invalid Library Name',
+      '@scope/',
+      '../example',
+      '',
+      'node_modules',
+      'http',
+      '@scope/.example',
+      'a'.repeat(215)
+    ])(
+      'rejects invalid npm name %j',
+      (libraryName) => {
+        expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, libraryName })).toThrow('Invalid library name');
+      }
+    );
+
+    it.each(['123 Example', '!!!', 'class'])('rejects invalid component identifier %s', (componentName) => {
+      expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, componentName })).toThrow('Invalid component name');
+    });
+
+    it.each(['my-solution', 'mySolution', 'solution123', 'my_solution_name', 'a', 'Z', '9'])(
+      'accepts solution name %s',
+      (solutionName) => {
+        expect(buildBuiltInContext({ ...DEFAULT_INPUTS, solutionName }).solution_name).toBe(solutionName);
+      }
+    );
+
+    it.each([
+      '-my-solution',
+      '_my-solution',
+      'my solution',
+      ' my-solution',
+      'my@solution',
+      'my.solution',
+      'my/solution',
+      'my!solution',
+      ''
+    ])(
+      'rejects solution name %j',
+      (solutionName) => {
+        expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, solutionName })).toThrow('Invalid solution name');
+      }
+    );
+  });
+
   describe('solution_name derivation', () => {
     it('should derive hyphen-case from componentName when solutionName is not provided', () => {
       const ctx: ISPFxBuiltInContext = buildBuiltInContext(DEFAULT_INPUTS);

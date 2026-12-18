@@ -34,7 +34,7 @@ Scaffolds a new SPFx component. Templates are pulled from the [SharePoint/spfx](
 | Flag | Description |
 |------|-------------|
 | `--template NAME` | Template to use (see [Templates](#templates) below) |
-| `--component-name NAME` | Display name of the component (e.g. `"Hello World"`) |
+| `--component-name NAME` | Display name of the component (e.g. `"Hello World"`); its camel-case form must be a valid, non-reserved TypeScript identifier |
 
 ### Optional flags
 
@@ -42,7 +42,7 @@ Scaffolds a new SPFx component. Templates are pulled from the [SharePoint/spfx](
 |------|---------|-------------|
 | `--target-dir PATH` | `./<solution-name>` | Directory to scaffold into (derived from solution name when omitted) |
 | `--solution-name NAME` | hyphen-cased component name | SharePoint solution name |
-| `--library-name NAME` | solution name | npm library name for the component (e.g. `my-spfx-lib`) |
+| `--library-name NAME` | solution name | Valid npm package name (e.g. `my-spfx-lib` or `@contoso/example`); the default must also be valid |
 | `--component-alias ALIAS` | same as `--component-name` | Short identifier for the component |
 | `--component-description TEXT` | `"<name> description"` | Component description string |
 | `--spfx-version VERSION` | `version/next` for the official single-page application templates; otherwise `version/latest` | SPFx version to use; resolves to the `version/<VERSION>` branch (e.g. `1.22`, `1.23-rc.0`). Overrides any branch in `--template-url`. |

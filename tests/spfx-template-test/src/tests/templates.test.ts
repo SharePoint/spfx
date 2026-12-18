@@ -381,13 +381,13 @@ describe('SPFx Template Scaffolding', () => {
           componentName,
           componentAlias,
           componentDescription: description,
-          libraryName,
+          libraryName: 'example',
           solutionName: 'json-parameters',
           spfxVersion: template.spfxVersion
         },
         { ciMode: true }
       );
-      const output: TemplateOutput = await template.renderAsync({ ...context });
+      const output: TemplateOutput = await template.renderAsync({ ...context, libraryName });
       for (const [relativePath] of output.files) {
         if (relativePath.endsWith('.json')) {
           readRenderedJson<unknown>(output, relativePath);

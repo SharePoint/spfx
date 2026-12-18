@@ -24,6 +24,7 @@ export {
   type IBuildBuiltInContextOptions,
   BUILT_IN_PARAMETER_NAMES,
   buildBuiltInContext,
+  validateBuiltInContextInputs,
   toHyphenCase,
   ENGINE_VERSION
 } from './templating/index';

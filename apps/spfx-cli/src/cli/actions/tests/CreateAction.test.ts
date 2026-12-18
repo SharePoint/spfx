@@ -10,6 +10,7 @@ jest.mock('@microsoft/spfx-template-api', () => {
     // buildBuiltInContext and toHyphenCase must use the real implementation so the
     // render context and solution name are populated correctly in tests.
     buildBuiltInContext: actual.buildBuiltInContext,
+    validateBuiltInContextInputs: actual.validateBuiltInContextInputs,
     toHyphenCase: actual.toHyphenCase,
     // These are mocked so tests can control what package manager is found on disk
     // and assert that the write step is called, without hitting the real filesystem.
@@ -45,7 +46,6 @@ import {
 } from '@microsoft/spfx-template-api';
 import type { SPFxTemplateCollection } from '@microsoft/spfx-template-api';
 
-import { SOLUTION_NAME_PATTERN } from '../../../utilities/validation';
 import { SPFxCommandLineParser } from '../../SPFxCommandLineParser';
 import { GITHUB_TOKEN_ENV_VAR_NAME, SPFX_TEMPLATE_REPO_URL_ENV_VAR_NAME } from '../../../utilities/github';
 
@@ -110,47 +110,6 @@ async function runCreateAsync(
   const terminalProvider: StringBufferTerminalProvider = await executeCreateAsync(extraArgs, requiredArgs);
   expect(terminalProvider.getAllOutputAsChunks({ asLines: true })).toMatchSnapshot();
 }
-
-describe('SOLUTION_NAME_PATTERN', () => {
-  it('should accept simple alphanumeric names', () => {
-    expect(SOLUTION_NAME_PATTERN.test('my-solution')).toBe(true);
-    expect(SOLUTION_NAME_PATTERN.test('mySolution')).toBe(true);
-    expect(SOLUTION_NAME_PATTERN.test('solution123')).toBe(true);
-  });
-
-  it('should accept names with hyphens and underscores', () => {
-    expect(SOLUTION_NAME_PATTERN.test('my-solution-name')).toBe(true);
-    expect(SOLUTION_NAME_PATTERN.test('my_solution_name')).toBe(true);
-    expect(SOLUTION_NAME_PATTERN.test('my-solution_name')).toBe(true);
-  });
-
-  it('should accept single character names', () => {
-    expect(SOLUTION_NAME_PATTERN.test('a')).toBe(true);
-    expect(SOLUTION_NAME_PATTERN.test('Z')).toBe(true);
-    expect(SOLUTION_NAME_PATTERN.test('9')).toBe(true);
-  });
-
-  it('should reject names starting with a hyphen or underscore', () => {
-    expect(SOLUTION_NAME_PATTERN.test('-my-solution')).toBe(false);
-    expect(SOLUTION_NAME_PATTERN.test('_my-solution')).toBe(false);
-  });
-
-  it('should reject names with spaces', () => {
-    expect(SOLUTION_NAME_PATTERN.test('my solution')).toBe(false);
-    expect(SOLUTION_NAME_PATTERN.test(' my-solution')).toBe(false);
-  });
-
-  it('should reject names with special characters', () => {
-    expect(SOLUTION_NAME_PATTERN.test('my@solution')).toBe(false);
-    expect(SOLUTION_NAME_PATTERN.test('my.solution')).toBe(false);
-    expect(SOLUTION_NAME_PATTERN.test('my/solution')).toBe(false);
-    expect(SOLUTION_NAME_PATTERN.test('my!solution')).toBe(false);
-  });
-
-  it('should reject empty strings', () => {
-    expect(SOLUTION_NAME_PATTERN.test('')).toBe(false);
-  });
-});
 
 describe('CreateAction', () => {
   const originalEnv = process.env;
@@ -646,6 +605,42 @@ describe('CreateAction', () => {
   });
 
   describe('--library-name', () => {
+    it.each(['Invalid Library Name', '@scope/', '../example', '', 'node_modules'])(
+      'rejects invalid library name %j before accessing the target or rendering',
+      async (libraryName) => {
+        await expect(
+          executeCreateAsync(
+            ['--library-name', libraryName, '--package-manager', 'npm'],
+            ['--template', 'webpart-minimal', '--component-name', 'Example']
+          )
+        ).rejects.toThrow('Invalid library name');
+        expect(MockedScaffoldLog.loadFromFolderAsync).not.toHaveBeenCalled();
+        expect(mockTemplate.renderAsync).not.toHaveBeenCalled();
+        expect(MockedExecutable.spawn).not.toHaveBeenCalled();
+      }
+    );
+
+    it.each(['example', '@contoso/example'])('preserves valid library name %s', async (libraryName) => {
+      await executeCreateAsync(
+        ['--library-name', libraryName],
+        ['--template', 'webpart-minimal', '--component-name', 'Example']
+      );
+      expect(mockTemplate.renderAsync).toHaveBeenCalledWith(
+        expect.objectContaining({ libraryName }),
+        expect.anything()
+      );
+    });
+
+    it('validates the solution-name fallback as an npm name', async () => {
+      await expect(
+        executeCreateAsync(
+          ['--solution-name', 'InvalidName'],
+          ['--template', 'webpart-minimal', '--component-name', 'Example']
+        )
+      ).rejects.toThrow('Invalid library name');
+      expect(MockedScaffoldLog.loadFromFolderAsync).not.toHaveBeenCalled();
+    });
+
     it.each([
       { extraArgs: [], expectedLibraryName: 'hello-world' },
       { extraArgs: ['--solution-name', 'custom-solution'], expectedLibraryName: 'custom-solution' }
@@ -656,6 +651,16 @@ describe('CreateAction', () => {
         expect.anything()
       );
     });
+
+    it.each(['123 Example', '!!!', 'class'])(
+      'rejects component names that cannot produce valid identifiers: %s',
+      async (componentName) => {
+        await expect(
+          executeCreateAsync([], ['--template', 'webpart-minimal', '--component-name', componentName])
+        ).rejects.toThrow('Invalid component name');
+        expect(MockedScaffoldLog.loadFromFolderAsync).not.toHaveBeenCalled();
+      }
+    );
   });
 
   describe('--target-dir derivation', () => {
