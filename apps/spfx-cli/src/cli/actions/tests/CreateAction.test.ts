@@ -605,20 +605,25 @@ describe('CreateAction', () => {
   });
 
   describe('--library-name', () => {
-    it.each(['Invalid Library Name', '@scope/', '../example', '', 'node_modules'])(
-      'rejects invalid library name %j before accessing the target or rendering',
-      async (libraryName) => {
-        await expect(
-          executeCreateAsync(
-            ['--library-name', libraryName, '--package-manager', 'npm'],
-            ['--template', 'webpart-minimal', '--component-name', 'Example']
-          )
-        ).rejects.toThrow('Invalid library name');
-        expect(MockedScaffoldLog.loadFromFolderAsync).not.toHaveBeenCalled();
-        expect(mockTemplate.renderAsync).not.toHaveBeenCalled();
-        expect(MockedExecutable.spawn).not.toHaveBeenCalled();
-      }
-    );
+    it.each([
+      'Invalid Library Name',
+      '@scope/',
+      '../example',
+      '',
+      'node_modules',
+      '@scope/_example',
+      '@scope#/example'
+    ])('rejects invalid library name %j before accessing the target or rendering', async (libraryName) => {
+      await expect(
+        executeCreateAsync(
+          ['--library-name', libraryName, '--package-manager', 'npm'],
+          ['--template', 'webpart-minimal', '--component-name', 'Example']
+        )
+      ).rejects.toThrow('Invalid library name');
+      expect(MockedScaffoldLog.loadFromFolderAsync).not.toHaveBeenCalled();
+      expect(mockTemplate.renderAsync).not.toHaveBeenCalled();
+      expect(MockedExecutable.spawn).not.toHaveBeenCalled();
+    });
 
     it.each(['example', '-example', '@contoso/example'])(
       'preserves valid library name %s',

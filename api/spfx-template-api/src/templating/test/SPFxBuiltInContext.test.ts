@@ -18,19 +18,16 @@ const DEFAULT_INPUTS: ISPFxBuiltInContextInputs = {
 
 describe(buildBuiltInContext.name, () => {
   describe('input validation', () => {
-    it.each([
-      'example',
-      '-example',
-      '@contoso/example',
-      '@scope/_example',
-      '@scope/-example',
-      'a'.repeat(214)
-    ])('preserves valid npm name %s', (libraryName) => {
-      expect(buildBuiltInContext({ ...DEFAULT_INPUTS, libraryName }).libraryName).toBe(libraryName);
-    });
+    it.each(['example', '-example', '@contoso/example', '@scope/-example', '@scope/http', 'a'.repeat(214)])(
+      'preserves valid npm name %s',
+      (libraryName) => {
+        expect(buildBuiltInContext({ ...DEFAULT_INPUTS, libraryName }).libraryName).toBe(libraryName);
+      }
+    );
 
     it.each([
       'Invalid Library Name',
+      'InvalidName',
       '@scope/',
       '../example',
       '',
@@ -40,21 +37,34 @@ describe(buildBuiltInContext.name, () => {
       '_example',
       'example\n',
       '@scope/.example',
+      '@scope/_example',
+      '@_scope/example',
       '@scope/Example',
       '@scope/ex!ample',
+      '@scope#/example',
+      '@scope /example',
+      '@#/example',
       'a'.repeat(215)
     ])('rejects invalid npm name %j', (libraryName) => {
       expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, libraryName })).toThrow('Invalid library name');
     });
 
-    it.each(['123 Example', '!!!', 'class', 'enum', 'await', 'implements', 'yield', 'eval', 'arguments'])(
-      'rejects invalid component identifier %s',
-      (componentName) => {
-        expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, componentName })).toThrow(
-          'Invalid component name'
-        );
-      }
-    );
+    it.each([
+      '123 Example',
+      '!!!',
+      'class',
+      'enum',
+      'await',
+      'implements',
+      'yield',
+      'eval',
+      'arguments',
+      'let'
+    ])('rejects invalid component identifier %s', (componentName) => {
+      expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, componentName })).toThrow(
+        'Invalid component name'
+      );
+    });
 
     it.each(['Class Example', 'Async', 'String', '\u0394\u03bf\u03ba\u03b9\u03bc\u03ae'])(
       'accepts valid component identifier %s',

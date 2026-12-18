@@ -18,9 +18,6 @@ importers:
 
   ../../api/spfx-template-api:
     dependencies:
-      '@babel/helper-validator-identifier':
-        specifier: ^7.28.5
-        version: 7.28.5
       '@microsoft/spfx-heft-plugins':
         specifier: 1.24.2
         version: 1.24.2(@rushstack/heft@1.3.2(@types/node@22.19.13))(@types/node@22.19.13)
@@ -30,6 +27,9 @@ importers:
       '@rushstack/terminal':
         specifier: ~0.24.6
         version: 0.24.6(@types/node@22.19.13)
+      acorn:
+        specifier: ^8.16.0
+        version: 8.16.0
       adm-zip:
         specifier: ^0.5.16
         version: 0.5.16
@@ -48,9 +48,6 @@ importers:
       uuid:
         specifier: ^11.0.5
         version: 11.1.0
-      validate-npm-package-name:
-        specifier: ^6.0.2
-        version: 6.0.2
       zod:
         specifier: ^4.4.3
         version: 4.4.3
@@ -64,9 +61,6 @@ importers:
       '@types/adm-zip':
         specifier: ^0.5.5
         version: 0.5.7
-      '@types/babel__helper-validator-identifier':
-        specifier: ^7.15.2
-        version: 7.15.2
       '@types/ejs':
         specifier: ^3.1.5
         version: 3.1.5
@@ -79,9 +73,6 @@ importers:
       '@types/uuid':
         specifier: ^10.0.0
         version: 10.0.0
-      '@types/validate-npm-package-name':
-        specifier: ^4.0.2
-        version: 4.0.2
       eslint:
         specifier: 9.37.0
         version: 9.37.0
@@ -3876,9 +3867,6 @@ packages:
   '@types/babel__generator@7.27.0':
     resolution: {integrity: sha1-tYGSlMUReZV6+uw0FEL5NB5BCKk=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@types/babel__generator/-/babel__generator-7.27.0.tgz}
 
-  '@types/babel__helper-validator-identifier@7.15.2':
-    resolution: {integrity: sha1-51r0Lrcdf5Gk8oBdyjMfd2p9YkE=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@types/babel__helper-validator-identifier/-/babel__helper-validator-identifier-7.15.2.tgz}
-
   '@types/babel__template@7.4.4':
     resolution: {integrity: sha1-VnJRNwHBshmbxtrWNqnXSRWGdm8=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@types/babel__template/-/babel__template-7.4.4.tgz}
 
@@ -4023,9 +4011,6 @@ packages:
 
   '@types/uuid@10.0.0':
     resolution: {integrity: sha512-7gqG38EyHgyP1S+7+xomFtL+ZNHcKv6DwNaCZmJmo1vgMugyF3TCnXVg4t1uk89mLNwnLtnY3TpOpCOyp1/xHQ==}
-
-  '@types/validate-npm-package-name@4.0.2':
-    resolution: {integrity: sha1-3w99rCXfd2H3R2YF3axUyxq9om4=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/@types/validate-npm-package-name/-/validate-npm-package-name-4.0.2.tgz}
 
   '@types/webpack-env@1.15.3':
     resolution: {integrity: sha512-5oiXqR7kwDGZ6+gmzIO2lTC+QsriNuQXZDWNYRV3l2XRN/zmPgnC21DLSx2D05zvD8vnXW6qUg7JnXZ4I6qLVQ==}
@@ -4329,7 +4314,7 @@ packages:
       acorn: ^6.0.0 || ^7.0.0 || ^8.0.0
 
   acorn@8.16.0:
-    resolution: {integrity: sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw==}
+    resolution: {integrity: sha1-TOecib5Ar+ev6POtuQKh8c6awIo=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/acorn/-/acorn-8.16.0.tgz}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -7541,10 +7526,6 @@ packages:
   v8-to-istanbul@9.3.0:
     resolution: {integrity: sha1-uVcqv6Yr1VbBbXX968GkEdX/MXU=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/v8-to-istanbul/-/v8-to-istanbul-9.3.0.tgz}
     engines: {node: '>=10.12.0'}
-
-  validate-npm-package-name@6.0.2:
-    resolution: {integrity: sha1-To0sTZOZdac90bemXo8I1EyF35Y=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/validate-npm-package-name/-/validate-npm-package-name-6.0.2.tgz}
-    engines: {node: ^18.17.0 || >=20.5.0}
 
   varint@6.0.0:
     resolution: {integrity: sha1-mIHrDOj+rqZRJDnRnd+Ev1UWYdA=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/varint/-/varint-6.0.0.tgz}
@@ -12361,8 +12342,6 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.0
 
-  '@types/babel__helper-validator-identifier@7.15.2': {}
-
   '@types/babel__template@7.4.4':
     dependencies:
       '@babel/parser': 7.29.0
@@ -12530,8 +12509,6 @@ snapshots:
   '@types/tough-cookie@4.0.5': {}
 
   '@types/uuid@10.0.0': {}
-
-  '@types/validate-npm-package-name@4.0.2': {}
 
   '@types/webpack-env@1.15.3': {}
 
@@ -16627,8 +16604,6 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       '@types/istanbul-lib-coverage': 2.0.6
       convert-source-map: 2.0.0
-
-  validate-npm-package-name@6.0.2: {}
 
   varint@6.0.0: {}
 

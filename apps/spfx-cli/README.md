@@ -42,7 +42,7 @@ Scaffolds a new SPFx component. Templates are pulled from the [SharePoint/spfx](
 |------|---------|-------------|
 | `--target-dir PATH` | `./<solution-name>` | Directory to scaffold into (derived from solution name when omitted) |
 | `--solution-name NAME` | hyphen-cased component name | SharePoint solution name |
-| `--library-name NAME` | solution name | Valid new npm package name (e.g. `my-spfx-lib` or `@contoso/example`); use `--library-name=-example` for a leading hyphen; the default must also be valid |
+| `--library-name NAME` | solution name | Lowercase npm package name compatible with Rush naming rules (e.g. `my-spfx-lib` or `@contoso/example`); neither scope nor name may start with `.` or `_`; use `--library-name=-example` for a leading hyphen; the default must also be valid |
 | `--component-alias ALIAS` | same as `--component-name` | Short identifier for the component |
 | `--component-description TEXT` | `"<name> description"` | Component description string |
 | `--spfx-version VERSION` | `version/next` for the official single-page application templates; otherwise `version/latest` | SPFx version to use; resolves to the `version/<VERSION>` branch (e.g. `1.22`, `1.23-rc.0`). Overrides any branch in `--template-url`. |

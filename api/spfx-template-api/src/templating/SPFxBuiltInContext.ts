@@ -2,11 +2,13 @@
 // See LICENSE in the project root for license information.
 
 import { randomUUID } from 'node:crypto';
+import { isBuiltin } from 'node:module';
 
-import { isIdentifierName, isKeyword, isStrictBindReservedWord } from '@babel/helper-validator-identifier';
+import { parse, type Pattern } from 'acorn';
 import { camelCase, kebabCase } from 'lodash';
 import { v5 as uuidv5 } from 'uuid';
-import validatePackageName from 'validate-npm-package-name';
+
+import { PackageName } from '@rushstack/node-core-library';
 
 /**
  * Raw CLI inputs used to compute the built-in template context.
@@ -105,6 +107,27 @@ const CI_NAMESPACE: string = '035a23a9-8c9e-569b-ae00-7ff2e4c82fb0';
 // real GUID in generated output.
 const CI_SOLUTION_ID: string = '22222222-2222-2222-2222-222222222222';
 
+function _isValidComponentIdentifier(identifier: string): boolean {
+  try {
+    // Module parsing applies keyword and strict-mode binding restrictions.
+    const { body } = parse(`let ${identifier};`, { ecmaVersion: 'latest', sourceType: 'module' });
+    const [statement] = body;
+    if (body.length !== 1 || statement?.type !== 'VariableDeclaration') {
+      return false;
+    }
+
+    const { declarations } = statement;
+    const binding: Pattern | undefined = declarations[0]?.id;
+    return declarations.length === 1 && binding?.type === 'Identifier' && binding.name === identifier;
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return false;
+    }
+
+    throw error;
+  }
+}
+
 /**
  * Validates the names used by built-in template variables.
  *
@@ -114,12 +137,7 @@ export function validateBuiltInContextInputs(
   inputs: Pick<ISPFxBuiltInContextInputs, 'componentName' | 'libraryName' | 'solutionName'>
 ): void {
   const { componentName, libraryName, solutionName = toHyphenCase(componentName) } = inputs;
-  const componentIdentifier: string = camelCase(componentName);
-  if (
-    !isIdentifierName(componentIdentifier) ||
-    isKeyword(componentIdentifier) ||
-    isStrictBindReservedWord(componentIdentifier, true)
-  ) {
+  if (!_isValidComponentIdentifier(camelCase(componentName))) {
     throw new Error(
       'Invalid component name. Its camel-case form must be a valid, non-reserved TypeScript identifier.'
     );
@@ -131,9 +149,19 @@ export function validateBuiltInContextInputs(
     );
   }
 
-  if (!validatePackageName(libraryName).validForNewPackages) {
+  const { scope, error } = PackageName.tryParse(libraryName);
+  // node-core-library 5.25.0 skips the scope's final character (microsoft/rushstack#6223).
+  const isValidScope: boolean = !scope || PackageName.isValidName(scope.slice(1));
+  if (
+    error ||
+    !isValidScope ||
+    libraryName !== libraryName.toLowerCase() ||
+    isBuiltin(libraryName) ||
+    libraryName === 'node_modules' ||
+    libraryName === 'favicon.ico'
+  ) {
     throw new Error(
-      `Invalid library name: "${libraryName}". Use a valid lowercase npm package name of at most 214 characters, for example "example" or "@contoso/example".`
+      `Invalid library name: "${libraryName}". Use a lowercase npm package name compatible with Rush naming rules, of at most 214 characters, for example "example" or "@contoso/example".`
     );
   }
 }
