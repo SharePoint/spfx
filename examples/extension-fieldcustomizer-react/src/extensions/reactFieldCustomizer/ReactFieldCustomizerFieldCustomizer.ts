@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot, type Root as ReactRoot } from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
@@ -8,7 +8,7 @@ import {
 } from '@microsoft/sp-listview-extensibility';
 
 import * as strings from 'ReactFieldCustomizerFieldCustomizerStrings';
-import ReactFieldCustomizer, { IReactFieldCustomizerProps } from './components/ReactFieldCustomizer';
+import ReactFieldCustomizerComponent, { IReactFieldCustomizerProps } from './components/ReactFieldCustomizer';
 
 /**
  * If your field customizer uses the ClientSideComponentProperties JSON input,
@@ -24,6 +24,7 @@ const LOG_SOURCE: string = 'ReactFieldCustomizerFieldCustomizer';
 
 export default class ReactFieldCustomizerFieldCustomizer
   extends BaseFieldCustomizer<IReactFieldCustomizerFieldCustomizerProperties> {
+  private readonly _rootsByCell: WeakMap<HTMLElement, ReactRoot> = new WeakMap<HTMLElement, ReactRoot>();
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method.  The framework will wait
@@ -38,17 +39,25 @@ export default class ReactFieldCustomizerFieldCustomizer
     // Use this method to perform your custom cell rendering.
     const text: string = `${this.properties.sampleText}: ${event.fieldValue}`;
 
-    const reactFieldCustomizer: React.ReactElement<IReactFieldCustomizerProps> =
-      React.createElement(ReactFieldCustomizer, { text } as IReactFieldCustomizerProps);
+    const componentElement: React.ReactElement<IReactFieldCustomizerProps> =
+      React.createElement(ReactFieldCustomizerComponent, { text } as IReactFieldCustomizerProps);
 
-    ReactDOM.render(reactFieldCustomizer, event.domElement);
+    let reactRoot: ReactRoot | undefined = this._rootsByCell.get(event.domElement);
+    if (reactRoot === undefined) {
+      reactRoot = createRoot(event.domElement);
+      this._rootsByCell.set(event.domElement, reactRoot);
+    }
+
+    reactRoot.render(componentElement);
   }
 
   public onDisposeCell(event: IFieldCustomizerCellEventParameters): void {
     // This method should be used to free any resources that were allocated during rendering.
-    // For example, if your onRenderCell() called ReactDOM.render(), then you should
-    // call ReactDOM.unmountComponentAtNode() here.
-    ReactDOM.unmountComponentAtNode(event.domElement);
+    // For example, if your onRenderCell() rendered a React root, then you should
+    // unmount it here.
+    const reactRoot: ReactRoot | undefined = this._rootsByCell.get(event.domElement);
+    reactRoot?.unmount();
+    this._rootsByCell.delete(event.domElement);
     super.onDisposeCell(event);
   }
 }

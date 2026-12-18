@@ -1,12 +1,12 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot, type Root as ReactRoot } from 'react-dom/client';
 
 import { Log } from '@microsoft/sp-core-library';
 import {
   BaseFormCustomizer
 } from '@microsoft/sp-listview-extensibility';
 
-import ReactFormCustomizer, { IReactFormCustomizerProps } from './components/ReactFormCustomizer';
+import ReactFormCustomizerComponent, { IReactFormCustomizerProps } from './components/ReactFormCustomizer';
 
 /**
  * If your form customizer uses the ClientSideComponentProperties JSON input,
@@ -21,6 +21,7 @@ export interface IReactFormCustomizerFormCustomizerProperties {
 const LOG_SOURCE: string = 'ReactFormCustomizerFormCustomizer';
 export default class ReactFormCustomizerFormCustomizer
   extends BaseFormCustomizer<IReactFormCustomizerFormCustomizerProperties> {
+  private _root: ReactRoot | undefined;
 
   public onInit(): Promise<void> {
     // Add your custom initialization to this method. The framework will wait
@@ -32,20 +33,22 @@ export default class ReactFormCustomizerFormCustomizer
 
   public render(): void {
     // Use this method to perform your custom rendering.
-    const reactFormCustomizer: React.ReactElement<IReactFormCustomizerProps> =
-      React.createElement(ReactFormCustomizer, {
+    const componentElement: React.ReactElement<IReactFormCustomizerProps> =
+      React.createElement(ReactFormCustomizerComponent, {
         context: this.context,
         displayMode: this.displayMode,
         onSave: this._onSave,
         onClose: this._onClose
        } as IReactFormCustomizerProps);
 
-    ReactDOM.render(reactFormCustomizer, this.domElement);
+    this._root ??= createRoot(this.domElement);
+    this._root.render(componentElement);
   }
 
   public onDispose(): void {
     // This method should be used to free any resources that were allocated during rendering.
-    ReactDOM.unmountComponentAtNode(this.domElement);
+    this._root?.unmount();
+    this._root = undefined;
     super.onDispose();
   }
 

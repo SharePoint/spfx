@@ -1,12 +1,12 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot, type Root as ReactRoot } from 'react-dom/client';
 
 import { BaseCopilotComponent } from '@microsoft/sp-copilot-component';
 import type { SPCopilotDisplayMode } from '@microsoft/sp-copilot-component';
 import type { MSGraphClientV3 } from '@microsoft/sp-http';
 import { SPHttpClient, type SPHttpClientResponse } from '@microsoft/sp-http';
 
-import <%= componentName.pascal %> from './components/<%= componentName.pascal %>';
+import <%= componentName.pascal %>Component from './components/<%= componentName.pascal %>';
 import type { I<%= componentName.pascal %>Props } from './components/I<%= componentName.pascal %>Props';
 import type { I<%= componentName.pascal %>CopilotComponentProperties } from './<%= componentName.pascal %>Properties';
 
@@ -28,6 +28,7 @@ export default class <%= componentName.pascal %>CopilotComponent extends BaseCop
   private _userDisplayName: string = '';
   private _siteTitle: string = '';
   private _siteUrl: string = '';
+  private _root: ReactRoot | undefined;
 
   protected override async onInit(): Promise<void> {
     this._siteUrl = this.context.pageContext.web.absoluteUrl;
@@ -74,10 +75,12 @@ export default class <%= componentName.pascal %>CopilotComponent extends BaseCop
       strings
     };
 
-    ReactDOM.render(React.createElement(<%= componentName.pascal %>, props), this.context.domElement);
+    this._root ??= createRoot(this.context.domElement);
+    this._root.render(React.createElement(<%= componentName.pascal %>Component, props));
   }
 
   protected override async onTeardown(): Promise<void> {
-    ReactDOM.unmountComponentAtNode(this.context.domElement);
+    this._root?.unmount();
+    this._root = undefined;
   }
 }
