@@ -4,6 +4,8 @@
 
 Minimal Web Part Description
 
+This solution uses React 18 with the `createRoot` rendering API.
+
 [picture of the solution in action, if possible]
 
 ## Used SharePoint Framework Version
