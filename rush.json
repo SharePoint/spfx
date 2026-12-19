@@ -577,6 +577,18 @@
       "tags": []
     },
     {
+      "packageName": "@spfx-template/single-page-application-generic-noframework",
+      "projectFolder": "examples/single-page-application-generic-noframework",
+      "reviewCategory": "templates",
+      "tags": []
+    },
+    {
+      "packageName": "@spfx-template/single-page-application-generic-react",
+      "projectFolder": "examples/single-page-application-generic-react",
+      "reviewCategory": "templates",
+      "tags": []
+    },
+    {
       "packageName": "@spfx-template/webpart-minimal",
       "projectFolder": "examples/webpart-minimal",
       "reviewCategory": "templates",

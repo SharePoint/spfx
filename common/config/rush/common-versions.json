@@ -75,12 +75,6 @@
     // "typescript": [
     //   "~2.4.0"
     // ]
-    // Copilot templates use the preview SDK; other templates remain on the stable SDK.
-    "@microsoft/eslint-config-spfx": ["1.25.0-beta.0"],
-    "@microsoft/eslint-plugin-spfx": ["1.25.0-beta.0"],
-    "@microsoft/sp-lodash-subset": ["1.25.0-beta.0"],
-    "@microsoft/sp-module-interfaces": ["1.25.0-beta.0"],
-    "@microsoft/spfx-web-build-rig": ["1.25.0-beta.0"],
     "eslint": [
       // Used by templates and examples for now
       "8.57.1"

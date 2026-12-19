@@ -40,12 +40,12 @@ Scaffolds a new SPFx component. Templates are pulled from the [SharePoint/spfx](
 
 | Flag | Default | Description |
 |------|---------|-------------|
+| `--library-name NAME` | solution name | npm library name for the component (e.g. `my-spfx-lib`) |
 | `--target-dir PATH` | `./<solution-name>` | Directory to scaffold into (derived from solution name when omitted) |
 | `--solution-name NAME` | hyphen-cased component name | SharePoint solution name |
-| `--library-name NAME` | solution name | npm library name for the component (e.g. `my-spfx-lib`) |
 | `--component-alias ALIAS` | same as `--component-name` | Short identifier for the component |
 | `--component-description TEXT` | `"<name> description"` | Component description string |
-| `--spfx-version VERSION` | `version/next` for the official single-page application templates; otherwise `version/latest` | SPFx version to use; resolves to the `version/<VERSION>` branch (e.g. `1.22`, `1.23-rc.0`). Overrides any branch in `--template-url`. |
+| `--spfx-version VERSION` | `version/next` for single-page application templates; otherwise `version/latest` | SPFx version to use; resolves to the `version/<VERSION>` branch (e.g. `1.22`, `1.23-rc.0`). Overrides the default and any branch in `--template-url`. |
 | `--template-url URL` | `https://github.com/SharePoint/spfx` | Custom GitHub template repository |
 | `--local-source PATH` | — | Path to a local template folder (repeatable) |
 | `--remote-source URL` | — | Public GitHub repo to include as an additional template source (repeatable) |
@@ -109,50 +109,7 @@ spfx list-templates --spfx-version 1.22
 
 ## Templates
 
-Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. Templates in this branch target **SPFx 1.24.2**. Use `--spfx-version` to target a specific release branch (e.g. `--spfx-version 1.22` resolves to the `version/1.22` branch), or `--local-source` to use templates from disk.
-
-These templates require CLI/API **0.1.0-pre.5** or newer for shared JSON-string escaping.
-Quotes, backslashes, line breaks, and other JSON-sensitive characters are preserved in generated JSON
-strings. Older tooling reports the minimum engine requirement before rendering, including for
-`--local-source` and explicit development-branch selections.
-
-### Catalog and branch selection
-
-The CLI npm version and the template catalog are separate: the CLI's package version
-does not determine the SPFx SDK version. The selected catalog supplies the templates
-and their SDK versions.
-
-When creating `single-page-application-generic-react` or `single-page-application-generic-noframework`
-from the official repository, the CLI defaults to the preview catalog (`version/next`).
-This default is temporary while single-page applications are in preview.
-Custom repositories, local templates, and additional remote sources retain their normal source selection.
-Other templates and `list-templates` continue to default to the stable catalog (`version/latest`).
-
-For the primary GitHub source, selection precedence is:
-
-1. `--spfx-version VERSION`, which selects `version/VERSION` (or uses the value unchanged if it already starts with `version/`).
-2. A branch in `--template-url` (or `SPFX_TEMPLATE_REPO_URL`), such as `/tree/main`.
-3. The default described above.
-
-**URL limitation:** `/tree/` supports only a branch name without slashes.
-`--template-url https://github.com/SharePoint/spfx/tree/main` selects the development branch,
-not the stable catalog. `/tree/version/latest` and `/tree/version/next` do **not** select
-those catalogs: the CLI reads only `version`, which results in a 404 for the official repository.
-Use `--spfx-version latest` or `--spfx-version next` instead:
-
-```bash
-# List the stable catalog, even when create would default to preview
-spfx list-templates --spfx-version latest
-
-# Discover preview templates
-spfx list-templates --spfx-version next
-
-# Explicitly select preview when creating a project
-spfx create --template single-page-application-generic-react --component-name "My Application" --spfx-version next
-```
-
-The selected branch or tag must contain the requested template. Publishing the CLI
-does not add templates to `version/next`; the catalog must be updated separately.
+Templates are fetched at runtime from the [SharePoint/spfx](https://github.com/SharePoint/spfx) GitHub repository. Templates in this branch target **SPFx 1.25.0-beta.0**. Creating either single-page application template automatically selects the prerelease catalog (`version/next`); other templates and `list-templates` default to the stable catalog (`version/latest`). An explicit `--spfx-version` or template URL branch takes precedence. Use `--spfx-version next` to list prerelease templates, `--spfx-version 1.22` to select a specific release branch (`version/1.22`), or `--local-source` to use templates from disk.
 
 ### Web Parts
 
@@ -161,6 +118,20 @@ does not add templates to `version/next`; the catalog must be updated separately
 | `webpart-minimal` | Bare-bones web part, no UI framework |
 | `webpart-noframework` | Full web part scaffold, no UI framework |
 | `webpart-react` | Web part with React and Fluent UI |
+
+### Single-Page Applications
+
+| Name | Description |
+|------|-------------|
+| `single-page-application-generic-react` | Generic React SPFx SinglePageApplication |
+| `single-page-application-generic-noframework` | Generic HTML/CSS SPFx SinglePageApplication |
+
+Create a standalone SharePoint application using React 18 or plain HTML/CSS.
+
+```bash
+spfx create --template single-page-application-generic-react --library-name my-application --component-name "My Application"
+spfx create --template single-page-application-generic-noframework --library-name my-application --component-name "My Application"
+```
 
 ### Extensions
 
