@@ -49,9 +49,17 @@ describe(buildBuiltInContext.name, () => {
       expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, libraryName })).toThrow('Invalid library name');
     });
 
+    it.each(['123 Example', '!!!', ''])('rejects invalid component identifier %s', (componentName) => {
+      expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, componentName })).toThrow(
+        'Invalid component name'
+      );
+    });
+
     it.each([
-      '123 Example',
-      '!!!',
+      'Class Example',
+      'Async',
+      'String',
+      '\u0394\u03bf\u03ba\u03b9\u03bc\u03ae',
       'class',
       'enum',
       'await',
@@ -60,21 +68,12 @@ describe(buildBuiltInContext.name, () => {
       'eval',
       'arguments',
       'let'
-    ])('rejects invalid component identifier %s', (componentName) => {
-      expect(() => buildBuiltInContext({ ...DEFAULT_INPUTS, componentName })).toThrow(
-        'Invalid component name'
-      );
+    ])('accepts valid component identifier %s', (componentName) => {
+      expect(
+        buildBuiltInContext({ ...DEFAULT_INPUTS, componentName, solutionName: 'component-validation' })
+          .componentName
+      ).toBe(componentName);
     });
-
-    it.each(['Class Example', 'Async', 'String', '\u0394\u03bf\u03ba\u03b9\u03bc\u03ae'])(
-      'accepts valid component identifier %s',
-      (componentName) => {
-        expect(
-          buildBuiltInContext({ ...DEFAULT_INPUTS, componentName, solutionName: 'component-validation' })
-            .componentName
-        ).toBe(componentName);
-      }
-    );
 
     it.each(['my-solution', 'mySolution', 'solution123', 'my_solution_name', 'a', 'Z', '9'])(
       'accepts solution name %s',

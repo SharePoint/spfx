@@ -27,9 +27,6 @@ importers:
       '@rushstack/terminal':
         specifier: ~0.24.6
         version: 0.24.6(@types/node@22.19.13)
-      acorn:
-        specifier: ^8.16.0
-        version: 8.16.0
       adm-zip:
         specifier: ^0.5.16
         version: 0.5.16

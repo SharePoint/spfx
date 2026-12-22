@@ -34,7 +34,8 @@ export default class ReactFormCustomizerFormCustomizer
 
   public render(): void {
     // Use this method to perform your custom rendering.
-    const reactFormCustomizer: React.ReactElement<IReactFormCustomizerProps> =
+    // Use a generic local name because the camel-cased component name could be a reserved keyword.
+    const element: React.ReactElement<IReactFormCustomizerProps> =
       React.createElement(ReactFormCustomizer, {
         context: this.context,
         displayMode: this.displayMode,
@@ -43,7 +44,7 @@ export default class ReactFormCustomizerFormCustomizer
        } as IReactFormCustomizerProps);
 
     this._root ??= ReactDOM.createRoot(this.domElement);
-    this._root.render(reactFormCustomizer);
+    this._root.render(element);
   }
 
   public onDispose(): void {
