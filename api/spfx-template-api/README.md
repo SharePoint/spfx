@@ -120,6 +120,18 @@ const templates = await manager.getTemplatesAsync();
 
 ---
 
+## Casing helpers
+
+String context values expose `.camel`, `.pascal`, `.hyphen`, and `.allCaps` for both EJS expressions and
+filename placeholders. `.camel` remains available for paths, CSS class names, and property access
+(for example, `styles.class`).
+
+Do not use `.camel` for variable, parameter, or type declaration names: its result can be a reserved
+keyword such as `class` or `await`. Use `.pascal` for component types and fixed local names such as
+`element` for bindings. Casing helpers format strings; they do not validate identifiers.
+
+---
+
 ## Escaping template strings
 
 Every EJS template automatically receives `escapeJsonString(value)`, which accepts a plain string or an

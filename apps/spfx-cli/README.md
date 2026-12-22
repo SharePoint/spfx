@@ -34,7 +34,7 @@ Scaffolds a new SPFx component. Templates are pulled from the [SharePoint/spfx](
 | Flag | Description |
 |------|-------------|
 | `--template NAME` | Template to use (see [Templates](#templates) below) |
-| `--component-name NAME` | Display name of the component (e.g. `"Hello World"`); its PascalCase form must be a valid TypeScript identifier (keyword names such as `class` are supported) |
+| `--component-name NAME` | Display name of the component (e.g. `"Hello World"`); its PascalCase form must be a valid TypeScript identifier |
 
 ### Optional flags
 

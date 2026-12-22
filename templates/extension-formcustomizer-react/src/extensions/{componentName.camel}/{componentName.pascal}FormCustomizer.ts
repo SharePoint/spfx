@@ -34,7 +34,7 @@ export default class <%= componentName.pascal %>FormCustomizer
 
   public render(): void {
     // Use this method to perform your custom rendering.
-    // Use a generic local name because the camel-cased component name could be a reserved keyword.
+<%# Keep bindings generic: componentName.camel can be a reserved keyword. -%>
     const element: React.ReactElement<I<%= componentName.pascal %>Props> =
       React.createElement(<%= componentName.pascal %>, {
         context: this.context,
