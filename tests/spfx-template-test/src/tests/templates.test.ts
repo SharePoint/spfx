@@ -3,6 +3,7 @@
 
 import * as path from 'node:path';
 import ignore from 'ignore';
+import ts from 'typescript';
 
 import {
   _isBinaryFile as isBinaryFile,
@@ -386,6 +387,74 @@ describe('SPFx Template Scaffolding', () => {
   beforeAll(async () => {
     await FileSystem.ensureFolderAsync(TEMP_OUTPUT_DIR);
   });
+
+  it.each([
+    { templateName: 'webpart-react', componentName: 'Root' },
+    { templateName: 'extension-formcustomizer-react', componentName: 'Root' },
+    { templateName: 'extension-fieldcustomizer-react', componentName: 'Root' },
+    { templateName: 'copilot-component-react', componentName: 'Root' },
+    { templateName: 'single-page-application-generic-react', componentName: 'Root' },
+    { templateName: 'extension-fieldcustomizer-react', componentName: 'DomElement' },
+    { templateName: 'extension-fieldcustomizer-react', componentName: 'FieldValue' }
+  ])(
+    'compiles $templateName with the component name $componentName',
+    async ({ templateName, componentName }) => {
+      const template: SPFxTemplate = await SPFxTemplate.fromFolderAsync(`${TEMPLATES_DIR}/${templateName}`);
+      const context: ISPFxBuiltInContext = buildBuiltInContext(
+        { componentName, libraryName: 'example', spfxVersion: template.spfxVersion },
+        { ciMode: true }
+      );
+      const output: TemplateOutput = await template.renderAsync({ ...context });
+      const projectPath: string = Path.convertToSlashes(path.resolve(EXAMPLES_DIR, templateName));
+      const files: Map<string, string> = new Map(
+        [...output.files]
+          .filter(([relativePath]) => /\.tsx?$/.test(relativePath))
+          .map(([relativePath, { contents }]) => [`${projectPath}/${relativePath}`, contents.toString()])
+      );
+      const options: ts.CompilerOptions = {
+        strict: true,
+        noEmit: true,
+        skipLibCheck: true,
+        jsx: ts.JsxEmit.React,
+        target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.CommonJS,
+        esModuleInterop: true,
+        types: []
+      };
+      const host: ts.CompilerHost = ts.createCompilerHost(options);
+      const { fileExists, readFile, directoryExists, getSourceFile } = host;
+      host.fileExists = (fileName) => files.has(fileName) || fileExists(fileName);
+      host.readFile = (fileName) => files.get(fileName) ?? readFile(fileName);
+      host.directoryExists = (directory) =>
+        [...files.keys()].some((fileName) => fileName.startsWith(`${directory}/`)) ||
+        directoryExists?.(directory) === true;
+      host.getSourceFile = (fileName, languageVersion, onError, shouldCreateNewSourceFile) => {
+        const contents: string | undefined = files.get(fileName);
+        return contents === undefined
+          ? getSourceFile(fileName, languageVersion, onError, shouldCreateNewSourceFile)
+          : ts.createSourceFile(fileName, contents, languageVersion);
+      };
+      const program: ts.Program = ts.createProgram([...files.keys()], options, host);
+      const entrypoint: ts.SourceFile | undefined = program
+        .getSourceFiles()
+        .find(
+          ({ fileName }) =>
+            files.has(fileName) &&
+            /(?:WebPart|FormCustomizer|FieldCustomizer|CopilotComponent|SinglePageApplication)\.tsx?$/.test(
+              fileName
+            )
+        );
+      if (entrypoint === undefined) {
+        throw new Error(`Expected rendered React entrypoint in ${templateName}`);
+      }
+
+      expect(
+        ts
+          .getPreEmitDiagnostics(program, entrypoint)
+          .map(({ messageText }) => ts.flattenDiagnosticMessageText(messageText, '\n'))
+      ).toEqual([]);
+    }
+  );
 
   it.each(TEMPLATE_CONFIGS.filter(({ templateName }) => templateName !== 'test'))(
     'preserves JSON-sensitive parameters in $templateName',
