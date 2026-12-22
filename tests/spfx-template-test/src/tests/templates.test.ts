@@ -371,6 +371,9 @@ describe('SPFx Template Scaffolding', () => {
   it.each([
     { templateName: 'webpart-react', componentName: 'Root' },
     { templateName: 'extension-formcustomizer-react', componentName: 'Root' },
+    { templateName: 'extension-formcustomizer-react', componentName: 'class' },
+    { templateName: 'extension-formcustomizer-react', componentName: 'await' },
+    { templateName: 'extension-formcustomizer-react', componentName: 'arguments' },
     { templateName: 'extension-fieldcustomizer-react', componentName: 'Root' },
     { templateName: 'copilot-component-react', componentName: 'Root' },
     { templateName: 'extension-fieldcustomizer-react', componentName: 'DomElement' },

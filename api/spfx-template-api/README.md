@@ -51,14 +51,14 @@ await writer.writeAsync(templateFs, '/path/to/output');
 ```
 
 `buildBuiltInContext` validates the library name as a new npm package name, the solution name as a
-folder name, and the component name's camel-case form as a non-reserved TypeScript identifier.
+folder name, and the component name's PascalCase form as a valid TypeScript identifier.
 It throws for invalid inputs. Use `validateBuiltInContextInputs` to validate these names separately.
 Library and scope names follow Rush's `PackageName` rules: only lowercase letters, digits, periods,
 underscores, and hyphens are allowed, and neither part may start with a period or underscore.
 Scoped names and leading hyphens are supported (for example, `@contoso/example` and `-example`).
 Node.js built-in module names, `node_modules`, and `favicon.ico` cannot be used as unscoped names.
-Component identifiers are checked against JavaScript
-keywords and strict-mode module binding restrictions, including `await`, `eval`, and `arguments`.
+Keyword component names such as `class` and `await` are supported: templates use PascalCase identifiers
+and generic local variable names rather than camel-cased component names for bindings.
 
 ---
 
@@ -117,6 +117,18 @@ manager.addSource(new LocalFileSystemRepositorySource('./my-custom-templates'));
 
 const templates = await manager.getTemplatesAsync();
 ```
+
+---
+
+## Casing helpers
+
+String context values expose `.camel`, `.pascal`, `.hyphen`, and `.allCaps` for both EJS expressions and
+filename placeholders. `.camel` remains available for paths, CSS class names, and property access
+(for example, `styles.class`).
+
+Do not use `.camel` for variable, parameter, or type declaration names: its result can be a reserved
+keyword such as `class` or `await`. Use `.pascal` for component types and fixed local names such as
+`element` for bindings. Casing helpers format strings; they do not validate identifiers.
 
 ---
 

@@ -660,7 +660,15 @@ describe('CreateAction', () => {
       );
     });
 
-    it.each(['123 Example', '!!!', 'class'])(
+    it.each(['class', 'await'])('accepts keyword component name %s', async (componentName) => {
+      await executeCreateAsync([], ['--template', 'webpart-minimal', '--component-name', componentName]);
+      expect(mockTemplate.renderAsync).toHaveBeenCalledWith(
+        expect.objectContaining({ componentName }),
+        expect.anything()
+      );
+    });
+
+    it.each(['123 Example', '!!!'])(
       'rejects component names that cannot produce valid identifiers: %s',
       async (componentName) => {
         await expect(

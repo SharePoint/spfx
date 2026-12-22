@@ -4,8 +4,7 @@
 import { randomUUID } from 'node:crypto';
 import { isBuiltin } from 'node:module';
 
-import { parse, type Pattern } from 'acorn';
-import { camelCase, kebabCase } from 'lodash';
+import { camelCase, kebabCase, upperFirst } from 'lodash';
 import { v5 as uuidv5 } from 'uuid';
 
 import { PackageName } from '@rushstack/node-core-library';
@@ -107,27 +106,6 @@ const CI_NAMESPACE: string = '035a23a9-8c9e-569b-ae00-7ff2e4c82fb0';
 // real GUID in generated output.
 const CI_SOLUTION_ID: string = '22222222-2222-2222-2222-222222222222';
 
-function _isValidComponentIdentifier(identifier: string): boolean {
-  try {
-    // Module parsing applies keyword and strict-mode binding restrictions.
-    const { body } = parse(`let ${identifier};`, { ecmaVersion: 'latest', sourceType: 'module' });
-    const [statement] = body;
-    if (body.length !== 1 || statement?.type !== 'VariableDeclaration') {
-      return false;
-    }
-
-    const { declarations } = statement;
-    const binding: Pattern | undefined = declarations[0]?.id;
-    return declarations.length === 1 && binding?.type === 'Identifier' && binding.name === identifier;
-  } catch (error) {
-    if (error instanceof SyntaxError) {
-      return false;
-    }
-
-    throw error;
-  }
-}
-
 /**
  * Validates the names used by built-in template variables.
  *
@@ -137,10 +115,9 @@ export function validateBuiltInContextInputs(
   inputs: Pick<ISPFxBuiltInContextInputs, 'componentName' | 'libraryName' | 'solutionName'>
 ): void {
   const { componentName, libraryName, solutionName = toHyphenCase(componentName) } = inputs;
-  if (!_isValidComponentIdentifier(camelCase(componentName))) {
-    throw new Error(
-      'Invalid component name. Its camel-case form must be a valid, non-reserved TypeScript identifier.'
-    );
+  const componentIdentifier: string = upperFirst(camelCase(componentName));
+  if (!/^[\p{ID_Start}_$][\p{ID_Continue}$\u200c\u200d]*$/u.test(componentIdentifier)) {
+    throw new Error('Invalid component name. Its PascalCase form must be a valid TypeScript identifier.');
   }
 
   if (!/^[a-zA-Z0-9][a-zA-Z0-9-_]*$/.test(solutionName)) {
