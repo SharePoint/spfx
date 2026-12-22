@@ -17,6 +17,7 @@ export {
   type IBuildBuiltInContextOptions,
   BUILT_IN_PARAMETER_NAMES,
   buildBuiltInContext,
+  validateBuiltInContextInputs,
   toHyphenCase
 } from './SPFxBuiltInContext';
 export { ENGINE_VERSION } from '../engineVersion';
